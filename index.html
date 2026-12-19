@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yuliia Brodska — Lean & AI Automation</title>
+  <title>Yuliia Brodska — Lean &amp; AI Automation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #F7F5F0;
@@ -15,24 +15,40 @@
       --muted: #5A5E66;
       --line: #E2DFD7;
       --accent: #111215;
-      --tag-bg: #ECE9E1;
+      --tag-bg: #ECEAE3;
+      --container-max: 1200px;
+      --gutter: 32px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
+      margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
     .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
     }
 
     /* Header */
@@ -40,26 +56,31 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(247, 245, 240, 0.92);
+      background: rgba(247, 245, 240, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
 
-    .nav {
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
-      gap: 16px;
+      gap: 24px;
+      min-height: 68px;
     }
 
     .brand {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 600;
       font-size: 16px;
-      letter-spacing: -0.02em;
-      text-decoration: none;
-      color: var(--ink);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
     }
 
     .nav-links {
@@ -67,101 +88,111 @@
       align-items: center;
       gap: 24px;
       font-size: 14px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
       color: var(--muted);
-      transition: color 0.15s ease;
     }
 
-    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover {
+      color: var(--ink);
+    }
 
-    .lang-toggle {
+    .lang-switch {
       display: inline-flex;
-      border: 1px solid var(--line);
+      border: 1px solid var(--ink);
       border-radius: 999px;
-      background: var(--surface);
       padding: 2px;
+      background: var(--surface);
     }
 
     .lang-btn {
       border: 0;
       background: transparent;
-      color: var(--muted);
+      color: var(--ink);
       font-size: 12px;
       font-weight: 600;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
 
     .lang-btn.active {
       background: var(--ink);
-      color: #FFFFFF;
+      color: var(--surface);
     }
 
     /* Hero */
     .hero {
-      padding: 64px 0 56px;
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 40px;
-      align-items: center;
+      padding-top: 56px;
+      padding-bottom: 64px;
       border-bottom: 1px solid var(--line);
     }
 
-    .eyebrow {
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .kicker {
       font-size: 12px;
-      text-transform: uppercase;
+      font-weight: 600;
       letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(32px, 4.6vw, 52px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 20px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(36px, 4.4vw, 56px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
     }
 
-    .hero-copy {
+    .lead {
       font-size: 16px;
-      color: var(--ink);
-      max-width: 640px;
-      margin-bottom: 16px;
+      color: var(--muted);
+      max-width: 60ch;
+      margin: 0 0 28px;
     }
 
-    .hero-meta {
+    .pillars-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin: 22px 0 28px;
+      gap: 16px;
+      align-items: stretch;
+      margin-bottom: 28px;
     }
 
-    .meta-box {
+    .pillar-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      padding: 14px 16px;
-      font-size: 14px;
+      padding: 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
     }
 
-    .meta-box strong {
-      display: block;
-      font-size: 12px;
+    .pillar-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin: 0 0 8px;
     }
 
-    .actions {
+    .pillar-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      align-items: center;
     }
 
     .btn {
@@ -170,50 +201,51 @@
       justify-content: center;
       padding: 12px 20px;
       font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      border-radius: 6px;
-      cursor: pointer;
+      font-weight: 600;
       border: 1px solid var(--ink);
-      transition: all 0.15s ease;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .btn-primary {
       background: var(--ink);
-      color: #FFFFFF;
+      color: var(--surface);
     }
 
-    .btn-primary:hover { opacity: 0.9; }
-
     .btn-secondary {
-      background: transparent;
+      background: var(--surface);
       color: var(--ink);
     }
 
-    .btn-secondary:hover { background: var(--tag-bg); }
-
-    .portrait-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 12px;
+    .portrait-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .portrait-card img {
+    .portrait-frame {
       width: 100%;
       aspect-ratio: 4 / 5;
-      object-fit: cover;
-      display: block;
+      overflow: hidden;
       background: var(--tag-bg);
+      border: 1px solid var(--line);
+    }
+
+    .portrait-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 15%;
     }
 
     .portrait-caption {
       font-size: 12px;
       color: var(--muted);
-      margin-top: 10px;
     }
 
     /* Sections */
-    section {
+    section.block {
       padding: 64px 0;
       border-bottom: 1px solid var(--line);
     }
@@ -227,175 +259,94 @@
     }
 
     h2 {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: "Space Grotesk", sans-serif;
       font-size: 28px;
       letter-spacing: -0.02em;
+      margin: 0;
     }
 
-    .section-note {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    /* Cases Grid */
-    .cases-grid {
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
+      align-items: stretch;
     }
 
-    .case-card {
+    .card {
       background: var(--surface);
       border: 1px solid var(--line);
       padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      gap: 16px;
+      height: 100%;
     }
 
-    .case-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--ink);
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-family: "Space Grotesk", sans-serif;
     }
 
-    .case-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      background: var(--tag-bg);
-      padding: 4px 8px;
-      margin-bottom: 12px;
-    }
-
-    .case-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 20px;
-      margin-bottom: 8px;
-    }
-
-    .case-card p {
+    .card p {
+      margin: 0;
       font-size: 14px;
       color: var(--muted);
-    }
-
-    .case-link {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    /* Pricing */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      margin-bottom: 28px;
-    }
-
-    .price-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .price-card.featured {
-      border-color: var(--ink);
-      box-shadow: inset 0 0 0 1px var(--ink);
-    }
-
-    .tier {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 600;
     }
 
     .price {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 32px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      color: var(--ink);
     }
 
-    .price-card ul {
-      list-style: none;
-      display: grid;
-      gap: 8px;
+    .card-link {
       font-size: 14px;
-      color: var(--muted);
+      font-weight: 600;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
     }
 
-    .pilot-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+    /* Estimator */
+    .estimator-box {
       background: var(--surface);
       border: 1px solid var(--line);
-      padding: 20px 24px;
-      margin-bottom: 28px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: end;
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--ink);
-      color: #FFFFFF;
+    label {
+      display: block;
       font-size: 12px;
       font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 4px;
-      margin-right: 10px;
-    }
-
-    /* CTA Estimate Box */
-    .estimate-box {
-      background: var(--surface);
-      border: 1px solid var(--ink);
-      padding: 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .estimate-box h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
       margin-bottom: 8px;
     }
 
-    .estimate-box p {
-      max-width: 620px;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    /* Footer */
-    footer {
-      padding: 32px 0 48px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    footer a {
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
       color: var(--ink);
-      text-decoration: none;
-      margin-left: 16px;
+    }
+
+    .estimate-result {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
     }
 
     /* Modal */
@@ -410,314 +361,350 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+    }
 
     .modal {
-      background: var(--bg);
-      border: 1px solid var(--ink);
-      max-width: 600px;
       width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--ink);
       padding: 28px;
-      position: relative;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
     }
 
     .modal-close {
-      position: absolute;
-      top: 18px;
-      right: 18px;
       border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
+      background: var(--bg);
+      font-size: 16px;
       width: 34px;
       height: 34px;
-      font-size: 18px;
       cursor: pointer;
     }
 
-    .modal h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 24px;
-      margin: 8px 0 12px;
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
     }
 
-    .modal p {
-      font-size: 15px;
-      margin-bottom: 12px;
-      color: var(--ink);
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    @media (max-width: 900px) {
-      .hero, .cases-grid, .pricing-grid {
+    @media (max-width: 960px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .hero-grid,
+      .grid-3,
+      .estimator-box {
         grid-template-columns: 1fr;
       }
-      .nav-links a { display: none; }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav">
-      <a href="#" class="brand">Yuliia Brodska</a>
-      <nav class="nav-links">
-        <a href="#cases" data-i18n="nav_cases">Кейси</a>
-        <a href="#pricing" data-i18n="nav_pricing">Тарифи</a>
-        <a href="#estimate" data-i18n="nav_contact">Розрахунок</a>
-      </nav>
-      <div class="lang-toggle" aria-label="Language toggle">
-        <button class="lang-btn active" data-lang="uk" type="button">UA</button>
-        <button class="lang-btn" data-lang="en" type="button">EN</button>
+    <div class="container nav-inner">
+      <a class="brand" href="#">Yuliia Brodska</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#cases" data-i18n="navCases">Кейси</a>
+          <a href="#pricing" data-i18n="navPricing">Тарифи</a>
+          <a href="#estimator" data-i18n="navEstimate">Розрахунок</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" type="button" data-lang="uk">UA</button>
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="container" style="padding:0; display:contents;">
+      <div class="container hero-grid">
         <div>
-          <div class="eyebrow" data-i18n="eyebrow">Lean Operations · n8n · AI Automation</div>
-          <h1 data-i18n="hero_title">Привіт, я Юлія Бродська.</h1>
-          <p class="hero-copy" data-i18n="hero_intro">
-            Допомагаю компаніям у масштабних програмах трансформації, спираючись на глибокий досвід в операційній діяльності: 25 років в управлінні, зокрема в Johnson &amp; Johnson, PHARMWAY TRAIDING та АТ «Укрпошта», з них понад 5 років на позиціях C-level. У своїй роботі поєдную методологію Lean та AI-інструменти.
+          <div class="kicker" data-i18n="kicker">LEAN OPERATIONS · N8N · AI AUTOMATION</div>
+          <h1 data-i18n="heroTitle">Привіт, я Юлія Бродська.</h1>
+          <p class="lead" data-i18n="heroLead">
+            Допомагаю компаніям у масштабних програмах трансформації, спираючись на 25 років операційного керівництва — зокрема в Johnson &amp; Johnson, PHARMWAY TRAIDING та АТ «Укрпошта» (понад 5 років на позиціях C-level). Поєдную методологію Lean та практичні AI-інструменти.
           </p>
 
-          <div class="hero-meta">
-            <div class="meta-box">
-              <strong data-i18n="approach_label">Підхід</strong>
-              <span data-i18n="approach_text">Lean розкриває приховані втрати в щоденних операціях і стандартизує процеси. AI-інструменти масштабують ці покращення: беруть на себе рутину, прогнозують навантаження й дають керівникам дані для рішень у реальному часі.</span>
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <div class="pillar-title" data-i18n="approachTitle">ПІДХІД</div>
+              <p data-i18n="approachBody">
+                Lean розкриває приховані втрати в щоденних операціях і стандартизує процеси. AI-інструменти масштабують ці покращення: беруть на себе рутину, прогнозують навантаження й дають керівникам дані в реальному часі.
+              </p>
             </div>
-            <div class="meta-box">
-              <strong data-i18n="impact_label">Результат для бізнесу</strong>
-              <span data-i18n="impact_text">Нижча собівартість операцій, швидший цикл від замовлення до виконання, менше помилок і стійкий ефект, який не зникає після завершення проєкту.</span>
+            <div class="pillar-card">
+              <div class="pillar-title" data-i18n="impactTitle">РЕЗУЛЬТАТ ДЛЯ БІЗНЕСУ</div>
+              <p data-i18n="impactBody">
+                Нижча собівартість операцій, швидший цикл від замовлення до виконання, менше помилок і стійкий ефект, який не зникає після завершення проєкту.
+              </p>
             </div>
           </div>
 
-          <div class="actions">
-            <a class="btn btn-primary" href="#estimate" data-i18n="cta_primary">Отримати розрахунок</a>
-            <a class="btn btn-secondary" href="https://juliiyas-newsletter.beehiiv.com/p/n8n" target="_blank" rel="noopener noreferrer" data-i18n="cta_blog">Розбори на beehiiv</a>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#estimator" data-i18n="ctaEstimate">Отримати розрахунок</a>
+            <a class="btn btn-secondary" href="https://beehiiv.com" target="_blank" rel="noopener" data-i18n="ctaNotes">Розбори на beehiiv</a>
           </div>
         </div>
 
-        <div class="portrait-card">
-          <img src="portrait.jpg" alt="Yuliia Brodska portrait" />
-          <div class="portrait-caption" data-i18n="portrait_caption">Kyiv · 25+ years in operations · Lean &amp; AI workflows</div>
+        <div class="portrait-col">
+          <div class="portrait-frame">
+            <img src="portrait.jpg" alt="Yuliia Brodska" />
+          </div>
+          <div class="portrait-caption" data-i18n="portraitCaption">
+            Kyiv · 25+ years in operations · Lean &amp; AI workflows
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="cases">
+    <section id="cases" class="block">
       <div class="container">
         <div class="section-head">
-          <h2 data-i18n="cases_title">Вибрані проєкти</h2>
-          <span class="section-note" data-i18n="cases_note">Натисніть на картку, щоб відкрити деталі</span>
+          <h2 data-i18n="casesHeading">Кейси</h2>
         </div>
-
-        <div class="cases-grid">
-          <article class="case-card" data-case="packcraft">
+        <div class="grid-3">
+          <article class="card">
             <div>
-              <span class="case-tag">Packaging &amp; 3D</span>
-              <h3>PackCraft Studio</h3>
-              <p data-i18n="case_pack_short">Специфікації упаковки, dielines і 3D-прев'ю в єдиному робочому просторі з експортом файлів у друк.</p>
+              <h3 data-i18n="case1Title">Фармацевтична дистрибуція та хаб 6 000 м²</h3>
+              <p data-i18n="case1Short">Запуск автоматизованого розподільчого центру під ліцензійні вимоги та Lean-оптимізація (команда 100+).</p>
             </div>
-            <span class="case-link" data-i18n="open_case">Детальніше →</span>
+            <button class="card-link" type="button" data-modal="case1" data-i18n="readMore">Детальніше →</button>
           </article>
 
-          <article class="case-card" data-case="brightdesk">
+          <article class="card">
             <div>
-              <span class="case-tag">RAG · EN/UA</span>
-              <h3>Brightdesk HR Assistant</h3>
-              <p data-i18n="case_hr_short">Асистент по HR-політикам на базі Gemini з цитуванням джерел і коректною відмовою, коли відповіді немає.</p>
+              <h3 data-i18n="case2Title">Масштабування сервісу «Укрпошта.Аптека»</h3>
+              <p data-i18n="case2Short">Розвиток замовлення ліків від пілоту до покриття 26 000+ населених пунктів.</p>
             </div>
-            <span class="case-link" data-i18n="open_case">Детальніше →</span>
+            <button class="card-link" type="button" data-modal="case2" data-i18n="readMore">Детальніше →</button>
           </article>
 
-          <article class="case-card" data-case="propertyvitals">
+          <article class="card">
             <div>
-              <span class="case-tag">Audits &amp; Reporting</span>
-              <h3>PropertyVitals</h3>
-              <p data-i18n="case_prop_short">Перетворює розрізнені інспекції будівель на скоринг стану та PDF-звіт для пріоритезації ремонтів.</p>
+              <h3 data-i18n="case3Title">3PL Lean-аудит та автоматизація n8n + AI</h3>
+              <p data-i18n="case3Short">Аналіз етапів замовлень у Airtable, n8n, Claude і Telegram для виявлення операційних втрат.</p>
             </div>
-            <span class="case-link" data-i18n="open_case">Детальніше →</span>
+            <button class="card-link" type="button" data-modal="case3" data-i18n="readMore">Детальніше →</button>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="pricing">
+    <section id="pricing" class="block">
       <div class="container">
         <div class="section-head">
-          <h2 data-i18n="pricing_title">Формати співпраці</h2>
-          <span class="section-note" data-i18n="pricing_note">Прозора модель під задачі різного масштабу</span>
+          <h2 data-i18n="pricingHeading">Формати співпраці</h2>
         </div>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <h3 data-i18n="plan1Title">Операційний аудит</h3>
+              <div class="price">$1 500</div>
+              <p data-i18n="plan1Desc">Діагностика вузьких місць, карта втрат Lean та дорожня карта автоматизації.</p>
+            </div>
+            <a class="btn btn-secondary" href="https://wa.me/380503866274?text=Audit%20inquiry" target="_blank" rel="noopener" data-i18n="bookBtn">Обговорити в WhatsApp</a>
+          </article>
 
-        <div class="pilot-banner">
+          <article class="card">
+            <div>
+              <h3 data-i18n="plan2Title">Впровадження workflow</h3>
+              <div class="price">$3 800</div>
+              <p data-i18n="plan2Desc">Проєктування й запуск систем на n8n, Make, Airtable та AI-агентів під процеси команди.</p>
+            </div>
+            <a class="btn btn-primary" href="https://wa.me/380503866274?text=Workflow%20build" target="_blank" rel="noopener" data-i18n="bookBtn">Обговорити в WhatsApp</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3 data-i18n="plan3Title">Fractional COO / AI Advisor</h3>
+              <div class="price">$2 500 / міс</div>
+              <p data-i18n="plan3Desc">Регулярний супровід керівництва, контроль KPI трансформації та вибір інструментів.</p>
+            </div>
+            <a class="btn btn-secondary" href="https://wa.me/380503866274?text=Advisory%20inquiry" target="_blank" rel="noopener" data-i18n="bookBtn">Обговорити в WhatsApp</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimator" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="estHeading">Швидкий розрахунок</h2>
+        </div>
+        <div class="estimator-box">
           <div>
-            <span class="badge">-20%</span>
-            <strong data-i18n="pilot_title">Пілотна пропозиція для перших 3 non-NDA кейсів</strong>
+            <label for="scopeSelect" data-i18n="scopeLabel">Обсяг задачі</label>
+            <select id="scopeSelect">
+              <option value="1500" data-i18n="optAudit">Lean + AI аудит (1–2 тижні)</option>
+              <option value="3800" data-i18n="optBuild">Автоматизація процесів (3–5 тижнів)</option>
+              <option value="6500" data-i18n="optTransform">Комплексна трансформація</option>
+            </select>
           </div>
-          <span class="section-note" data-i18n="pilot_sub">Публічний розбір результатів без комерційної таємниці</span>
-        </div>
-
-        <div class="pricing-grid">
-          <div class="price-card">
-            <span class="tier">Starter</span>
-            <div class="price">від €350</div>
-            <ul>
-              <li data-i18n="p_starter_1">Аудит 1 вузького місця в процесі</li>
-              <li data-i18n="p_starter_2">Карта потоку та перелік втрат</li>
-              <li data-i18n="p_starter_3">Базовий сценарій автоматизації</li>
-            </ul>
-          </div>
-
-          <div class="price-card featured">
-            <span class="tier">Core</span>
-            <div class="price">від €1 200</div>
-            <ul>
-              <li data-i18n="p_core_1">Lean-реінжиніринг ключового контуру</li>
-              <li data-i18n="p_core_2">Пайплайн в n8n / AI + інтеграції</li>
-              <li data-i18n="p_core_3">Документація та передача команді</li>
-            </ul>
-          </div>
-
-          <div class="price-card">
-            <span class="tier">Retainer</span>
-            <div class="price">від €450/міс</div>
-            <ul>
-              <li data-i18n="p_ret_1">Регулярний моніторинг і оптимізація</li>
-              <li data-i18n="p_ret_2">Нові сценарії під зростання бізнесу</li>
-              <li data-i18n="p_ret_3">Пріоритетна технічна підтримка</li>
-            </ul>
-          </div>
-        </div>
-
-        <div id="estimate" class="estimate-box">
           <div>
-            <h3 data-i18n="est_title">Отримайте індивідуальний розрахунок</h3>
-            <p data-i18n="est_desc">Напишіть мені у WhatsApp задачу, поточні сервіси та бажаний термін — я відповім із попередньою схемою рішення та точною вартістю.</p>
+            <label data-i18n="estResultLabel">Орієнтовний бюджет</label>
+            <div class="estimate-result" id="estimateOutput">$1 500</div>
           </div>
-          <a
-            id="whatsapp-cta"
-            class="btn btn-primary"
-            href="https://wa.me/380000000000?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D1%82%D1%80%D0%B8%D0%BC%D0%B0%D1%82%D0%B8%20%D1%80%D0%BE%D0%B7%D1%80%D0%B0%D1%85%D1%83%D0%BD%D0%BE%D0%BA%20%D0%BF%D1%80%D0%BE%D1%94%D0%BA%D1%82%D1%83."
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="est_btn"
-          >Написати у WhatsApp</a>
+          <div>
+            <a id="estimateWaLink" class="btn btn-primary" href="https://wa.me/380503866274" target="_blank" rel="noopener" data-i18n="estCta">Надіслати запит</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container" style="padding:0; display:contents;">
+    <div class="container footer-inner">
       <span>© 2026 Yuliia Brodska</span>
-      <div>
-        <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/yullia-brodska/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://juliiyas-newsletter.beehiiv.com/p/n8n" target="_blank" rel="noopener noreferrer">beehiiv</a>
-      </div>
+      <a href="https://wa.me/380503866274" target="_blank" rel="noopener">WhatsApp: +380 50 386 62 74</a>
     </div>
   </footer>
 
-  <div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal">
-      <button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button>
-      <span class="case-tag" id="modal-tag"></span>
-      <h3 id="modal-title"></h3>
-      <p id="modal-body"></p>
-      <a class="btn btn-primary" href="#estimate" id="modal-cta">Запитати схожий формат</a>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top">
+        <h3 id="modalTitle" style="margin:0;font-family:'Space Grotesk',sans-serif;"></h3>
+        <button class="modal-close" type="button" id="modalClose" aria-label="Close">×</button>
+      </div>
+      <p id="modalBody" style="margin:0;color:var(--muted);"></p>
     </div>
   </div>
 
   <script>
-    const i18n = {
+    const translations = {
       uk: {
-        nav_cases: "Кейси",
-        nav_pricing: "Тарифи",
-        nav_contact: "Розрахунок",
-        eyebrow: "Lean Operations · n8n · AI Automation",
-        hero_title: "Привіт, я Юлія Бродська.",
-        hero_intro: "Допомагаю компаніям у масштабних програмах трансформації, спираючись на глибокий досвід в операційній діяльності: 25 років в управлінні, зокрема в Johnson & Johnson, PHARMWAY TRAIDING та АТ «Укрпошта», з них понад 5 років на позиціях C-level. У своїй роботі поєдную методологію Lean та AI-інструменти.",
-        approach_label: "Підхід",
-        approach_text: "Lean розкриває приховані втрати в щоденних операціях і стандартизує процеси. AI-інструменти масштабують ці покращення: беруть на себе рутину, прогнозують навантаження й дають керівникам дані для рішень у реальному часі.",
-        impact_label: "Результат для бізнесу",
-        impact_text: "Нижча собівартість операцій, швидший цикл від замовлення до виконання, менше помилок і стійкий ефект, який не зникає після завершення проєкту.",
-        cta_primary: "Отримати розрахунок",
-        cta_blog: "Розбори на beehiiv",
-        portrait_caption: "Київ · 25+ років в операціях · Lean та AI-процеси",
-        cases_title: "Вибрані проєкти",
-        cases_note: "Натисніть на картку, щоб відкрити деталі",
-        case_pack_short: "Специфікації упаковки, dielines і 3D-прев'ю в єдиному робочому просторі з експортом файлів у друк.",
-        case_hr_short: "Асистент по HR-політикам на базі Gemini з цитуванням джерел і коректною відмовою, коли відповіді немає.",
-        case_prop_short: "Перетворює розрізнені інспекції будівель на скоринг стану та PDF-звіт для пріоритезації ремонтів.",
-        open_case: "Детальніше →",
-        pricing_title: "Формати співпраці",
-        pricing_note: "Прозора модель під задачі різного масштабу",
-        pilot_title: "Пілотна пропозиція для перших 3 non-NDA кейсів",
-        pilot_sub: "Публічний розбір результатів без комерційної таємниці",
-        p_starter_1: "Аудит 1 вузького місця в процесі",
-        p_starter_2: "Карта потоку та перелік втрат",
-        p_starter_3: "Базовий сценарій автоматизації",
-        p_core_1: "Lean-реінжиніринг ключового контуру",
-        p_core_2: "Пайплайн в n8n / AI + інтеграції",
-        p_core_3: "Документація та передача команді",
-        p_ret_1: "Регулярний моніторинг і оптимізація",
-        p_ret_2: "Нові сценарії під зростання бізнесу",
-        p_ret_3: "Пріоритетна технічна підтримка",
-        est_title: "Отримайте індивідуальний розрахунок",
-        est_desc: "Напишіть мені у WhatsApp задачу, поточні сервіси та бажаний термін — я відповім із попередньою схемою рішення та точною вартістю.",
-        est_btn: "Написати у WhatsApp",
-        modal_cta: "Запитати схожий формат"
+        navCases: "Кейси",
+        navPricing: "Тарифи",
+        navEstimate: "Розрахунок",
+        kicker: "LEAN OPERATIONS · N8N · AI AUTOMATION",
+        heroTitle: "Привіт, я Юлія Бродська.",
+        heroLead: "Допомагаю компаніям у масштабних програмах трансформації, спираючись на 25 років операційного керівництва — зокрема в Johnson & Johnson, PHARMWAY TRAIDING та АТ «Укрпошта» (понад 5 років на позиціях C-level). Поєдную методологію Lean та практичні AI-інструменти.",
+        approachTitle: "ПІДХІД",
+        approachBody: "Lean розкриває приховані втрати в щоденних операціях і стандартизує процеси. AI-інструменти масштабують ці покращення: беруть на себе рутину, прогнозують навантаження й дають керівникам дані в реальному часі.",
+        impactTitle: "РЕЗУЛЬТАТ ДЛЯ БІЗНЕСУ",
+        impactBody: "Нижча собівартість операцій, швидший цикл від замовлення до виконання, менше помилок і стійкий ефект, який не зникає після завершення проєкту.",
+        ctaEstimate: "Отримати розрахунок",
+        ctaNotes: "Розбори на beehiiv",
+        portraitCaption: "Kyiv · 25+ years in operations · Lean & AI workflows",
+        casesHeading: "Кейси",
+        case1Title: "Фармацевтична дистрибуція та хаб 6 000 м²",
+        case1Short: "Запуск автоматизованого розподільчого центру під ліцензійні вимоги та Lean-оптимізація (команда 100+).",
+        case2Title: "Масштабування сервісу «Укрпошта.Аптека»",
+        case2Short: "Розвиток замовлення ліків від пілоту до покриття 26 000+ населених пунктів.",
+        case3Title: "3PL Lean-аудит та автоматизація n8n + AI",
+        case3Short: "Аналіз етапів замовлень у Airtable, n8n, Claude і Telegram для виявлення операційних втрат.",
+        readMore: "Детальніше →",
+        pricingHeading: "Формати співпраці",
+        plan1Title: "Операційний аудит",
+        plan1Desc: "Діагностика вузьких місць, карта втрат Lean та дорожня карта автоматизації.",
+        plan2Title: "Впровадження workflow",
+        plan2Desc: "Проєктування й запуск систем на n8n, Make, Airtable та AI-агентів під процеси команди.",
+        plan3Title: "Fractional COO / AI Advisor",
+        plan3Desc: "Регулярний супровід керівництва, контроль KPI трансформації та вибір інструментів.",
+        bookBtn: "Обговорити в WhatsApp",
+        estHeading: "Швидкий розрахунок",
+        scopeLabel: "Обсяг задачі",
+        optAudit: "Lean + AI аудит (1–2 тижні)",
+        optBuild: "Автоматизація процесів (3–5 тижнів)",
+        optTransform: "Комплексна трансформація",
+        estResultLabel: "Орієнтовний бюджет",
+        estCta: "Надіслати запит"
       },
       en: {
-        nav_cases: "Cases",
-        nav_pricing: "Pricing",
-        nav_contact: "Estimate",
-        eyebrow: "Lean Operations · n8n · AI Automation",
-        hero_title: "Hi, I'm Yuliia Brodska.",
-        hero_intro: "I help companies deliver large-scale transformation programs, drawing on 25 years of hands-on operational leadership — including Johnson & Johnson, PHARMWAY TRAIDING, and Ukrposhta, with 5+ years at C-level. My work combines Lean methodology with practical AI tools.",
-        approach_label: "Approach",
-        approach_text: "Lean uncovers hidden waste in daily operations and standardizes workflows. AI tools scale those improvements — taking over routine tasks, forecasting workload, and giving leaders real-time data for decisions.",
-        impact_label: "Business impact",
-        impact_text: "Lower operating costs, faster order-to-fulfillment cycles, fewer errors, and lasting results that hold up after the project ends.",
-        cta_primary: "Get an estimate",
-        cta_blog: "Notes on beehiiv",
-        portrait_caption: "Kyiv · 25+ years in operations · Lean & AI workflows",
-        cases_title: "Selected work",
-        cases_note: "Click a card to inspect details",
-        case_pack_short: "Packaging specs, dielines, and 3D previews in one workspace with print-ready file export.",
-        case_hr_short: "HR policy assistant powered by Gemini with cited sources and explicit abstention when answers are absent.",
-        case_prop_short: "Turns scattered building inspections into condition scoring and a PDF repair prioritization report.",
-        open_case: "Details →",
-        pricing_title: "Engagement formats",
-        pricing_note: "Clear structure for different scopes",
-        pilot_title: "Pilot offer for the first 3 non-NDA cases",
-        pilot_sub: "Public case breakdown without confidential data",
-        p_starter_1: "Audit of 1 operational bottleneck",
-        p_starter_2: "Process flow map & waste log",
-        p_starter_3: "Baseline automation workflow",
-        p_core_1: "Lean redesign of a core workflow",
-        p_core_2: "n8n / AI pipeline + integrations",
-        p_core_3: "Documentation & team handoff",
-        p_ret_1: "Ongoing monitoring & tuning",
-        p_ret_2: "New workflows as you scale",
-        p_ret_3: "Priority technical support",
-        est_title: "Get a custom estimate",
-        est_desc: "Message me on WhatsApp with the task, your current tools, and timeline — I will reply with a proposed solution and a clear price.",
-        est_btn: "Message on WhatsApp",
-        modal_cta: "Request a similar scope"
+        navCases: "Cases",
+        navPricing: "Pricing",
+        navEstimate: "Estimate",
+        kicker: "LEAN OPERATIONS · N8N · AI AUTOMATION",
+        heroTitle: "Hi, I’m Yuliia Brodska.",
+        heroLead: "I help companies deliver large-scale transformation programs, drawing on 25 years of hands-on operational leadership — including Johnson & Johnson, PHARMWAY TRAIDING, and Ukrposhta, with 5+ years at C-level. My work combines Lean methodology with practical AI tools.",
+        approachTitle: "APPROACH",
+        approachBody: "Lean uncovers hidden waste in daily operations and standardizes workflows. AI tools scale those improvements — taking over routine tasks, forecasting workload, and giving leaders real-time data for decisions.",
+        impactTitle: "BUSINESS IMPACT",
+        impactBody: "Lower operating costs, faster order-to-fulfillment cycles, fewer errors, and lasting results that hold up after the project ends.",
+        ctaEstimate: "Get an estimate",
+        ctaNotes: "Notes on beehiiv",
+        portraitCaption: "Kyiv · 25+ years in operations · Lean & AI workflows",
+        casesHeading: "Cases",
+        case1Title: "Pharmaceutical Distribution & 6,000 m² Hub",
+        case1Short: "Automated distribution center launch for wholesale licensing requirements and Lean optimization (100+ team).",
+        case2Title: "Scaling Ukrposhta.Pharmacy",
+        case2Short: "Expanding medicine ordering from pilot to 26,000+ settlements nationwide.",
+        case3Title: "3PL Lean Audit & n8n + AI Automation",
+        case3Short: "Order-stage analysis across Airtable, n8n, Claude, and Telegram to surface operational waste.",
+        readMore: "Read more →",
+        pricingHeading: "Engagement Formats",
+        plan1Title: "Operations Audit",
+        plan1Desc: "Bottleneck diagnostics, Lean waste map, and an actionable automation roadmap.",
+        plan2Title: "Workflow Implementation",
+        plan2Desc: "Designing and shipping n8n, Make, Airtable, and AI agent workflows tailored to your team.",
+        plan3Title: "Fractional COO / AI Advisor",
+        plan3Desc: "Ongoing executive guidance, transformation KPI tracking, and stack selection.",
+        bookBtn: "Discuss on WhatsApp",
+        estHeading: "Quick Estimate",
+        scopeLabel: "Project Scope",
+        optAudit: "Lean + AI audit (1–2 weeks)",
+        optBuild: "Process automation (3–5 weeks)",
+        optTransform: "End-to-end transformation",
+        estResultLabel: "Estimated Budget",
+        estCta: "Send inquiry"
       }
     };
 
-    const casesData = {
+    const modalDetails = {
       uk: {
-        packcraft: { tag: "Packaging & 3D", title: "PackCraft Studio", body: "Об'єднує специфікації упаковки, креслення dielines та 3D-прев'ю в одному місці, щоб зменшити помилки перед тиражем і прискорити погодження з виробництвом." },
-        brightdesk: { tag: "RAG · EN/UA", title: "Brightdesk HR Assistant", body: "Багатомовний асистент для пошуку по HR-політиках із прив'язкою до джерел. Якщо релевантного правила немає, система не вигадує відповідь." },
-        propertyvitals: { tag: "Audits & Reporting", title: "PropertyVitals", body: "Консолідує результати оглядів об'єктів у єдиний індекс стану та формує структурований PDF-звіт для бюджетування ремонтів." }
+        case1: {
+          title: "Фармацевтична дистрибуція та хаб 6 000 м²",
+          body: "Керівництво на рівні CEO (команда 100+): запуск розподільчого центру відповідно до вимог оптової ліцензії на лікарські засоби та впровадження Lean-стандартизації."
+        },
+        case2: {
+          title: "Масштабування сервісу «Укрпошта.Аптека»",
+          body: "Масштабування сервісу онлайн-замовлення ліків від пілоту до покриття понад 26 000 населених пунктів у межах аптечного напряму."
+        },
+        case3: {
+          title: "3PL Lean-аудит та автоматизація n8n + AI",
+          body: "Зв’язана модель Airtable та сценарії n8n + Claude + Telegram для автоматичного виявлення затримок і втрат на етапах виконання замовлень."
+        }
       },
       en: {
-        packcraft: { tag: "Packaging & 3D", title: "PackCraft Studio", body: "Brings packaging specs, dielines, and 3D previews together to cut pre-press errors and speed up production sign-off." },
-        brightdesk: { tag: "RAG · EN/UA", title: "Brightdesk HR Assistant", body: "Multilingual HR policy assistant with source citations and explicit abstention when no policy covers the question." },
-        propertyvitals: { tag: "Audits & Reporting", title: "PropertyVitals", body: "Consolidates inspection findings into a condition score and generates a PDF report for repair prioritization." }
+        case1: {
+          title: "Pharmaceutical Distribution & 6,000 m² Hub",
+          body: "CEO-level leadership (100+ team): launching a distribution center aligned with wholesale pharmaceutical licensing requirements and Lean standardization."
+        },
+        case2: {
+          title: "Scaling Ukrposhta.Pharmacy",
+          body: "Scaling online medicine ordering from pilot stage to 26,000+ settlements across the pharmacy business unit."
+        },
+        case3: {
+          title: "3PL Lean Audit & n8n + AI Automation",
+          body: "Linked Airtable architecture with n8n, Claude, and Telegram workflows to detect bottlenecks and operational waste."
+        }
       }
     };
 
@@ -725,42 +712,64 @@
 
     function applyLang(lang) {
       currentLang = lang;
-      document.documentElement.lang = lang === "uk" ? "uk" : "en";
+      document.documentElement.lang = lang;
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
       });
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === lang);
       });
+      updateEstimate();
+    }
+
+    const scopeSelect = document.getElementById("scopeSelect");
+    const estimateOutput = document.getElementById("estimateOutput");
+    const estimateWaLink = document.getElementById("estimateWaLink");
+
+    function updateEstimate() {
+      const val = Number(scopeSelect.value);
+      const formatted = "$" + val.toLocaleString("en-US").replace(",", " ");
+      estimateOutput.textContent = formatted;
+      const text = encodeURIComponent(`Hello Yuliia, estimated scope: ${formatted} (${currentLang.toUpperCase()})`);
+      estimateWaLink.href = `https://wa.me/380503866274?text=${text}`;
     }
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLang(btn.dataset.lang));
     });
 
-    const modal = document.getElementById("case-modal");
-    const modalTag = document.getElementById("modal-tag");
-    const modalTitle = document.getElementById("modal-title");
-    const modalBody = document.getElementById("modal-body");
-    const modalCta = document.getElementById("modal-cta");
+    scopeSelect.addEventListener("change", updateEstimate);
 
-    document.querySelectorAll(".case-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        const item = casesData[currentLang][card.dataset.case];
+    const backdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+
+    document.querySelectorAll("[data-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-modal");
+        const item = modalDetails[currentLang][id];
         if (!item) return;
-        modalTag.textContent = item.tag;
         modalTitle.textContent = item.title;
         modalBody.textContent = item.body;
-        modalCta.textContent = i18n[currentLang].modal_cta;
-        modal.classList.add("open");
+        backdrop.classList.add("open");
+        backdrop.setAttribute("aria-hidden", "false");
       });
     });
 
-    function closeModal() { modal.classList.remove("open"); }
-    document.getElementById("modal-close").addEventListener("click", closeModal);
-    modalCta.addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    function closeModal() {
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+
+    updateEstimate();
   </script>
 </body>
 </html>

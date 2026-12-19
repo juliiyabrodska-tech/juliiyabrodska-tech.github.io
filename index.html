@@ -16,8 +16,8 @@
       --line: #E2DFD7;
       --accent: #111215;
       --tag-bg: #ECEAE3;
-      --container-max: 1200px;
-      --gutter: 32px;
+      --container-max: 1380px;
+      --gutter: clamp(16px, 2.5vw, 40px);
     }
 
     *, *::before, *::after {
@@ -124,12 +124,13 @@
       padding-top: 56px;
       padding-bottom: 64px;
       border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 48px;
+      gap: clamp(24px, 3.5vw, 48px);
       align-items: start;
     }
 
@@ -242,12 +243,14 @@
     .portrait-caption {
       font-size: 12px;
       color: var(--muted);
+      padding-top: 2px;
     }
 
     /* Sections */
     section.block {
       padding: 64px 0;
       border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
     }
 
     .section-head {
@@ -390,7 +393,7 @@
     }
 
     footer {
-      padding: 36px 0 48px;
+      padding: 36px var(--gutter) 48px;
       font-size: 13px;
       color: var(--muted);
     }
@@ -456,320 +459,4 @@
           <div class="pillars-grid">
             <div class="pillar-card">
               <div class="pillar-title" data-i18n="approachTitle">ПІДХІД</div>
-              <p data-i18n="approachBody">
-                Lean розкриває приховані втрати в щоденних операціях і стандартизує процеси. AI-інструменти масштабують ці покращення: беруть на себе рутину, прогнозують навантаження й дають керівникам дані в реальному часі.
-              </p>
-            </div>
-            <div class="pillar-card">
-              <div class="pillar-title" data-i18n="impactTitle">РЕЗУЛЬТАТ ДЛЯ БІЗНЕСУ</div>
-              <p data-i18n="impactBody">
-                Нижча собівартість операцій, швидший цикл від замовлення до виконання, менше помилок і стійкий ефект, який не зникає після завершення проєкту.
-              </p>
-            </div>
-          </div>
-
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#estimator" data-i18n="ctaEstimate">Отримати розрахунок</a>
-            <a class="btn btn-secondary" href="https://beehiiv.com" target="_blank" rel="noopener" data-i18n="ctaNotes">Розбори на beehiiv</a>
-          </div>
-        </div>
-
-        <div class="portrait-col">
-          <div class="portrait-frame">
-            <img src="portrait.jpg" alt="Yuliia Brodska" />
-          </div>
-          <div class="portrait-caption" data-i18n="portraitCaption">
-            Kyiv · 25+ years in operations · Lean &amp; AI workflows
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="cases" class="block">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="casesHeading">Кейси</h2>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <div>
-              <h3 data-i18n="case1Title">Фармацевтична дистрибуція та хаб 6 000 м²</h3>
-              <p data-i18n="case1Short">Запуск автоматизованого розподільчого центру під ліцензійні вимоги та Lean-оптимізація (команда 100+).</p>
-            </div>
-            <button class="card-link" type="button" data-modal="case1" data-i18n="readMore">Детальніше →</button>
-          </article>
-
-          <article class="card">
-            <div>
-              <h3 data-i18n="case2Title">Масштабування сервісу «Укрпошта.Аптека»</h3>
-              <p data-i18n="case2Short">Розвиток замовлення ліків від пілоту до покриття 26 000+ населених пунктів.</p>
-            </div>
-            <button class="card-link" type="button" data-modal="case2" data-i18n="readMore">Детальніше →</button>
-          </article>
-
-          <article class="card">
-            <div>
-              <h3 data-i18n="case3Title">3PL Lean-аудит та автоматизація n8n + AI</h3>
-              <p data-i18n="case3Short">Аналіз етапів замовлень у Airtable, n8n, Claude і Telegram для виявлення операційних втрат.</p>
-            </div>
-            <button class="card-link" type="button" data-modal="case3" data-i18n="readMore">Детальніше →</button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing" class="block">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="pricingHeading">Формати співпраці</h2>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <div>
-              <h3 data-i18n="plan1Title">Операційний аудит</h3>
-              <div class="price">$1 500</div>
-              <p data-i18n="plan1Desc">Діагностика вузьких місць, карта втрат Lean та дорожня карта автоматизації.</p>
-            </div>
-            <a class="btn btn-secondary" href="https://wa.me/380503866274?text=Audit%20inquiry" target="_blank" rel="noopener" data-i18n="bookBtn">Обговорити в WhatsApp</a>
-          </article>
-
-          <article class="card">
-            <div>
-              <h3 data-i18n="plan2Title">Впровадження workflow</h3>
-              <div class="price">$3 800</div>
-              <p data-i18n="plan2Desc">Проєктування й запуск систем на n8n, Make, Airtable та AI-агентів під процеси команди.</p>
-            </div>
-            <a class="btn btn-primary" href="https://wa.me/380503866274?text=Workflow%20build" target="_blank" rel="noopener" data-i18n="bookBtn">Обговорити в WhatsApp</a>
-          </article>
-
-          <article class="card">
-            <div>
-              <h3 data-i18n="plan3Title">Fractional COO / AI Advisor</h3>
-              <div class="price">$2 500 / міс</div>
-              <p data-i18n="plan3Desc">Регулярний супровід керівництва, контроль KPI трансформації та вибір інструментів.</p>
-            </div>
-            <a class="btn btn-secondary" href="https://wa.me/380503866274?text=Advisory%20inquiry" target="_blank" rel="noopener" data-i18n="bookBtn">Обговорити в WhatsApp</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="estimator" class="block">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="estHeading">Швидкий розрахунок</h2>
-        </div>
-        <div class="estimator-box">
-          <div>
-            <label for="scopeSelect" data-i18n="scopeLabel">Обсяг задачі</label>
-            <select id="scopeSelect">
-              <option value="1500" data-i18n="optAudit">Lean + AI аудит (1–2 тижні)</option>
-              <option value="3800" data-i18n="optBuild">Автоматизація процесів (3–5 тижнів)</option>
-              <option value="6500" data-i18n="optTransform">Комплексна трансформація</option>
-            </select>
-          </div>
-          <div>
-            <label data-i18n="estResultLabel">Орієнтовний бюджет</label>
-            <div class="estimate-result" id="estimateOutput">$1 500</div>
-          </div>
-          <div>
-            <a id="estimateWaLink" class="btn btn-primary" href="https://wa.me/380503866274" target="_blank" rel="noopener" data-i18n="estCta">Надіслати запит</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <span>© 2026 Yuliia Brodska</span>
-      <a href="https://wa.me/380503866274" target="_blank" rel="noopener">WhatsApp: +380 50 386 62 74</a>
-    </div>
-  </footer>
-
-  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-top">
-        <h3 id="modalTitle" style="margin:0;font-family:'Space Grotesk',sans-serif;"></h3>
-        <button class="modal-close" type="button" id="modalClose" aria-label="Close">×</button>
-      </div>
-      <p id="modalBody" style="margin:0;color:var(--muted);"></p>
-    </div>
-  </div>
-
-  <script>
-    const translations = {
-      uk: {
-        navCases: "Кейси",
-        navPricing: "Тарифи",
-        navEstimate: "Розрахунок",
-        kicker: "LEAN OPERATIONS · N8N · AI AUTOMATION",
-        heroTitle: "Привіт, я Юлія Бродська.",
-        heroLead: "Допомагаю компаніям у масштабних програмах трансформації, спираючись на 25 років операційного керівництва — зокрема в Johnson & Johnson, PHARMWAY TRAIDING та АТ «Укрпошта» (понад 5 років на позиціях C-level). Поєдную методологію Lean та практичні AI-інструменти.",
-        approachTitle: "ПІДХІД",
-        approachBody: "Lean розкриває приховані втрати в щоденних операціях і стандартизує процеси. AI-інструменти масштабують ці покращення: беруть на себе рутину, прогнозують навантаження й дають керівникам дані в реальному часі.",
-        impactTitle: "РЕЗУЛЬТАТ ДЛЯ БІЗНЕСУ",
-        impactBody: "Нижча собівартість операцій, швидший цикл від замовлення до виконання, менше помилок і стійкий ефект, який не зникає після завершення проєкту.",
-        ctaEstimate: "Отримати розрахунок",
-        ctaNotes: "Розбори на beehiiv",
-        portraitCaption: "Kyiv · 25+ years in operations · Lean & AI workflows",
-        casesHeading: "Кейси",
-        case1Title: "Фармацевтична дистрибуція та хаб 6 000 м²",
-        case1Short: "Запуск автоматизованого розподільчого центру під ліцензійні вимоги та Lean-оптимізація (команда 100+).",
-        case2Title: "Масштабування сервісу «Укрпошта.Аптека»",
-        case2Short: "Розвиток замовлення ліків від пілоту до покриття 26 000+ населених пунктів.",
-        case3Title: "3PL Lean-аудит та автоматизація n8n + AI",
-        case3Short: "Аналіз етапів замовлень у Airtable, n8n, Claude і Telegram для виявлення операційних втрат.",
-        readMore: "Детальніше →",
-        pricingHeading: "Формати співпраці",
-        plan1Title: "Операційний аудит",
-        plan1Desc: "Діагностика вузьких місць, карта втрат Lean та дорожня карта автоматизації.",
-        plan2Title: "Впровадження workflow",
-        plan2Desc: "Проєктування й запуск систем на n8n, Make, Airtable та AI-агентів під процеси команди.",
-        plan3Title: "Fractional COO / AI Advisor",
-        plan3Desc: "Регулярний супровід керівництва, контроль KPI трансформації та вибір інструментів.",
-        bookBtn: "Обговорити в WhatsApp",
-        estHeading: "Швидкий розрахунок",
-        scopeLabel: "Обсяг задачі",
-        optAudit: "Lean + AI аудит (1–2 тижні)",
-        optBuild: "Автоматизація процесів (3–5 тижнів)",
-        optTransform: "Комплексна трансформація",
-        estResultLabel: "Орієнтовний бюджет",
-        estCta: "Надіслати запит"
-      },
-      en: {
-        navCases: "Cases",
-        navPricing: "Pricing",
-        navEstimate: "Estimate",
-        kicker: "LEAN OPERATIONS · N8N · AI AUTOMATION",
-        heroTitle: "Hi, I’m Yuliia Brodska.",
-        heroLead: "I help companies deliver large-scale transformation programs, drawing on 25 years of hands-on operational leadership — including Johnson & Johnson, PHARMWAY TRAIDING, and Ukrposhta, with 5+ years at C-level. My work combines Lean methodology with practical AI tools.",
-        approachTitle: "APPROACH",
-        approachBody: "Lean uncovers hidden waste in daily operations and standardizes workflows. AI tools scale those improvements — taking over routine tasks, forecasting workload, and giving leaders real-time data for decisions.",
-        impactTitle: "BUSINESS IMPACT",
-        impactBody: "Lower operating costs, faster order-to-fulfillment cycles, fewer errors, and lasting results that hold up after the project ends.",
-        ctaEstimate: "Get an estimate",
-        ctaNotes: "Notes on beehiiv",
-        portraitCaption: "Kyiv · 25+ years in operations · Lean & AI workflows",
-        casesHeading: "Cases",
-        case1Title: "Pharmaceutical Distribution & 6,000 m² Hub",
-        case1Short: "Automated distribution center launch for wholesale licensing requirements and Lean optimization (100+ team).",
-        case2Title: "Scaling Ukrposhta.Pharmacy",
-        case2Short: "Expanding medicine ordering from pilot to 26,000+ settlements nationwide.",
-        case3Title: "3PL Lean Audit & n8n + AI Automation",
-        case3Short: "Order-stage analysis across Airtable, n8n, Claude, and Telegram to surface operational waste.",
-        readMore: "Read more →",
-        pricingHeading: "Engagement Formats",
-        plan1Title: "Operations Audit",
-        plan1Desc: "Bottleneck diagnostics, Lean waste map, and an actionable automation roadmap.",
-        plan2Title: "Workflow Implementation",
-        plan2Desc: "Designing and shipping n8n, Make, Airtable, and AI agent workflows tailored to your team.",
-        plan3Title: "Fractional COO / AI Advisor",
-        plan3Desc: "Ongoing executive guidance, transformation KPI tracking, and stack selection.",
-        bookBtn: "Discuss on WhatsApp",
-        estHeading: "Quick Estimate",
-        scopeLabel: "Project Scope",
-        optAudit: "Lean + AI audit (1–2 weeks)",
-        optBuild: "Process automation (3–5 weeks)",
-        optTransform: "End-to-end transformation",
-        estResultLabel: "Estimated Budget",
-        estCta: "Send inquiry"
-      }
-    };
-
-    const modalDetails = {
-      uk: {
-        case1: {
-          title: "Фармацевтична дистрибуція та хаб 6 000 м²",
-          body: "Керівництво на рівні CEO (команда 100+): запуск розподільчого центру відповідно до вимог оптової ліцензії на лікарські засоби та впровадження Lean-стандартизації."
-        },
-        case2: {
-          title: "Масштабування сервісу «Укрпошта.Аптека»",
-          body: "Масштабування сервісу онлайн-замовлення ліків від пілоту до покриття понад 26 000 населених пунктів у межах аптечного напряму."
-        },
-        case3: {
-          title: "3PL Lean-аудит та автоматизація n8n + AI",
-          body: "Зв’язана модель Airtable та сценарії n8n + Claude + Telegram для автоматичного виявлення затримок і втрат на етапах виконання замовлень."
-        }
-      },
-      en: {
-        case1: {
-          title: "Pharmaceutical Distribution & 6,000 m² Hub",
-          body: "CEO-level leadership (100+ team): launching a distribution center aligned with wholesale pharmaceutical licensing requirements and Lean standardization."
-        },
-        case2: {
-          title: "Scaling Ukrposhta.Pharmacy",
-          body: "Scaling online medicine ordering from pilot stage to 26,000+ settlements across the pharmacy business unit."
-        },
-        case3: {
-          title: "3PL Lean Audit & n8n + AI Automation",
-          body: "Linked Airtable architecture with n8n, Claude, and Telegram workflows to detect bottlenecks and operational waste."
-        }
-      }
-    };
-
-    let currentLang = "uk";
-
-    function applyLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (translations[lang][key]) {
-          el.textContent = translations[lang][key];
-        }
-      });
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
-      updateEstimate();
-    }
-
-    const scopeSelect = document.getElementById("scopeSelect");
-    const estimateOutput = document.getElementById("estimateOutput");
-    const estimateWaLink = document.getElementById("estimateWaLink");
-
-    function updateEstimate() {
-      const val = Number(scopeSelect.value);
-      const formatted = "$" + val.toLocaleString("en-US").replace(",", " ");
-      estimateOutput.textContent = formatted;
-      const text = encodeURIComponent(`Hello Yuliia, estimated scope: ${formatted} (${currentLang.toUpperCase()})`);
-      estimateWaLink.href = `https://wa.me/380503866274?text=${text}`;
-    }
-
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
-    });
-
-    scopeSelect.addEventListener("change", updateEstimate);
-
-    const backdrop = document.getElementById("modalBackdrop");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalBody = document.getElementById("modalBody");
-
-    document.querySelectorAll("[data-modal]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-modal");
-        const item = modalDetails[currentLang][id];
-        if (!item) return;
-        modalTitle.textContent = item.title;
-        modalBody.textContent = item.body;
-        backdrop.classList.add("open");
-        backdrop.setAttribute("aria-hidden", "false");
-      });
-    });
-
-    function closeModal() {
-      backdrop.classList.remove("open");
-      backdrop.setAttribute("aria-hidden", "true");
-    }
-
-    document.getElementById("modalClose").addEventListener("click", closeModal);
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closeModal();
-    });
-
-    updateEstimate();
-  </script>
-</body>
-</html>
+              <p data-i18n="approachBody

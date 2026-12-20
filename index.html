@@ -399,44 +399,53 @@
       color: var(--muted);
     }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 18, 21, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 50;
+    /* Case cards */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
     }
 
-    .modal-backdrop.open {
-      display: flex;
+    .case-grid > .case-card {
+      grid-column: span 2;
     }
 
-    .modal {
-      width: 100%;
-      max-width: 560px;
-      background: var(--surface);
-      border: 1px solid var(--ink);
-      padding: 28px;
+    .case-grid > .case-card:nth-child(4),
+    .case-grid > .case-card:nth-child(5) {
+      grid-column: span 3;
     }
 
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
+    .case-card {
+      transition: border-color 0.15s ease;
     }
 
-    .modal-close {
-      border: 1px solid var(--line);
-      background: var(--bg);
-      font-size: 16px;
-      width: 34px;
-      height: 34px;
-      cursor: pointer;
+    .case-card:hover {
+      border-color: var(--ink);
+    }
+
+    .case-card .card-link {
+      display: inline-block;
+    }
+
+    /* Experience */
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .experience-item h3 {
+      margin: 0 0 6px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 18px;
+    }
+
+    .experience-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 60ch;
     }
 
     footer {
@@ -471,6 +480,20 @@
         grid-template-columns: 1fr;
       }
 
+      .case-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .case-grid > .case-card,
+      .case-grid > .case-card:nth-child(4),
+      .case-grid > .case-card:nth-child(5) {
+        grid-column: auto;
+      }
+
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+
       .nav-links {
         display: none;
       }
@@ -478,6 +501,10 @@
 
     @media (max-width: 640px) {
       .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .case-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -528,7 +555,7 @@
 
           <div class="cta-row">
             <a class="btn btn-primary" href="https://wa.me/380503866274?text=Estimate%20request" target="_blank" rel="noopener" data-i18n="ctaEstimate">Отримати розрахунок</a>
-            <a class="btn btn-secondary" href="https://app.notion.com/p/Yuliia-Brodska-AI-Automation-Portfolio-3e33193480a481ba9c4ff63c0c248b74" target="_blank" rel="noopener" data-i18n="ctaNotes">Портфоліо кейсів</a>
+            <a class="btn btn-secondary" href="#cases" data-i18n="ctaCases">Дивитись кейси</a>
           </div>
         </div>
 
@@ -547,32 +574,65 @@
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="casesHeading">Кейси</h2>
-          <a class="card-link" href="https://app.notion.com/p/Yuliia-Brodska-AI-Automation-Portfolio-3e33193480a481ba9c4ff63c0c248b74" target="_blank" rel="noopener" data-i18n="openFullPortfolio">Відкрити повне портфоліо →</a>
         </div>
-        <div class="grid-3">
-          <article class="card">
+        <div class="case-grid">
+          <a class="card case-card" href="/cases/logistics-operations-dashboard.html">
             <div>
-              <h3 data-i18n="case1Title">Фармацевтична дистрибуція та хаб 6 000 м²</h3>
-              <p data-i18n="case1Short">Запуск автоматизованого розподільчого центру під ліцензійні вимоги та Lean-оптимізація (команда 100+).</p>
+              <h3 data-i18n="caseLogTitle">Операційна панель логістики та управління винятками з ШІ</h3>
+              <p data-i18n="caseLogShort">Наскрізний процес, який робить логістичні операції видимими, структурованими та придатними для дій: від приймання замовлення до контролю за вирішенням кожного винятку.</p>
             </div>
-            <button class="card-link" type="button" data-modal="case1" data-i18n="readMore">Детальніше →</button>
-          </article>
+            <span class="card-link" data-i18n="readMore">Детальніше →</span>
+          </a>
 
-          <article class="card">
+          <a class="card case-card" href="/cases/propertyvitals-ai-agent.html">
             <div>
-              <h3 data-i18n="case2Title">Масштабування сервісу «Укрпошта.Аптека»</h3>
-              <p data-i18n="case2Short">Розвиток замовлення ліків від пілоту до покриття 26 000+ населених пунктів.</p>
+              <h3 data-i18n="casePropTitle">Перевірка ризиків за оглядом будинку з ШІ-агентами та людським погодженням</h3>
+              <p data-i18n="casePropShort">Три агенти Google ADK перевіряють один огляд за раз і зберігають структуровану пропозицію для людського погодження.</p>
             </div>
-            <button class="card-link" type="button" data-modal="case2" data-i18n="readMore">Детальніше →</button>
-          </article>
+            <span class="card-link" data-i18n="readMore">Детальніше →</span>
+          </a>
 
-          <article class="card">
+          <a class="card case-card" href="/cases/hubspot-ai-lead-scoring.html">
             <div>
-              <h3 data-i18n="case3Title">3PL Lean-аудит та автоматизація n8n + AI</h3>
-              <p data-i18n="case3Short">Аналіз етапів замовлень у Airtable, n8n, Claude і Telegram для виявлення операційних втрат.</p>
+              <h3 data-i18n="caseHubTitle">Оцінка вхідних лідів з ШІ та маршрутизація в CRM</h3>
+              <p data-i18n="caseHubShort">Кожен новий лід отримує оцінку наміру купити до того, як потрапить у CRM, і далі рухається за цією оцінкою.</p>
             </div>
-            <button class="card-link" type="button" data-modal="case3" data-i18n="readMore">Детальніше →</button>
-          </article>
+            <span class="card-link" data-i18n="readMore">Детальніше →</span>
+          </a>
+
+          <a class="card case-card" href="/cases/ai-voice-agent.html">
+            <div>
+              <h3 data-i18n="caseVoiceTitle">Голосовий ШІ-агент для вхідних дзвінків</h3>
+              <p data-i18n="caseVoiceShort">ШІ-агент відповідає на вхідні дзвінки, а результат кожної розмови потрапляє в Airtable структурованим записом.</p>
+            </div>
+            <span class="card-link" data-i18n="readMore">Детальніше →</span>
+          </a>
+
+          <a class="card case-card" href="/cases/patient-booking-automation.html">
+            <div>
+              <h3 data-i18n="casePatientTitle">Автоматизація запису пацієнтів на прийом</h3>
+              <p data-i18n="casePatientShort">Один запит на запис створює подію в календарі, запис у CRM і обидва повідомлення: підтвердження пацієнту та сповіщення менеджеру.</p>
+            </div>
+            <span class="card-link" data-i18n="readMore">Детальніше →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="expHeading">Досвід</h2>
+        </div>
+        <div class="experience-grid">
+          <div class="experience-item">
+            <h3 data-i18n="exp1Title">Фармацевтична дистрибуція та хаб 6 000 м²</h3>
+            <p data-i18n="exp1Desc">Запуск автоматизованого розподільчого центру під ліцензійні вимоги та Lean-оптимізація (команда 100+).</p>
+          </div>
+          <div class="experience-item">
+            <h3 data-i18n="exp2Title">Масштабування сервісу «Укрпошта.Аптека»</h3>
+            <p data-i18n="exp2Desc">Розвиток замовлення ліків від пілоту до покриття 26 000+ населених пунктів.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -648,16 +708,6 @@
     </div>
   </footer>
 
-  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-top">
-        <h3 id="modalTitle" style="margin:0;font-family:'Space Grotesk',sans-serif;"></h3>
-        <button class="modal-close" type="button" id="modalClose" aria-label="Close">×</button>
-      </div>
-      <p id="modalBody" style="margin:0;color:var(--muted);"></p>
-    </div>
-  </div>
-
   <script>
     const translations = {
       uk: {
@@ -672,17 +722,25 @@
         impactTitle: "РЕЗУЛЬТАТ ДЛЯ БІЗНЕСУ",
         impactBody: "Нижча собівартість операцій, швидший цикл від замовлення до виконання, менше помилок і стійкий ефект, який не зникає після завершення проєкту.",
         ctaEstimate: "Отримати розрахунок",
-        ctaNotes: "Портфоліо кейсів",
-        openFullPortfolio: "Відкрити повне портфоліо →",
+        ctaCases: "Дивитись кейси",
         portraitCaption: "Kyiv · 25+ years in operations · Lean & AI workflows",
         casesHeading: "Кейси",
-        case1Title: "Фармацевтична дистрибуція та хаб 6 000 м²",
-        case1Short: "Запуск автоматизованого розподільчого центру під ліцензійні вимоги та Lean-оптимізація (команда 100+).",
-        case2Title: "Масштабування сервісу «Укрпошта.Аптека»",
-        case2Short: "Розвиток замовлення ліків від пілоту до покриття 26 000+ населених пунктів.",
-        case3Title: "3PL Lean-аудит та автоматизація n8n + AI",
-        case3Short: "Аналіз етапів замовлень у Airtable, n8n, Claude і Telegram для виявлення операційних втрат.",
+        caseLogTitle: "Операційна панель логістики та управління винятками з ШІ",
+        caseLogShort: "Наскрізний процес, який робить логістичні операції видимими, структурованими та придатними для дій: від приймання замовлення до контролю за вирішенням кожного винятку.",
+        casePropTitle: "Перевірка ризиків за оглядом будинку з ШІ-агентами та людським погодженням",
+        casePropShort: "Три агенти Google ADK перевіряють один огляд за раз і зберігають структуровану пропозицію для людського погодження.",
+        caseHubTitle: "Оцінка вхідних лідів з ШІ та маршрутизація в CRM",
+        caseHubShort: "Кожен новий лід отримує оцінку наміру купити до того, як потрапить у CRM, і далі рухається за цією оцінкою.",
+        caseVoiceTitle: "Голосовий ШІ-агент для вхідних дзвінків",
+        caseVoiceShort: "ШІ-агент відповідає на вхідні дзвінки, а результат кожної розмови потрапляє в Airtable структурованим записом.",
+        casePatientTitle: "Автоматизація запису пацієнтів на прийом",
+        casePatientShort: "Один запит на запис створює подію в календарі, запис у CRM і обидва повідомлення: підтвердження пацієнту та сповіщення менеджеру.",
         readMore: "Детальніше →",
+        expHeading: "Досвід",
+        exp1Title: "Фармацевтична дистрибуція та хаб 6 000 м²",
+        exp1Desc: "Запуск автоматизованого розподільчого центру під ліцензійні вимоги та Lean-оптимізація (команда 100+).",
+        exp2Title: "Масштабування сервісу «Укрпошта.Аптека»",
+        exp2Desc: "Розвиток замовлення ліків від пілоту до покриття 26 000+ населених пунктів.",
         pilotTitle: "Пілотна пропозиція для перших 3 non-NDA кейсів",
         pilotSub: "Публічний розбір результатів без комерційної таємниці",
         starterPrice: "від €350",
@@ -714,17 +772,25 @@
         impactTitle: "BUSINESS IMPACT",
         impactBody: "Lower operating costs, faster order-to-fulfillment cycles, fewer errors, and lasting results that hold up after the project ends.",
         ctaEstimate: "Get an estimate",
-        ctaNotes: "Case portfolio",
-        openFullPortfolio: "Open full portfolio →",
+        ctaCases: "View cases",
         portraitCaption: "Kyiv · 25+ years in operations · Lean & AI workflows",
         casesHeading: "Cases",
-        case1Title: "Pharmaceutical Distribution & 6,000 m² Hub",
-        case1Short: "Automated distribution center launch for wholesale licensing requirements and Lean optimization (100+ team).",
-        case2Title: "Scaling Ukrposhta.Pharmacy",
-        case2Short: "Expanding medicine ordering from pilot to 26,000+ settlements nationwide.",
-        case3Title: "3PL Lean Audit & n8n + AI Automation",
-        case3Short: "Order-stage analysis across Airtable, n8n, Claude, and Telegram to surface operational waste.",
+        caseLogTitle: "Logistics operations dashboard and AI exception handling",
+        caseLogShort: "An end-to-end process that makes logistics operations visible, structured and ready for action, from order intake to control over how each exception is resolved.",
+        casePropTitle: "Property inspection risk review with AI agents and human approval",
+        casePropShort: "Three Google ADK agents review one inspection at a time and save a structured proposal for human approval.",
+        caseHubTitle: "Inbound lead scoring with AI and CRM routing",
+        caseHubShort: "Every new lead is scored for buying intent before it reaches the CRM and then moves along that score.",
+        caseVoiceTitle: "AI voice agent for inbound calls",
+        caseVoiceShort: "An AI agent answers inbound calls, and the result of every conversation lands in Airtable as a structured record.",
+        casePatientTitle: "Patient appointment booking automation",
+        casePatientShort: "One booking request creates the calendar event, the CRM record and both messages: the patient confirmation and the manager alert.",
         readMore: "Read more →",
+        expHeading: "Experience",
+        exp1Title: "Pharmaceutical Distribution & 6,000 m² Hub",
+        exp1Desc: "Automated distribution center launch for wholesale licensing requirements and Lean optimization (100+ team).",
+        exp2Title: "Scaling Ukrposhta.Pharmacy",
+        exp2Desc: "Expanding medicine ordering from pilot to 26,000+ settlements nationwide.",
         pilotTitle: "Pilot offer for the first 3 non-NDA case studies",
         pilotSub: "Public breakdown of results without disclosing trade secrets",
         starterPrice: "from €350",
@@ -743,37 +809,6 @@
         customTitle: "Get a custom estimate",
         customBody: "Message me on WhatsApp with your goal, current stack, and target timeline — I’ll reply with a draft architecture and exact pricing.",
         waBtn: "Message on WhatsApp"
-      }
-    };
-
-    const modalDetails = {
-      uk: {
-        case1: {
-          title: "Фармацевтична дистрибуція та хаб 6 000 м²",
-          body: "Керівництво на рівні CEO (команда 100+): запуск розподільчого центру відповідно до вимог оптової ліцензії на лікарські засоби та впровадження Lean-стандартизації."
-        },
-        case2: {
-          title: "Масштабування сервісу «Укрпошта.Аптека»",
-          body: "Масштабування сервісу онлайн-замовлення ліків від пілоту до покриття понад 26 000 населених пунктів у межах аптечного напряму."
-        },
-        case3: {
-          title: "3PL Lean-аудит та автоматизація n8n + AI",
-          body: "Зв’язана модель Airtable та сценарії n8n + Claude + Telegram для автоматичного виявлення затримок і втрат на етапах виконання замовлень."
-        }
-      },
-      en: {
-        case1: {
-          title: "Pharmaceutical Distribution & 6,000 m² Hub",
-          body: "CEO-level leadership (100+ team): launching a distribution center aligned with wholesale pharmaceutical licensing requirements and Lean standardization."
-        },
-        case2: {
-          title: "Scaling Ukrposhta.Pharmacy",
-          body: "Scaling online medicine ordering from pilot stage to 26,000+ settlements across the pharmacy business unit."
-        },
-        case3: {
-          title: "3PL Lean Audit & n8n + AI Automation",
-          body: "Linked Airtable architecture with n8n, Claude, and Telegram workflows to detect bottlenecks and operational waste."
-        }
       }
     };
 
@@ -797,31 +832,6 @@
       btn.addEventListener("click", () => applyLang(btn.dataset.lang));
     });
 
-    const backdrop = document.getElementById("modalBackdrop");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalBody = document.getElementById("modalBody");
-
-    document.querySelectorAll("[data-modal]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-modal");
-        const item = modalDetails[currentLang][id];
-        if (!item) return;
-        modalTitle.textContent = item.title;
-        modalBody.textContent = item.body;
-        backdrop.classList.add("open");
-        backdrop.setAttribute("aria-hidden", "false");
-      });
-    });
-
-    function closeModal() {
-      backdrop.classList.remove("open");
-      backdrop.setAttribute("aria-hidden", "true");
-    }
-
-    document.getElementById("modalClose").addEventListener("click", closeModal);
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closeModal();
-    });
   </script>
 </body>
 </html>

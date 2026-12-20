@@ -219,6 +219,24 @@
       color: var(--ink);
     }
 
+    .pillar-card p.pillar-proof {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .pillar-card p.pillar-proof b {
+      font-weight: 800;
+      color: #0E9E6A;
+    }
+
+    .pricing-note {
+      margin: 18px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
     .cta-row {
       display: flex;
       flex-wrap: wrap;
@@ -465,9 +483,25 @@
     /* Experience */
     .experience-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
+
+    .experience-item .exp-co {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #0E9E6A;
+      margin-bottom: 6px;
+    }
+
+    .experience-item h3 {
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
 
     .experience-item h3 {
       margin: 0 0 6px;
@@ -614,6 +648,7 @@
               <p>
                 Lower operating costs, a faster order-to-fulfilment cycle, fewer errors and results that hold after the project ends.
               </p>
+              <p class="pillar-proof">In a pharmaceutical 3PL business, combining Lean and AI automation delivered revenue growth of <b>126%</b> in 2023, cut transport costs by <b>29%</b> and <b>tripled</b> team productivity.</p>
             </div>
           </div>
 
@@ -690,12 +725,19 @@
         </div>
         <div class="experience-grid">
           <div class="experience-item">
-            <h3>Pharmaceutical distribution and a 6,000 m² hub</h3>
-            <p>Launching an automated distribution centre to meet licensing requirements, and Lean optimization (team of 100+).</p>
+            <span class="exp-co">Ukrposhta · 2025</span>
+            <h3>Director of the Ukrposhta.Pharmacy business unit</h3>
+            <p>Scaling the Ukrposhta.Pharmacy service: growing medicine ordering from pilot to coverage of 26,000+ towns and villages.</p>
           </div>
           <div class="experience-item">
-            <h3>Scaling the Ukrposhta.Pharmacy service</h3>
-            <p>Growing medicine ordering from pilot to coverage of 26,000+ towns and villages.</p>
+            <span class="exp-co">LLC PHARMWAY TRAIDING · 2020–2025</span>
+            <h3>COO, then Executive Director</h3>
+            <p>Pharmaceutical distribution and a 6,000 m² hub: launching an automated distribution centre to meet licensing requirements, and Lean optimization (team of 100+).</p>
+          </div>
+          <div class="experience-item">
+            <span class="exp-co">Johnson &amp; Johnson · 2009–2017</span>
+            <h3>Sales and marketing</h3>
+            <p>I built brands and commercial lines and managed key national accounts.</p>
           </div>
         </div>
       </div>
@@ -705,7 +747,7 @@
       <div class="container">
         <div class="pilot-banner">
           <span class="pilot-badge">-20%</span>
-          <span class="pilot-title">Pilot offer for the first 3 non-NDA cases</span>
+          <span class="pilot-title">Pilot offer for the first three cases without an NDA</span>
           <div class="pilot-sub">A public breakdown of the results with no trade secrets disclosed</div>
         </div>
 
@@ -749,6 +791,8 @@
             <a class="btn btn-secondary" href="https://wa.me/380503866274?text=RETAINER%20inquiry" target="_blank" rel="noopener">Choose a format</a>
           </article>
         </div>
+
+        <p class="pricing-note">Prices are indicative. The exact price follows the process audit.</p>
 
         <div id="estimator" class="custom-estimate">
           <div>

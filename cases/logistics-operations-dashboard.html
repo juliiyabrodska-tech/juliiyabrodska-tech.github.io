@@ -404,6 +404,58 @@
       color: var(--ink);
     }
 
+
+    .gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .gallery figure.is-portrait {
+      max-width: 280px;
+    }
+
+    @media (min-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .gallery figure:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .gallery figure.is-portrait,
+      .gallery figure.is-portrait:last-child:nth-child(odd) {
+        max-width: 280px;
+      }
+    }
+
     @media (max-width: 960px) {
       :root {
         --gutter: 20px;
@@ -537,7 +589,52 @@
       </div>
     </section>
 
-    <section class="block">
+        <section class="block">
+      <div class="container case-body">
+        <h2>Як це виглядає</h2>
+        <p>Скріншоти з робочого проєкту: таблиці, воркфлоу, дашборд і алерти, з яких складається процес.</p>
+        <div class="gallery">
+          <figure class="">
+            <img src="/images/logistics-operations-dashboard--3pl-00-cover.webp" alt="Обкладинка кейсу: темно-зелений слайд із ланцюгом Airtable → n8n → ШІ-агент → Telegram і заголовком «The waste nobody was counting»." loading="lazy" width="1200" height="900" />
+            <figcaption>Обкладинка кейсу: інструменти й головне питання — де втрачається час.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/images/logistics-operations-dashboard--3pl-01-schema.webp" alt="Автоматизація в Airtable «X2b: Rollback — Waste Record»: запуск за заповненим полем Rollback Reason, пошук етапів замовлення, сортування і створення запису про відходи." loading="lazy" width="1200" height="900" />
+            <figcaption>Автоматизація в Airtable: запис про відходи створюється сам, коли замовлення відкотили.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/images/logistics-operations-dashboard--3pl-02-stage-logs.webp" alt="Таблиця Stage Logs у Airtable, згрупована за замовленнями: етапи Picking, Packing, Dock wait, Handoff, Transit, Closing з часом початку й завершення, тривалістю, роллю, ставкою, вартістю етапу та причиною відхилення." loading="lazy" width="1200" height="900" />
+            <figcaption>Журнал етапів: кожен крок замовлення з часом, роллю і вартістю.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/images/logistics-operations-dashboard--3pl-04-n8n-order-intake.webp" alt="Воркфлоу n8n «SPL Order Intake Pipeline»: приймання події замовлення, нормалізація даних, перевірка на дубль, створення або оновлення запису в Airtable." loading="lazy" width="1200" height="900" />
+            <figcaption>Приймання замовлення в n8n: нормалізація, перевірка на дубль, запис в Airtable.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/images/logistics-operations-dashboard--3pl-05-n8n-exception-handler.webp" alt="Воркфлоу n8n «SPL AI Exception Handler»: завантаження замовлення, підготовка запиту до Claude, класифікація винятку, розбір відповіді, оновлення запису й створення алерту." loading="lazy" width="1200" height="900" />
+            <figcaption>Класифікація винятків у n8n: запит до Claude, розбір відповіді й алерт.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/images/logistics-operations-dashboard--3pl-07-dashboard-kpi.webp" alt="Дашборд Ops Dashboard в Airtable: Total Orders 60, Avg Waste 53,1%, бюджет 684, Avg On-Time 72%, вчасність окремо за website, cold chain та Instagram, нижче таблиця замовлень зі статусом і часткою відходів." loading="lazy" width="1200" height="900" />
+            <figcaption>Панель KPI: замовлення, відходи, бюджет і вчасність за каналами.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/images/logistics-operations-dashboard--3pl-08-channel-analysis.webp" alt="Сторінка Channel Analysis в Airtable: діаграми вчасної доставки, частки відходів і часу циклу за каналами, а також кругові діаграми витрат за каналами й вчасності за типом обробки." loading="lazy" width="1200" height="900" />
+            <figcaption>Аналіз каналів: де вчасність падає, а витрати ростуть.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/images/logistics-operations-dashboard--3pl-09-pareto-chart.webp" alt="Діаграма Pareto Chart в Airtable: розподіл причин затримок із частками 49,6%, 28,1% і 22,3% та легендою причин — очікування комплектації, неповні дані, невдала перша спроба доставки." loading="lazy" width="1200" height="900" />
+            <figcaption>Pareto-аналіз: три причини дають основну частину затримок.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/images/logistics-operations-dashboard--3pl-10-telegram-alerts.webp" alt="Чат OmniOps Assist у Telegram: повідомлення бота про замовлення ORD-0041 із середнім рівнем і про критичне замовлення ORD-0023 з причиною затримки та рекомендованою дією." loading="lazy" width="1400" height="1050" />
+            <figcaption>Алерти в Telegram: рівень критичності, причина і що робити далі.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+<section class="block">
       <div class="container case-body">
         <h2>Стек</h2>
         <div class="tag-row" style="margin-top:0;">

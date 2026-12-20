@@ -416,6 +416,58 @@
       color: var(--ink);
     }
 
+
+    .gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .gallery figure.is-portrait {
+      max-width: 280px;
+    }
+
+    @media (min-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .gallery figure:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .gallery figure.is-portrait,
+      .gallery figure.is-portrait:last-child:nth-child(odd) {
+        max-width: 280px;
+      }
+    }
+
     @media (max-width: 960px) {
       :root {
         --gutter: 20px;
@@ -536,7 +588,32 @@
       </div>
     </section>
 
-    <section class="block">
+        <section class="block">
+      <div class="container case-body">
+        <h2>Як це виглядає</h2>
+        <p>Скріншоти з робочого проєкту: ланцюг у n8n, календар, CRM і підтвердження пацієнту.</p>
+        <div class="gallery">
+          <figure class="">
+            <img src="/images/patient-booking-automation--patient-01-architecture.webp" alt="Схема воркфлоу n8n: вебхук, витяг даних пацієнта, перевірка наявності запису, перевірка вільного часу, підготовка події, бронювання, запис у CRM і підтвердження." loading="lazy" width="1400" height="290" />
+            <figcaption>Ланцюг у n8n: від форми до підтвердження.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/images/patient-booking-automation--patient-03-airtable-crm.webp" alt="Таблиця Appointments List в Airtable: ім’я, телефон, пошта і дата прийому для чотирьох пацієнтів." loading="lazy" width="1400" height="256" />
+            <figcaption>Записи в CRM: хто, коли і як зв’язатися.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/images/patient-booking-automation--patient-02-calendar.webp" alt="Google Календар на червень 2026 із записами на прийом і відкритою карткою події «Appointment — Michael Carter» на 20 червня, 10:30–11:00." loading="lazy" width="1347" height="627" />
+            <figcaption>Подія в календарі створюється сама.</figcaption>
+          </figure>
+          <figure class="is-portrait">
+            <img src="/images/patient-booking-automation--patient-04-confirmation.webp" alt="Три повідомлення «Appointment confirmed» із даними пацієнта, датою, часом і приміткою, що їх надіслано автоматично з n8n." loading="lazy" width="527" height="665" />
+            <figcaption>Підтвердження пацієнту надходить автоматично.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+<section class="block">
       <div class="container case-body">
         <h2>Стек</h2>
         <div class="tag-row" style="margin-top:0;"><span class="tag">n8n</span>

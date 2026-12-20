@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кейс: оцінка вхідних лідів з ШІ та маршрутизація в CRM | Юлія Бродська</title>
+  <meta name="description" content="Кейс продажів: кожен новий лід отримує оцінку наміру купити від 1 до 10 з обґрунтуванням, а далі рухається за цією оцінкою в HubSpot. n8n, Claude API, Slack." />
+  <meta name="author" content="Юлія Бродська" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://juliiyabrodska-tech.github.io/cases/hubspot-ai-lead-scoring.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Yuliia Brodska" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="Кейс: оцінка вхідних лідів з ШІ та маршрутизація в CRM" />
+  <meta property="og:description" content="n8n приймає лід через webhook, Claude API ставить оцінку наміру купити з письмовим обґрунтуванням, HubSpot оновлює контакт, гарячий лід створює угоду та сповіщення в Slack." />
+  <meta property="og:url" content="https://juliiyabrodska-tech.github.io/cases/hubspot-ai-lead-scoring.html" />
+  <meta property="og:image" content="https://juliiyabrodska-tech.github.io/portrait.jpg" />
+  <meta property="og:image:alt" content="Юлія Бродська" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Кейс: оцінка вхідних лідів з ШІ та маршрутизація в CRM" />
+  <meta name="twitter:description" content="n8n приймає лід через webhook, Claude API ставить оцінку наміру купити з письмовим обґрунтуванням, HubSpot оновлює контакт, гарячий лід створює угоду та сповіщення в Slack." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://juliiyabrodska-tech.github.io/cases/hubspot-ai-lead-scoring.html#article",
+      "headline": "Кейс: оцінка вхідних лідів з ШІ та маршрутизація в CRM",
+      "description": "n8n приймає лід через webhook, Claude API ставить оцінку наміру купити з письмовим обґрунтуванням, HubSpot оновлює контакт, гарячий лід створює угоду та сповіщення в Slack.",
+      "inLanguage": "uk",
+      "url": "https://juliiyabrodska-tech.github.io/cases/hubspot-ai-lead-scoring.html",
+      "mainEntityOfPage": "https://juliiyabrodska-tech.github.io/cases/hubspot-ai-lead-scoring.html",
+      "image": "https://juliiyabrodska-tech.github.io/portrait.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Юлія Бродська",
+        "url": "https://juliiyabrodska-tech.github.io/",
+        "sameAs": [
+          "https://www.linkedin.com/in/yullia-brodska",
+          "https://github.com/juliiyabrodska-tech"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Юлія Бродська",
+        "url": "https://juliiyabrodska-tech.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Вхідні ліди"
+        },
+        {
+          "@type": "Thing",
+          "name": "Оцінка наміру купити"
+        },
+        {
+          "@type": "Thing",
+          "name": "Маршрутизація в CRM"
+        },
+        {
+          "@type": "Thing",
+          "name": "Автоматизація продажів"
+        }
+      ],
+      "keywords": "ліди, оцінка лідів, HubSpot, n8n, Claude API, Slack, маршрутизація, автоматизація продажів"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Головна",
+          "item": "https://juliiyabrodska-tech.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Кейси",
+          "item": "https://juliiyabrodska-tech.github.io/#cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Оцінка вхідних лідів з ШІ та маршрутизація в CRM",
+          "item": "https://juliiyabrodska-tech.github.io/cases/hubspot-ai-lead-scoring.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #111215;
+      --muted: #5A5E66;
+      --line: #E2DFD7;
+      --accent: #111215;
+      --tag-bg: #ECEAE3;
+      --container-max: 1380px;
+      --gutter: clamp(16px, 2.5vw, 40px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Case page */
+    .crumbs {
+      padding-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .crumbs a:hover {
+      color: var(--ink);
+    }
+
+    .case-hero {
+      padding-top: 20px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      max-width: 26ch;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    section.block:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+
+    .case-body p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      max-width: 74ch;
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      max-width: 74ch;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 16px;
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      background: var(--ink);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      max-width: 80ch;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+
+    .steps strong {
+      font-weight: 600;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      max-width: 80ch;
+      margin-top: 26px;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .custom-estimate {
+      margin-top: 0;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .custom-estimate h2 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .custom-estimate p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .custom-estimate {
+        padding: 22px;
+      }
+
+      .steps li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">Yuliia Brodska</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="../index.html#cases">Кейси</a>
+          <a href="../index.html#pricing">Тарифи</a>
+          <a href="../index.html#estimator">Розрахунок</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container crumbs">
+      <a href="../index.html">Головна</a> / <a href="../index.html#cases">Кейси</a> / Оцінка лідів з ШІ та маршрутизація в CRM
+    </div>
+
+    <section class="case-hero">
+      <div class="container">
+        <div class="kicker">КЕЙС · ПРОДАЖІ · N8N · CLAUDE API · HUBSPOT · SLACK</div>
+        <h1>Оцінка вхідних лідів з ШІ та маршрутизація в CRM</h1>
+        <p class="lead">Кожен новий лід отримує оцінку наміру купити до того, як потрапить у CRM, і далі рухається за цією оцінкою.</p>
+        <div class="tag-row"><span class="tag">n8n</span>
+          <span class="tag">Claude API</span>
+          <span class="tag">HubSpot</span>
+          <span class="tag">Slack</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Проблема</h2>
+        <p>
+          Відділ продажів витрачає час на вхідні ліди, у яких не було наміру купувати, а гарячі ліди чекають у тій самій черзі. Порядок розбору заявок визначає випадок, а не потенціал клієнта.
+        </p>
+        <p>
+          Сміттєві заявки стають угодами і засмічують воронку. У ній важко побачити, де справжні можливості, а де заповнена форма без потреби в продукті. Кожна така угода забирає час на перевірку й відведення.
+        </p>
+        <p>
+          Кожна заявка, яка не мала наміру купувати, проходить той самий шлях, що й справжня можливість: її читають, їй відповідають, її ведуть у воронці. Час на це не повертається, а команда починає ставитися до черги як до шуму.
+        </p>
+        <p>
+          Друга частина проблеми в критерії. Коли оцінку ставить людина на око, рішення неможливо ні порівняти між заявками, ні перевірити пізніше: не видно, на чому саме ґрунтувалася думка про намір купити.
+        </p>
+        <p>
+          Тому оцінка має з'являтися до запису в CRM, супроводжуватися обґрунтуванням і одразу визначати маршрут заявки.
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Що зроблено</h2>
+        <p>Я спроєктувала процес, у якому кожен новий лід оцінюється ШІ за наміром купити до потрапляння в CRM і маршрутизується за цією оцінкою. Усе зібрано в одному контурі:</p>
+        <ul class="bullets">
+          <li>робочий процес n8n, який приймає ліди через webhook;</li>
+          <li>запит до Claude API повертає оцінку від 1 до 10 і коротке письмове обґрунтування для кожного ліда;</li>
+          <li>оновлення контакту в HubSpot, тому повторна заявка оновлює той самий запис, а не створює новий;</li>
+          <li>логіка розгалуження: гарячий лід створює угоду, холодний іде в трек прогріву;</li>
+          <li>оповіщення в Slack про гарячий лід;</li>
+          <li>історія виконань, щоб простежити кожен запуск.</li></ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Як працює процес</h2>
+        <p>Процес складається з шести кроків. Кожен наступний спирається на результат попереднього.</p>
+        <ol class="steps">
+          <li><span><strong>Webhook.</strong> Заявка з форми потрапляє в процес у єдиній точці входу.</span></li>
+          <li><span><strong>Оцінка наміру.</strong> Claude API ставить оцінку від 1 до 10 і додає коротке письмове обґрунтування.</span></li>
+          <li><span><strong>Запис у CRM.</strong> Контакт створюється або оновлюється в HubSpot, повторні заявки не плодять дублі.</span></li>
+          <li><span><strong>Розгалуження.</strong> Гарячий лід іде далі за процесом, холодний у трек прогріву.</span></li>
+          <li><span><strong>Угода і сповіщення.</strong> Для гарячого ліда створюється угода, а команда отримує повідомлення в Slack.</span></li>
+          <li><span><strong>Прогрів.</strong> Холодний лід залишається поза воронкою угод, поки не з'явиться підстава працювати з ним як з угодою.</span></li></ol>
+        <p style="margin-top:24px;">Оцінку ставить ШІ, але рішення про роботу з лідом ухвалює людина. Обґрунтування поруч з оцінкою дає їй підставу для рішення, а не замінює його.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Що демонструє кейс</h2>
+        <p>Кейс показує, як прибрати з воронки заявки без наміру купувати й дати команді єдиний критерій для порядку роботи.</p>
+        <ul class="bullets">
+          <li>оцінка наміру купити до створення угоди;</li>
+          <li>маршрутизація за оцінкою замість спільної черги;</li>
+          <li>чиста воронка: сміттєві заявки не стають угодами;</li>
+          <li>обґрунтування поруч з оцінкою, щоб рішення можна було перевірити;</li>
+          <li>повторні заявки оновлюють той самий контакт;</li>
+          <li>спостережуваність: історія виконань для кожного запуску.</li></ul>
+        <div class="note">
+          <h3>Межі цього кейсу</h3>
+          <p>Кейс описує схему процесу. Показники обсягу лідів, конверсії та економії часу в ньому не наводяться.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Стек</h2>
+        <div class="tag-row" style="margin-top:0;"><span class="tag">n8n</span>
+          <span class="tag">Claude API</span>
+          <span class="tag">HubSpot</span>
+          <span class="tag">Slack</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="custom-estimate">
+          <div>
+            <h2>Потрібен порядок у вхідних заявках?</h2>
+            <p>Напишіть у WhatsApp, звідки надходять ліди і як зараз вирішується, кому телефонувати першим. У відповідь надішлю попередню схему рішення.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/380503866274?text=%D0%9A%D0%B5%D0%B9%D1%81%3A%20%D0%BE%D1%86%D1%96%D0%BD%D0%BA%D0%B0%20%D0%BB%D1%96%D0%B4%D1%96%D0%B2%20%D0%B7%20%D0%A8%D0%86%20%D1%82%D0%B0%20%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D1%96%D1%8F%20%D0%B2%20CRM" target="_blank" rel="noopener">Написати у WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Yuliia Brodska</span>
+      <div class="footer-links">
+        <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://juliiyas-newsletter.beehiiv.com/" target="_blank" rel="noopener">beehiiv</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

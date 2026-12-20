@@ -18,9 +18,12 @@
   <meta property="og:title" content="Yuliia Brodska | Lean &amp; AI Automation" />
   <meta property="og:description" content="Lean and AI automation for operations: process audits, n8n and AI pipelines, and cases in logistics, lead scoring, voice agents and booking." />
   <meta property="og:url" content="https://juliiyabrodska-tech.github.io/en/" />
-  <meta property="og:image" content="https://juliiyabrodska-tech.github.io/portrait.jpg" />
+  <meta property="og:image" content="https://juliiyabrodska-tech.github.io/og-en-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Yuliia Brodska" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://juliiyabrodska-tech.github.io/og-en-image.png" />
   <meta name="twitter:title" content="Yuliia Brodska | Lean &amp; AI Automation" />
   <meta name="twitter:description" content="Lean and AI automation for operations: process audits, n8n and AI pipelines, and cases in logistics, lead scoring, voice agents and booking." />
 
@@ -32,11 +35,11 @@
     :root {
       --bg: #F7F5F0;
       --surface: #FFFFFF;
-      --ink: #111215;
-      --muted: #5A5E66;
-      --line: #E2DFD7;
-      --accent: #111215;
-      --tag-bg: #ECEAE3;
+      --ink: #0B2545;
+      --muted: #4E5566;
+      --line: #DED9CE;
+      --accent: #0E9E6A;
+      --tag-bg: #E8E4D9;
       --container-max: 1380px;
       --gutter: clamp(16px, 2.5vw, 40px);
     }
@@ -220,6 +223,11 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+    }
+
+    .cta-row .btn {
+      flex: 1 1 200px;
+      justify-content: center;
     }
 
     .btn {
@@ -534,7 +542,37 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Brand layer: navy ink + mint accents (Yuliia's palette from PackCraft / brand card) */
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+    .brand::before {
+      content: "YB"; display: grid; place-items: center;
+      width: 26px; height: 26px; background: #0B2545; color: #FFFFFF;
+      font-family: "Space Grotesk", sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.02em; flex: none;
+    }
+    .kicker { color: #0B2545; display: flex; align-items: center; gap: 10px; }
+    .kicker::before { content: ""; width: 22px; height: 3px; background: #3DDC97; flex: none; }
+    .btn-primary { background: #0B2545; border-color: #0B2545; color: #FFFFFF; }
+    .btn-primary:hover { background: #123A6B; }
+    .btn-secondary { background: transparent; color: #0B2545; border-color: #0B2545; }
+    .btn-secondary:hover { background: #0B2545; color: #FFFFFF; }
+    .card-link::after { content: " \2192"; color: #0E9E6A; }
+    .pillar-title { color: #0E9E6A; }
+    .tag { background: #E4F4EC; color: #0B2545; border-color: #CBE7DA; }
+    .card.featured { border-color: #0B2545; box-shadow: 0 0 0 1px #0B2545 inset; }
+    .lang-btn.active { background: #0B2545; color: #FFFFFF; }
+    .portrait-frame { border: 0; background: #EDEAE1; }
+    .portrait-frame img { object-position: 50% 8%; filter: sepia(.04) saturate(.96) contrast(1.02); }
+    .portrait-caption { border-top: 1px solid #0B2545; margin-top: 12px; padding-top: 8px; font-size: 11.5px; }
+    @media (min-width: 961px) {
+      .hero-grid { grid-template-columns: minmax(0, 1.34fr) minmax(0, 0.66fr); }
+    }
   </style>
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
 
 <body>

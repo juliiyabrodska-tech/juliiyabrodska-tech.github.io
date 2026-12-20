@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yuliia Brodska | Lean &amp; AI Automation</title>
+  <meta name="description" content="Lean and AI automation for operations: process audits, n8n and AI pipelines, and cases in logistics, lead scoring, voice agents and booking. 25 years of operational leadership." />
+  <meta name="author" content="Yuliia Brodska" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://juliiyabrodska-tech.github.io/en/" />
+  <link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Yuliia Brodska" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Yuliia Brodska | Lean &amp; AI Automation" />
+  <meta property="og:description" content="Lean and AI automation for operations: process audits, n8n and AI pipelines, and cases in logistics, lead scoring, voice agents and booking." />
+  <meta property="og:url" content="https://juliiyabrodska-tech.github.io/en/" />
+  <meta property="og:image" content="https://juliiyabrodska-tech.github.io/portrait.jpg" />
+  <meta property="og:image:alt" content="Yuliia Brodska" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Yuliia Brodska | Lean &amp; AI Automation" />
+  <meta name="twitter:description" content="Lean and AI automation for operations: process audits, n8n and AI pipelines, and cases in logistics, lead scoring, voice agents and booking." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #111215;
+      --muted: #5A5E66;
+      --line: #E2DFD7;
+      --accent: #111215;
+      --tag-bg: #ECEAE3;
+      --container-max: 1380px;
+      --gutter: clamp(16px, 2.5vw, 40px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    a.lang-btn {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 56px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(24px, 3.5vw, 48px);
+      align-items: start;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(36px, 4.4vw, 56px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+    }
+
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 60ch;
+      margin: 0 0 28px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pillar-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .portrait-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+    }
+
+    .portrait-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 15%;
+    }
+
+    .portrait-caption {
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      height: 100%;
+    }
+
+    .card.featured {
+      border-color: var(--ink);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .tier-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .card ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .card-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    /* Pilot banner */
+    .pilot-banner {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pilot-badge {
+      background: var(--ink);
+      color: var(--surface);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+    }
+
+    .pilot-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .pilot-sub {
+      width: 100%;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Custom estimate CTA */
+    .custom-estimate {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .custom-estimate h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+    }
+
+    .custom-estimate p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Case cards */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .case-grid > .case-card {
+      grid-column: span 2;
+    }
+
+    .case-grid > .case-card:nth-child(4),
+    .case-grid > .case-card:nth-child(5) {
+      grid-column: span 3;
+    }
+
+    .case-card {
+      transition: border-color 0.15s ease;
+    }
+
+    .case-card:hover {
+      border-color: var(--ink);
+    }
+
+    .case-card .card-link {
+      display: inline-block;
+    }
+
+    /* Experience */
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .experience-item h3 {
+      margin: 0 0 6px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 18px;
+    }
+
+    .experience-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .hero-grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .case-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .case-grid > .case-card,
+      .case-grid > .case-card:nth-child(4),
+      .case-grid > .case-card:nth-child(5) {
+        grid-column: auto;
+      }
+
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="/en/">Yuliia Brodska</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/en/#cases">Cases</a>
+          <a href="/en/#pricing">Pricing</a>
+          <a href="/en/#estimator">Estimate</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="lang-btn" href="/" hreflang="uk" lang="uk">UA</a>
+          <a class="lang-btn active" href="/en/" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">LEAN OPERATIONS · N8N · AI AUTOMATION</div>
+          <h1>Hi, I'm Yuliia Brodska.</h1>
+          <p class="lead">
+            I help companies with large-scale transformation programs, drawing on 25 years of operational leadership, including at Johnson &amp; Johnson, PHARMWAY TRAIDING and Ukrposhta JSC (more than 5 years in C-level roles). I combine Lean methodology with practical AI tools.
+          </p>
+
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <div class="pillar-title">APPROACH</div>
+              <p>
+                Lean uncovers hidden waste in daily operations and standardizes processes. AI tools scale those improvements: they take over routine work, forecast workload and give managers data in real time.
+              </p>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-title">BUSINESS IMPACT</div>
+              <p>
+                Lower operating costs, a faster order-to-fulfilment cycle, fewer errors and results that hold after the project ends.
+              </p>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://wa.me/380503866274?text=Estimate%20request" target="_blank" rel="noopener">Get an estimate</a>
+            <a class="btn btn-secondary" href="#cases">View cases</a>
+          </div>
+        </div>
+
+        <div class="portrait-col">
+          <div class="portrait-frame">
+            <img src="/portrait.jpg" alt="Yuliia Brodska" />
+          </div>
+          <div class="portrait-caption">
+            Kyiv · 25+ years in operations · Lean &amp; AI workflows
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2>Cases</h2>
+        </div>
+        <div class="case-grid">
+          <a class="card case-card" href="/en/logistics-operations-dashboard.html">
+            <div>
+              <h3>Logistics operations dashboard and AI exception handling</h3>
+              <p>An end-to-end process that makes logistics operations visible, structured and ready for action: from order intake to control over how each exception is resolved.</p>
+            </div>
+            <span class="card-link">Read more →</span>
+          </a>
+
+          <a class="card case-card" href="/en/propertyvitals-ai-agent.html">
+            <div>
+              <h3>Property inspection risk review with AI agents and human approval</h3>
+              <p>Three Google ADK agents review one inspection at a time and save a structured proposal for human approval.</p>
+            </div>
+            <span class="card-link">Read more →</span>
+          </a>
+
+          <a class="card case-card" href="/en/hubspot-ai-lead-scoring.html">
+            <div>
+              <h3>Inbound lead scoring with AI and CRM routing</h3>
+              <p>Every new lead is scored for buying intent before it reaches the CRM and then moves along that score.</p>
+            </div>
+            <span class="card-link">Read more →</span>
+          </a>
+
+          <a class="card case-card" href="/en/ai-voice-agent.html">
+            <div>
+              <h3>AI voice agent for inbound calls</h3>
+              <p>An AI agent answers inbound calls, and the result of every conversation lands in Airtable as a structured record.</p>
+            </div>
+            <span class="card-link">Read more →</span>
+          </a>
+
+          <a class="card case-card" href="/en/patient-booking-automation.html">
+            <div>
+              <h3>Patient appointment booking automation</h3>
+              <p>One booking request creates the calendar event, the CRM record and both messages: the patient confirmation and the manager notification.</p>
+            </div>
+            <span class="card-link">Read more →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2>Experience</h2>
+        </div>
+        <div class="experience-grid">
+          <div class="experience-item">
+            <h3>Pharmaceutical distribution and a 6,000 m² hub</h3>
+            <p>Launching an automated distribution centre to meet licensing requirements, and Lean optimization (team of 100+).</p>
+          </div>
+          <div class="experience-item">
+            <h3>Scaling the Ukrposhta.Pharmacy service</h3>
+            <p>Growing medicine ordering from pilot to coverage of 26,000+ towns and villages.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="block">
+      <div class="container">
+        <div class="pilot-banner">
+          <span class="pilot-badge">-20%</span>
+          <span class="pilot-title">Pilot offer for the first 3 non-NDA cases</span>
+          <div class="pilot-sub">A public breakdown of the results with no trade secrets disclosed</div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="tier-label">STARTER</div>
+              <div class="price">from €350</div>
+              <ul>
+                <li>Audit of 1 process bottleneck</li>
+                <li>Flow map and a list of waste</li>
+                <li>Baseline automation scenario</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="https://wa.me/380503866274?text=STARTER%20inquiry" target="_blank" rel="noopener">Choose a format</a>
+          </article>
+
+          <article class="card featured">
+            <div>
+              <div class="tier-label">CORE</div>
+              <div class="price">from €1,200</div>
+              <ul>
+                <li>Lean re-engineering of the core workflow</li>
+                <li>n8n / AI pipeline and integrations</li>
+                <li>Documentation and handover to the team</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://wa.me/380503866274?text=CORE%20inquiry" target="_blank" rel="noopener">Choose a format</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="tier-label">RETAINER</div>
+              <div class="price">from €450/mo</div>
+              <ul>
+                <li>Regular monitoring and optimization</li>
+                <li>New scenarios as the business grows</li>
+                <li>Priority technical support</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="https://wa.me/380503866274?text=RETAINER%20inquiry" target="_blank" rel="noopener">Choose a format</a>
+          </article>
+        </div>
+
+        <div id="estimator" class="custom-estimate">
+          <div>
+            <h3>Get a custom estimate</h3>
+            <p>Message me on WhatsApp with the task, the services you use today and your target timeline. I will reply with an outline of the solution and the exact price.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/380503866274?text=Custom%20estimate%20request" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Yuliia Brodska</span>
+      <div class="footer-links">
+        <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://juliiyas-newsletter.beehiiv.com/" target="_blank" rel="noopener">beehiiv</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

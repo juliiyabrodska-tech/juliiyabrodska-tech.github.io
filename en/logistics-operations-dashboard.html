@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case: logistics operations dashboard and AI exception handling | Yuliia Brodska</title>
+  <meta name="description" content="Logistics case: order intake, deduplication, AI-assisted exception classification, escalation to a person and a KPI dashboard. Airtable, n8n, Claude AI, Telegram." />
+  <meta name="author" content="Yuliia Brodska" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://juliiyabrodska-tech.github.io/en/logistics-operations-dashboard.html" />
+  <link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/logistics-operations-dashboard.html" />
+  <link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/logistics-operations-dashboard.html" />
+  <link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/logistics-operations-dashboard.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Yuliia Brodska" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Case: logistics operations dashboard and AI exception handling" />
+  <meta property="og:description" content="Order intake, deduplication, AI-assisted exception classification, escalation to a person and a KPI dashboard on Airtable, n8n, Claude AI and Telegram Bot API." />
+  <meta property="og:url" content="https://juliiyabrodska-tech.github.io/en/logistics-operations-dashboard.html" />
+  <meta property="og:image" content="https://juliiyabrodska-tech.github.io/portrait.jpg" />
+  <meta property="og:image:alt" content="Yuliia Brodska" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Case: logistics operations dashboard and AI exception handling" />
+  <meta name="twitter:description" content="Order intake, deduplication, AI-assisted exception classification, escalation to a person and a KPI dashboard on Airtable, n8n, Claude AI and Telegram Bot API." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://juliiyabrodska-tech.github.io/en/logistics-operations-dashboard.html#article",
+      "headline": "Case: logistics operations dashboard and AI exception handling",
+      "description": "An end-to-end process for logistics operations: order intake, data validation and deduplication, an operations dashboard, AI-assisted exception classification, priority routing, Telegram alerts and resolution control.",
+      "inLanguage": "en",
+      "url": "https://juliiyabrodska-tech.github.io/en/logistics-operations-dashboard.html",
+      "mainEntityOfPage": "https://juliiyabrodska-tech.github.io/en/logistics-operations-dashboard.html",
+      "image": "https://juliiyabrodska-tech.github.io/portrait.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/",
+        "sameAs": [
+          "https://www.linkedin.com/in/yullia-brodska",
+          "https://github.com/juliiyabrodska-tech"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Logistics operations"
+        },
+        {
+          "@type": "Thing",
+          "name": "Process automation"
+        },
+        {
+          "@type": "Thing",
+          "name": "Exception management"
+        },
+        {
+          "@type": "Thing",
+          "name": "Operations KPI dashboard"
+        }
+      ],
+      "keywords": "logistics, automation, Airtable, n8n, Claude AI, Telegram Bot API, exception management, KPI dashboard, Lean"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://juliiyabrodska-tech.github.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cases",
+          "item": "https://juliiyabrodska-tech.github.io/en/#cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Logistics operations dashboard",
+          "item": "https://juliiyabrodska-tech.github.io/en/logistics-operations-dashboard.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+<style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #111215;
+      --muted: #5A5E66;
+      --line: #E2DFD7;
+      --accent: #111215;
+      --tag-bg: #ECEAE3;
+      --container-max: 1380px;
+      --gutter: clamp(16px, 2.5vw, 40px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Case page */
+    .crumbs {
+      padding-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .crumbs a:hover {
+      color: var(--ink);
+    }
+
+    .case-hero {
+      padding-top: 20px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      max-width: 26ch;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    section.block:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+
+    .case-body p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      max-width: 74ch;
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      max-width: 74ch;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 16px;
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      background: var(--ink);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      max-width: 80ch;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+
+    .steps strong {
+      font-weight: 600;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      max-width: 80ch;
+      margin-top: 26px;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .custom-estimate {
+      margin-top: 0;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .custom-estimate h2 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .custom-estimate p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .gallery figure.is-portrait {
+      max-width: 280px;
+    }
+
+    @media (min-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .gallery figure:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .gallery figure.is-portrait,
+      .gallery figure.is-portrait:last-child:nth-child(odd) {
+        max-width: 280px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .custom-estimate {
+        padding: 22px;
+      }
+
+      .steps li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+
+    /* Language switch */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    a.lang-btn {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="/en/">Yuliia Brodska</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/en/#cases">Cases</a>
+          <a href="/en/#pricing">Pricing</a>
+          <a href="/en/#estimator">Estimate</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="lang-btn" href="/cases/logistics-operations-dashboard.html" hreflang="uk" lang="uk">UA</a>
+          <a class="lang-btn active" href="/en/logistics-operations-dashboard.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container crumbs">
+      <a href="/en/">Home</a> / <a href="/en/#cases">Cases</a> / Logistics operations dashboard
+    </div>
+
+    <section class="case-hero">
+      <div class="container">
+        <div class="kicker">CASE · LOGISTICS · AIRTABLE · N8N · CLAUDE AI</div>
+        <h1>Logistics operations dashboard and AI exception handling</h1>
+        <p class="lead">An end-to-end process that makes logistics operations visible, structured and ready for action: from order intake to control over how each exception is resolved.</p>
+        <div class="tag-row">
+          <span class="tag">Airtable</span>
+          <span class="tag">n8n</span>
+          <span class="tag">Claude AI</span>
+          <span class="tag">Telegram Bot API</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>The problem</h2>
+        <p>
+          Operations teams usually see only completed deliveries. What happens between order intake and delivery stays out of sight, so it is impossible to see where time, money and service quality are lost.
+        </p>
+        <p>
+          Delays, incomplete delivery data and failed first delivery attempts disappear into aggregated reporting. The totals show the result but not the reasons. A manager cannot quickly say which orders need attention today, and the team learns about a problem when the customer is already unhappy.
+        </p>
+        <p>
+          The second part of the problem is data. Orders arrive from different channels in different formats, repeat themselves and contain gaps. Until they are brought into one shape, any dashboard shows chaos.
+        </p>
+        <p>
+          The third part is in how the records are structured. If each stage has no record of its own with its time and cost, the duration and the cost of a stage cannot be calculated, and channels cannot be compared with each other. Without that, the conversation about improvement comes down to impressions.
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What was built</h2>
+        <p>I designed a process that accepts orders, validates incoming data, centralizes operational information and brings exceptions to a person for review. Everything sits in one operating loop:</p>
+        <ul class="bullets">
+          <li>an Airtable operations base with six linked tables: orders, clients, staff, stage log, configuration and waste records;</li>
+          <li>an n8n order intake scenario: data normalization, deduplication, creating or updating the Airtable record;</li>
+          <li>a stage log that records the time and cost of each stage, plus formulas that calculate the waste percentage and the labour cost;</li>
+          <li>an AI-assisted exception handler that classifies operational exceptions by severity and sends critical cases for review;</li>
+          <li>Telegram alerts about priority operational events;</li>
+          <li>a KPI dashboard: order volume, waste, on-time delivery, average cost;</li>
+          <li>channel analysis and Pareto analysis, to show the recurring sources of operational waste.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>How the process works</h2>
+        <p>The process has seven steps. Each one builds on the result of the previous step.</p>
+        <ol class="steps">
+          <li><span><strong>Order intake.</strong> The order arrives at a single entry point.</span></li>
+          <li><span><strong>Validation and deduplication.</strong> Data is normalized, duplicates are filtered out, and incomplete records do not enter the base as ready for work.</span></li>
+          <li><span><strong>Operations dashboard.</strong> Orders, stages and costs are in one place, so deviations are visible immediately.</span></li>
+          <li><span><strong>AI-assisted exception classification.</strong> Each exception gets a severity level, and it becomes clear what needs a person and what closes by rules.</span></li>
+          <li><span><strong>Priority routing.</strong> Critical cases go to a person for review instead of standing in a shared queue.</span></li>
+          <li><span><strong>Telegram alerts.</strong> The team learns about priority events immediately, without a morning report.</span></li>
+          <li><span><strong>Resolution control.</strong> Every exception has a status, so it is clear what is closed and what is still dragging.</span></li>
+        </ol>
+        <p style="margin-top:24px;">A person stays in the loop where the cost of a mistake is high. AI prepares the classification and proposes a priority, and an employee makes the decision on a critical case.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What the case shows</h2>
+        <p>The case shows how scattered operational data becomes a managed process in which every participant sees their part of the work.</p>
+        <ul class="bullets">
+          <li>automating the logistics process from order intake to exception resolution;</li>
+          <li>designing an operations dashboard that shows which orders need attention today;</li>
+          <li>structuring data and operational transparency;</li>
+          <li>AI-assisted exception management;</li>
+          <li>human-in-the-loop escalation: a person makes the decision on critical cases;</li>
+          <li>continuous improvement and root-cause analysis.</li>
+        </ul>
+        <div class="note">
+          <h3>What production deployment requires</h3>
+          <p>The case describes a process design. Production deployment also requires role-based access, monitoring, security measures for the specific integrations and deterministic rules for critical conditions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>How it looks</h2>
+        <p>Screenshots from the working project: the tables, workflows, dashboard and alerts that make up the process.</p>
+        <div class="gallery">
+          <figure class="">
+            <img src="/cases/logistics-operations-dashboard--3pl-00-cover.webp" alt="Case cover: a dark green slide with the chain Airtable to n8n to AI agent to Telegram and the headline The waste nobody was counting." loading="lazy" width="1200" height="900" />
+            <figcaption>Case cover: the tools and the main question, where time is lost.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/logistics-operations-dashboard--3pl-01-schema.webp" alt="Airtable automation X2b: Rollback to Waste Record: it runs when the Rollback Reason field is filled, finds the stages of the order, sorts them and creates a waste record." loading="lazy" width="1200" height="900" />
+            <figcaption>Airtable automation: the waste record is created on its own when an order is rolled back.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/logistics-operations-dashboard--3pl-02-stage-logs.webp" alt="Airtable Stage Logs table grouped by order: the stages Picking, Packing, Dock wait, Handoff, Transit and Closing with start and end time, duration, role, rate, stage cost and the reason for the deviation." loading="lazy" width="1200" height="900" />
+            <figcaption>Stage log: every step of an order with its time, role and cost.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/logistics-operations-dashboard--3pl-04-n8n-order-intake.webp" alt="n8n workflow SPL Order Intake Pipeline: order event intake, data normalization, duplicate check, creating or updating an Airtable record." loading="lazy" width="1200" height="900" />
+            <figcaption>Order intake in n8n: normalization, duplicate check, Airtable record.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/logistics-operations-dashboard--3pl-05-n8n-exception-handler.webp" alt="n8n workflow SPL AI Exception Handler: loading the order, preparing the request to Claude, classifying the exception, parsing the response, updating the record and creating an alert." loading="lazy" width="1200" height="900" />
+            <figcaption>Exception classification in n8n: the request to Claude, parsing the response and the alert.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/logistics-operations-dashboard--3pl-07-dashboard-kpi.webp" alt="Ops Dashboard in Airtable: Total Orders 60, Avg Waste 53.1%, budget 684, Avg On-Time 72%, on-time delivery split by website, cold chain and Instagram, with a table of orders below showing status and waste share." loading="lazy" width="1200" height="900" />
+            <figcaption>KPI dashboard: orders, waste, budget and on-time delivery by channel.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/logistics-operations-dashboard--3pl-08-channel-analysis.webp" alt="Channel Analysis page in Airtable: charts of on-time delivery, waste share and cycle time by channel, plus pie charts of cost by channel and on-time delivery by processing type." loading="lazy" width="1200" height="900" />
+            <figcaption>Channel analysis: where on-time delivery falls and costs rise.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/logistics-operations-dashboard--3pl-09-pareto-chart.webp" alt="Pareto Chart in Airtable: the distribution of delay causes with shares of 49.6%, 28.1% and 22.3% and a legend of causes: waiting for picking, incomplete data, failed first delivery attempt." loading="lazy" width="1200" height="900" />
+            <figcaption>Pareto analysis: three causes account for most of the delays.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/logistics-operations-dashboard--3pl-10-telegram-alerts.webp" alt="OmniOps Assist chat in Telegram: bot messages about order ORD-0041 at a medium level and about critical order ORD-0023 with the reason for the delay and a recommended action." loading="lazy" width="1400" height="1050" />
+            <figcaption>Telegram alerts: severity, cause and what to do next.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Stack</h2>
+        <div class="tag-row" style="margin-top:0;">
+          <span class="tag">Airtable</span>
+          <span class="tag">n8n</span>
+          <span class="tag">Claude AI</span>
+          <span class="tag">Telegram Bot API</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="custom-estimate">
+          <div>
+            <h2>Need a loop like this in your logistics?</h2>
+            <p>Message me on WhatsApp with the task you need to close, the services you already use and your timeline. I will reply with an outline of the solution.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/380503866274?text=Case%3A%20logistics%20operations%20dashboard" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Yuliia Brodska</span>
+      <div class="footer-links">
+        <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://juliiyas-newsletter.beehiiv.com/" target="_blank" rel="noopener">beehiiv</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

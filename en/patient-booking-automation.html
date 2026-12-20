@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case: patient appointment booking automation | Yuliia Brodska</title>
+  <meta name="description" content="Booking case: one request creates a Google Calendar event, a patient record in Airtable, a patient confirmation and a manager notification. An n8n workflow." />
+  <meta name="author" content="Yuliia Brodska" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://juliiyabrodska-tech.github.io/en/patient-booking-automation.html" />
+  <link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/patient-booking-automation.html" />
+  <link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/patient-booking-automation.html" />
+  <link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/patient-booking-automation.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Yuliia Brodska" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Case: patient appointment booking automation" />
+  <meta property="og:description" content="One booking request creates a Google Calendar event, a patient record in Airtable and both messages: the patient confirmation and the manager notification." />
+  <meta property="og:url" content="https://juliiyabrodska-tech.github.io/en/patient-booking-automation.html" />
+  <meta property="og:image" content="https://juliiyabrodska-tech.github.io/portrait.jpg" />
+  <meta property="og:image:alt" content="Yuliia Brodska" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Case: patient appointment booking automation" />
+  <meta name="twitter:description" content="One booking request creates a Google Calendar event, a patient record in Airtable and both messages: the patient confirmation and the manager notification." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://juliiyabrodska-tech.github.io/en/patient-booking-automation.html#article",
+      "headline": "Case: patient appointment booking automation",
+      "description": "One booking request creates a Google Calendar event, a patient record in Airtable and both messages: the patient confirmation and the manager notification.",
+      "inLanguage": "en",
+      "url": "https://juliiyabrodska-tech.github.io/en/patient-booking-automation.html",
+      "mainEntityOfPage": "https://juliiyabrodska-tech.github.io/en/patient-booking-automation.html",
+      "image": "https://juliiyabrodska-tech.github.io/portrait.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/",
+        "sameAs": [
+          "https://www.linkedin.com/in/yullia-brodska",
+          "https://github.com/juliiyabrodska-tech"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Appointment booking"
+        },
+        {
+          "@type": "Thing",
+          "name": "Patients"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google Calendar"
+        },
+        {
+          "@type": "Thing",
+          "name": "CRM automation"
+        }
+      ],
+      "keywords": "appointment booking, patients, n8n, Google Calendar, Airtable, CRM, automation"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://juliiyabrodska-tech.github.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cases",
+          "item": "https://juliiyabrodska-tech.github.io/en/#cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Patient appointment booking automation",
+          "item": "https://juliiyabrodska-tech.github.io/en/patient-booking-automation.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+<style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #111215;
+      --muted: #5A5E66;
+      --line: #E2DFD7;
+      --accent: #111215;
+      --tag-bg: #ECEAE3;
+      --container-max: 1380px;
+      --gutter: clamp(16px, 2.5vw, 40px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Case page */
+    .crumbs {
+      padding-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .crumbs a:hover {
+      color: var(--ink);
+    }
+
+    .case-hero {
+      padding-top: 20px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      max-width: 26ch;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    section.block:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+
+    .case-body p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      max-width: 74ch;
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      max-width: 74ch;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 16px;
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      background: var(--ink);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      max-width: 80ch;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+
+    .steps strong {
+      font-weight: 600;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      max-width: 80ch;
+      margin-top: 26px;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .custom-estimate {
+      margin-top: 0;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .custom-estimate h2 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .custom-estimate p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .gallery figure.is-portrait {
+      max-width: 280px;
+    }
+
+    @media (min-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .gallery figure:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .gallery figure.is-portrait,
+      .gallery figure.is-portrait:last-child:nth-child(odd) {
+        max-width: 280px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .custom-estimate {
+        padding: 22px;
+      }
+
+      .steps li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+
+    /* Language switch */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    a.lang-btn {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="/en/">Yuliia Brodska</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/en/#cases">Cases</a>
+          <a href="/en/#pricing">Pricing</a>
+          <a href="/en/#estimator">Estimate</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="lang-btn" href="/cases/patient-booking-automation.html" hreflang="uk" lang="uk">UA</a>
+          <a class="lang-btn active" href="/en/patient-booking-automation.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container crumbs">
+      <a href="/en/">Home</a> / <a href="/en/#cases">Cases</a> / Patient appointment booking automation
+    </div>
+
+    <section class="case-hero">
+      <div class="container">
+        <div class="kicker">CASE · APPOINTMENT BOOKING · N8N · GOOGLE CALENDAR · AIRTABLE</div>
+        <h1>Patient appointment booking automation</h1>
+        <p class="lead">One booking request creates the calendar event, the CRM record and both messages: the patient confirmation and the manager notification.</p>
+        <div class="tag-row">
+          <span class="tag">n8n</span>
+          <span class="tag">Google Calendar</span>
+          <span class="tag">Airtable</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>The problem</h2>
+        <p>
+          Clinics take bookings by phone and by message, and then enter them separately into the calendar and into the patient list. The same information passes through hands twice.
+        </p>
+        <p>
+          Double entry creates discrepancies. The calendar may show one time, the list another, and the confirmation to the patient never sent. The discrepancy shows up at the appointment, when fixing it is expensive.
+        </p>
+        <p>
+          An appointment is an event with a time, a place and a person. When it is created in two systems separately, they drift apart: someone cancelled in the calendar while the patient stayed in the list, or the other way round.
+        </p>
+        <p>
+          The confirmation deserves a separate word. A patient who received no confirmation arrives at random or does not arrive at all, and the clinic finds out at the appointment.
+        </p>
+        <p>
+          The second part of the problem is time. The administrator spends it moving data between systems instead of working with the patient, and every transfer is one more chance for an error.
+        </p>
+        <p>
+          So a single request should immediately create all the necessary records and messages, from one source of data.
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What was built</h2>
+        <p>I designed a process in which one booking request creates the calendar event, the CRM record and both messages. Each step leaves its own record, and all of them come from one request. Everything sits in one loop:</p>
+        <ul class="bullets">
+          <li>an n8n workflow;</li>
+          <li>integration with Google Calendar;</li>
+          <li>a patient CRM in Airtable;</li>
+          <li>a patient confirmation and a manager notification.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>How the process works</h2>
+        <p>The process has four steps. Each one builds on the result of the previous step. The form, the calendar, the CRM and the messages are separate systems, and the process is what keeps them in agreement.</p>
+        <ol class="steps">
+          <li><span><strong>Booking request.</strong> The patient leaves a request through the form, which is the single entry point.</span></li>
+          <li><span><strong>Calendar event.</strong> The request creates an event in Google Calendar, so the appointment time is fixed in the schedule.</span></li>
+          <li><span><strong>Patient record.</strong> A patient record appears in Airtable, and the data does not have to be transferred by hand.</span></li>
+          <li><span><strong>Messages.</strong> The patient receives a confirmation, and the manager receives a notification about the new booking.</span></li>
+        </ol>
+        <p style="margin-top:24px;">The calendar, the CRM and the messages come from one request, so no discrepancies arise between them. A person does not move data but works with the patient.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What the case shows</h2>
+        <p>The case shows how one request replaces the manual transfer of data between several systems. The biggest gain here is not the speed of a single action but the fact that all the records describe the same thing.</p>
+        <ul class="bullets">
+          <li>a single entry point for booking;</li>
+          <li>one request as the source for the calendar, the CRM and the messages;</li>
+          <li>calendar and CRM in agreement without manual reconciliation;</li>
+          <li>the patient confirmation as part of the process rather than a separate action by the administrator;</li>
+          <li>the manager sees the new booking immediately, without a separate message from the administrator;</li>
+          <li>a process that does not depend on the administrator's memory;</li>
+          <li>fewer manual steps, and therefore fewer places for an error.</li>
+        </ul>
+        <div class="note">
+          <h3>The limits of this case</h3>
+          <p>The case describes a process design. It does not report the number of bookings, the no-show rate or the administrator's time saved. What is shown here is how the process is built, not a measured effect.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>How it looks</h2>
+        <p>Screenshots from the working project: the chain in n8n, the calendar, the CRM and the patient confirmation.</p>
+        <div class="gallery">
+          <figure class="">
+            <img src="/cases/patient-booking-automation--patient-01-architecture.webp" alt="n8n workflow diagram: webhook, extraction of the patient data, check that a record exists, check for a free time, event preparation, booking, CRM record and confirmation." loading="lazy" width="1400" height="290" />
+            <figcaption>The chain in n8n: from form to confirmation.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/patient-booking-automation--patient-03-airtable-crm.webp" alt="Appointments List table in Airtable: name, phone, email and appointment date for four patients." loading="lazy" width="1400" height="256" />
+            <figcaption>Records in the CRM: who, when and how to reach them.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/patient-booking-automation--patient-02-calendar.webp" alt="Google Calendar for June 2026 with appointment entries and an open event card for Michael Carter on 20 June, 10:30 to 11:00." loading="lazy" width="1347" height="627" />
+            <figcaption>The calendar event is created on its own.</figcaption>
+          </figure>
+          <figure class="is-portrait">
+            <img src="/cases/patient-booking-automation--patient-04-confirmation.webp" alt="Three Appointment confirmed messages with the patient's details, date, time and a note that they were sent automatically from n8n." loading="lazy" width="527" height="665" />
+            <figcaption>The patient confirmation arrives automatically.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Stack</h2>
+        <div class="tag-row" style="margin-top:0;">
+          <span class="tag">n8n</span>
+          <span class="tag">Google Calendar</span>
+          <span class="tag">Airtable</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="custom-estimate">
+          <div>
+            <h2>Are bookings kept in several places?</h2>
+            <p>Message me on WhatsApp with how bookings are taken today and where they are stored. I will reply with an outline of the solution.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/380503866274?text=Case%3A%20patient%20booking%20automation" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Yuliia Brodska</span>
+      <div class="footer-links">
+        <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://juliiyas-newsletter.beehiiv.com/" target="_blank" rel="noopener">beehiiv</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

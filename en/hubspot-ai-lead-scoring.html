@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case: inbound lead scoring with AI and CRM routing | Yuliia Brodska</title>
+  <meta name="description" content="Sales case: every new lead is scored for buying intent from 1 to 10 with a written rationale, then moves along that score in HubSpot. n8n, Claude API, Slack." />
+  <meta name="author" content="Yuliia Brodska" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://juliiyabrodska-tech.github.io/en/hubspot-ai-lead-scoring.html" />
+  <link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/hubspot-ai-lead-scoring.html" />
+  <link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/hubspot-ai-lead-scoring.html" />
+  <link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/hubspot-ai-lead-scoring.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Yuliia Brodska" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Case: inbound lead scoring with AI and CRM routing" />
+  <meta property="og:description" content="n8n receives a lead through a webhook, Claude API scores buying intent with a written rationale, HubSpot updates the contact, and a hot lead creates a deal and a Slack alert." />
+  <meta property="og:url" content="https://juliiyabrodska-tech.github.io/en/hubspot-ai-lead-scoring.html" />
+  <meta property="og:image" content="https://juliiyabrodska-tech.github.io/portrait.jpg" />
+  <meta property="og:image:alt" content="Yuliia Brodska" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Case: inbound lead scoring with AI and CRM routing" />
+  <meta name="twitter:description" content="n8n receives a lead through a webhook, Claude API scores buying intent with a written rationale, HubSpot updates the contact, and a hot lead creates a deal and a Slack alert." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://juliiyabrodska-tech.github.io/en/hubspot-ai-lead-scoring.html#article",
+      "headline": "Case: inbound lead scoring with AI and CRM routing",
+      "description": "n8n receives a lead through a webhook, Claude API scores buying intent from 1 to 10 with a written rationale, HubSpot updates the contact, a hot lead creates a deal and a Slack alert follows.",
+      "inLanguage": "en",
+      "url": "https://juliiyabrodska-tech.github.io/en/hubspot-ai-lead-scoring.html",
+      "mainEntityOfPage": "https://juliiyabrodska-tech.github.io/en/hubspot-ai-lead-scoring.html",
+      "image": "https://juliiyabrodska-tech.github.io/portrait.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/",
+        "sameAs": [
+          "https://www.linkedin.com/in/yullia-brodska",
+          "https://github.com/juliiyabrodska-tech"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Sales operations"
+        },
+        {
+          "@type": "Thing",
+          "name": "Lead scoring"
+        },
+        {
+          "@type": "Thing",
+          "name": "HubSpot"
+        },
+        {
+          "@type": "Thing",
+          "name": "CRM automation"
+        }
+      ],
+      "keywords": "leads, lead scoring, HubSpot, n8n, Claude API, Slack, routing, sales automation"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://juliiyabrodska-tech.github.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cases",
+          "item": "https://juliiyabrodska-tech.github.io/en/#cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI lead scoring and CRM routing",
+          "item": "https://juliiyabrodska-tech.github.io/en/hubspot-ai-lead-scoring.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+<style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #111215;
+      --muted: #5A5E66;
+      --line: #E2DFD7;
+      --accent: #111215;
+      --tag-bg: #ECEAE3;
+      --container-max: 1380px;
+      --gutter: clamp(16px, 2.5vw, 40px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Case page */
+    .crumbs {
+      padding-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .crumbs a:hover {
+      color: var(--ink);
+    }
+
+    .case-hero {
+      padding-top: 20px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      max-width: 26ch;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    section.block:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+
+    .case-body p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      max-width: 74ch;
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      max-width: 74ch;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 16px;
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      background: var(--ink);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      max-width: 80ch;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+
+    .steps strong {
+      font-weight: 600;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      max-width: 80ch;
+      margin-top: 26px;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .custom-estimate {
+      margin-top: 0;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .custom-estimate h2 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .custom-estimate p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .gallery figure.is-portrait {
+      max-width: 280px;
+    }
+
+    @media (min-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .gallery figure:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .gallery figure.is-portrait,
+      .gallery figure.is-portrait:last-child:nth-child(odd) {
+        max-width: 280px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .custom-estimate {
+        padding: 22px;
+      }
+
+      .steps li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+
+    /* Language switch */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    a.lang-btn {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="/en/">Yuliia Brodska</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/en/#cases">Cases</a>
+          <a href="/en/#pricing">Pricing</a>
+          <a href="/en/#estimator">Estimate</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="lang-btn" href="/cases/hubspot-ai-lead-scoring.html" hreflang="uk" lang="uk">UA</a>
+          <a class="lang-btn active" href="/en/hubspot-ai-lead-scoring.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container crumbs">
+      <a href="/en/">Home</a> / <a href="/en/#cases">Cases</a> / AI lead scoring and CRM routing
+    </div>
+
+    <section class="case-hero">
+      <div class="container">
+        <div class="kicker">CASE · SALES · N8N · CLAUDE API · HUBSPOT · SLACK</div>
+        <h1>Inbound lead scoring with AI and CRM routing</h1>
+        <p class="lead">Every new lead is scored for buying intent before it reaches the CRM and then moves along that score.</p>
+        <div class="tag-row">
+          <span class="tag">n8n</span>
+          <span class="tag">Claude API</span>
+          <span class="tag">HubSpot</span>
+          <span class="tag">Slack</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>The problem</h2>
+        <p>
+          A sales team spends time on inbound leads that had no intent to buy, while hot leads wait in the same queue. What sets the order in which requests are reviewed is chance, not the client's potential.
+        </p>
+        <p>
+          Junk requests become deals and clutter the pipeline. It is hard to see where the real opportunities are and where a form was filled with no need for the product. Every such deal takes time to check and to disqualify.
+        </p>
+        <p>
+          Every request that had no intent to buy goes through the same path as a real opportunity: it is read, it is answered, it is carried in the pipeline. That time does not come back, and the team starts treating the queue as noise.
+        </p>
+        <p>
+          The second part of the problem is in the criteria. When a person scores by eye, the decision can be neither compared across leads nor checked later: it is not visible what the judgement about buying intent rested on.
+        </p>
+        <p>
+          So the score has to appear before the CRM record, come with a rationale and immediately determine the lead's route.
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What was built</h2>
+        <p>I designed a process in which every new lead is scored by AI for buying intent before it reaches the CRM and is routed by that score. Everything sits in one loop:</p>
+        <ul class="bullets">
+          <li>an n8n workflow that receives leads through a webhook;</li>
+          <li>a Claude API request returns a score from 1 to 10 and a short written rationale for each lead;</li>
+          <li>a HubSpot contact update, so a repeat request updates the same record instead of creating a new one;</li>
+          <li>branching logic: a hot lead creates a deal, a cold one goes into a nurture track;</li>
+          <li>Slack notifications about a hot lead;</li>
+          <li>execution history, so every run can be traced.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>How the process works</h2>
+        <p>The process has six steps. Each one builds on the result of the previous step.</p>
+        <ol class="steps">
+          <li><span><strong>Webhook.</strong> A request from the form enters the process at a single entry point.</span></li>
+          <li><span><strong>Intent scoring.</strong> Claude API gives a score from 1 to 10 and adds a short written rationale.</span></li>
+          <li><span><strong>CRM record.</strong> The contact is created or updated in HubSpot, and repeat requests do not breed duplicates.</span></li>
+          <li><span><strong>Branching.</strong> A hot lead goes further through the process, a cold one into the nurture track.</span></li>
+          <li><span><strong>Deal and notification.</strong> A deal is created for a hot lead, and the team gets a message in Slack.</span></li>
+          <li><span><strong>Nurture.</strong> A cold lead stays outside the deal pipeline until there is a reason to work with it as a deal.</span></li>
+        </ol>
+        <p style="margin-top:24px;">AI gives the score, but a person makes the decision to work with the lead. The rationale next to the score gives that person a basis for the decision rather than replacing it.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What the case shows</h2>
+        <p>The case shows how to remove requests with no buying intent from the pipeline and give the team a single criterion for the order of work.</p>
+        <ul class="bullets">
+          <li>buying intent scored before a deal is created;</li>
+          <li>routing by score instead of a shared queue;</li>
+          <li>a clean pipeline: junk requests do not become deals;</li>
+          <li>a rationale next to the score, so the decision can be checked;</li>
+          <li>repeat requests update the same contact;</li>
+          <li>observability: execution history for every run.</li>
+        </ul>
+        <div class="note">
+          <h3>The limits of this case</h3>
+          <p>The case describes a process design. It does not report lead volume, conversion or time saved.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>How it looks</h2>
+        <p>Screenshots from the working project: the workflow, the scores in the CRM and how a hot lead reaches Slack.</p>
+        <div class="gallery">
+          <figure class="">
+            <img src="/cases/hubspot-ai-lead-scoring--hubspot-00-cover.webp" alt="Case cover: the words AI Lead Scoring and CRM Routing and the flow web form to intent score 1 to 10 to contact, deal and Slack alert, with the tags n8n, Claude API, HubSpot and Slack." loading="lazy" width="1280" height="720" />
+            <figcaption>Case cover: from form to alert in six seconds.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/hubspot-ai-lead-scoring--hubspot-01-crm-lead-queue.webp" alt="HubSpot contact list with the columns ai_lead_score and ai_lead_reasoning: scores from 10 to 2 and a short rationale for each lead." loading="lazy" width="1400" height="421" />
+            <figcaption>Scoring in the CRM: the score and the reason side by side in the contact list.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/hubspot-ai-lead-scoring--hubspot-02-workflow-architecture.webp" alt="The n8n workflow in full: Lead Intake, Normalize Data, AI: Score Lead, Validate AI Output, HubSpot: Save Contact and Find Deals, then branching to duplicates, hot leads, a Slack alert and the nurture queue." loading="lazy" width="1400" height="602" />
+            <figcaption>The workflow in full: from the incoming event to the decision on where the lead goes.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/hubspot-ai-lead-scoring--hubspot-04-slack-hot-lead-alert.webp" alt="Slack channel #sales-hot-leads with messages from the Lead Alerts HubSpot CRM bot: company name, score, urgency, confirmed budget and who makes the decision." loading="lazy" width="1400" height="688" />
+            <figcaption>A hot lead arrives in Slack with the reason for its score.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/hubspot-ai-lead-scoring--hubspot-05-crm-contact-hot-lead.webp" alt="HubSpot contact card for Olena Kravets with the properties panel: the field ai_lead_score set to 10 and ai_lead_reasoning with the rationale for the score." loading="lazy" width="1400" height="639" />
+            <figcaption>The same data in the contact card: score and rationale.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/hubspot-ai-lead-scoring--hubspot-12-routing-nurture.webp" alt="An n8n workflow run on 15 September: successful in 5.9 seconds, with the branches Qualified Lead? and Hot Lead? and the steps Skip: Not a Lead and HubSpot: Nurture Deal visible." loading="lazy" width="1400" height="592" />
+            <figcaption>One run: 5.9 seconds from form to decision.</figcaption>
+          </figure>
+          <figure class="is-portrait">
+            <img src="/cases/hubspot-ai-lead-scoring--hubspot-18-execution-history.webp" alt="The Executions panel in n8n: a list of successful runs on 15 September with execution times from 5.3 to 5.9 seconds." loading="lazy" width="280" height="717" />
+            <figcaption>Execution history: a steady 5 to 6 seconds per lead.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Stack</h2>
+        <div class="tag-row" style="margin-top:0;">
+          <span class="tag">n8n</span>
+          <span class="tag">Claude API</span>
+          <span class="tag">HubSpot</span>
+          <span class="tag">Slack</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="custom-estimate">
+          <div>
+            <h2>Need order in your inbound requests?</h2>
+            <p>Message me on WhatsApp with where your leads come from and how you decide today who to call first. I will reply with an outline of the solution.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/380503866274?text=Case%3A%20inbound%20lead%20scoring%20and%20CRM%20routing" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Yuliia Brodska</span>
+      <div class="footer-links">
+        <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://juliiyas-newsletter.beehiiv.com/" target="_blank" rel="noopener">beehiiv</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

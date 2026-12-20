@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case: AI voice agent for inbound calls | Yuliia Brodska</title>
+  <meta name="description" content="An AI voice agent in Vapi handles the inbound call, a router in Make.com processes the result, and every call becomes a structured record in Airtable." />
+  <meta name="author" content="Yuliia Brodska" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://juliiyabrodska-tech.github.io/en/ai-voice-agent.html" />
+  <link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/ai-voice-agent.html" />
+  <link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/ai-voice-agent.html" />
+  <link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/ai-voice-agent.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Yuliia Brodska" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Case: AI voice agent for inbound calls" />
+  <meta property="og:description" content="A voice agent in Vapi answers inbound calls, Make.com processes the result of the conversation, and Airtable stores a structured record of every call." />
+  <meta property="og:url" content="https://juliiyabrodska-tech.github.io/en/ai-voice-agent.html" />
+  <meta property="og:image" content="https://juliiyabrodska-tech.github.io/portrait.jpg" />
+  <meta property="og:image:alt" content="Yuliia Brodska" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Case: AI voice agent for inbound calls" />
+  <meta name="twitter:description" content="A voice agent in Vapi answers inbound calls, Make.com processes the result of the conversation, and Airtable stores a structured record of every call." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://juliiyabrodska-tech.github.io/en/ai-voice-agent.html#article",
+      "headline": "Case: AI voice agent for inbound calls",
+      "description": "A voice agent in Vapi answers inbound calls, Make.com processes the result of the conversation, and Airtable stores a structured record of every call.",
+      "inLanguage": "en",
+      "url": "https://juliiyabrodska-tech.github.io/en/ai-voice-agent.html",
+      "mainEntityOfPage": "https://juliiyabrodska-tech.github.io/en/ai-voice-agent.html",
+      "image": "https://juliiyabrodska-tech.github.io/portrait.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/",
+        "sameAs": [
+          "https://www.linkedin.com/in/yullia-brodska",
+          "https://github.com/juliiyabrodska-tech"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Inbound calls"
+        },
+        {
+          "@type": "Thing",
+          "name": "Voice agent"
+        },
+        {
+          "@type": "Thing",
+          "name": "Vapi"
+        },
+        {
+          "@type": "Thing",
+          "name": "Make.com"
+        },
+        {
+          "@type": "Thing",
+          "name": "Airtable"
+        }
+      ],
+      "keywords": "inbound calls, voice agent, Vapi, Make.com, Airtable, AI, automation"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://juliiyabrodska-tech.github.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cases",
+          "item": "https://juliiyabrodska-tech.github.io/en/#cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI voice agent for inbound calls",
+          "item": "https://juliiyabrodska-tech.github.io/en/ai-voice-agent.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+<style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #111215;
+      --muted: #5A5E66;
+      --line: #E2DFD7;
+      --accent: #111215;
+      --tag-bg: #ECEAE3;
+      --container-max: 1380px;
+      --gutter: clamp(16px, 2.5vw, 40px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Case page */
+    .crumbs {
+      padding-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .crumbs a:hover {
+      color: var(--ink);
+    }
+
+    .case-hero {
+      padding-top: 20px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      max-width: 26ch;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    section.block:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+
+    .case-body p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      max-width: 74ch;
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      max-width: 74ch;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 16px;
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      background: var(--ink);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      max-width: 80ch;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+
+    .steps strong {
+      font-weight: 600;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      max-width: 80ch;
+      margin-top: 26px;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .custom-estimate {
+      margin-top: 0;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .custom-estimate h2 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .custom-estimate p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .gallery figure.is-portrait {
+      max-width: 280px;
+    }
+
+    @media (min-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .gallery figure:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .gallery figure.is-portrait,
+      .gallery figure.is-portrait:last-child:nth-child(odd) {
+        max-width: 280px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .custom-estimate {
+        padding: 22px;
+      }
+
+      .steps li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+
+    /* Language switch */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    a.lang-btn {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="/en/">Yuliia Brodska</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/en/#cases">Cases</a>
+          <a href="/en/#pricing">Pricing</a>
+          <a href="/en/#estimator">Estimate</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="lang-btn" href="/cases/ai-voice-agent.html" hreflang="uk" lang="uk">UA</a>
+          <a class="lang-btn active" href="/en/ai-voice-agent.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container crumbs">
+      <a href="/en/">Home</a> / <a href="/en/#cases">Cases</a> / AI voice agent for inbound calls
+    </div>
+
+    <section class="case-hero">
+      <div class="container">
+        <div class="kicker">CASE · INBOUND CALLS · VAPI · MAKE.COM · AIRTABLE</div>
+        <h1>AI voice agent for inbound calls</h1>
+        <p class="lead">An AI agent answers inbound calls, and the result of every conversation lands in Airtable as a structured record.</p>
+        <div class="tag-row">
+          <span class="tag">Vapi</span>
+          <span class="tag">Make.com</span>
+          <span class="tag">Airtable</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>The problem</h2>
+        <p>
+          Missed and unstructured calls mean lost leads and notes that never reach the CRM. The person who called gets no answer, and the business never learns that the request existed.
+        </p>
+        <p>
+          Every call carries information: who called, what about and what was agreed. If that data stays in someone's head or on a paper note, it cannot be used the next day or a month later.
+        </p>
+        <p>
+          The second part of the problem is in the records. Until calls are turned into records, nobody can see how many there were and how they ended. There is no history of requests and no basis for conclusions about workload.
+        </p>
+        <p>
+          A separate difficulty is that a call has no natural place in the records. A form leaves a record, an email leaves a letter, but a conversation disappears as soon as the receiver is put down. If no record is created after it, the request does not exist for the system.
+        </p>
+        <p>
+          So a first line is needed that takes the call and leaves a structured trace of it in the database, not only a memory with whoever picked up.
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What was built</h2>
+        <p>I set up a voice agent that takes an inbound call and holds the conversation, while the result is processed by a router and stored as a structured record. The voice part and the record-keeping are separated so each can be checked on its own. Everything sits in one loop:</p>
+        <ul class="bullets">
+          <li>voice agent configuration in Vapi;</li>
+          <li>a router in Make.com for call results;</li>
+          <li>an Airtable table for call results;</li>
+          <li>a recorded test call.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>How the process works</h2>
+        <p>The process has four steps. Each one builds on the result of the previous step. The router stands apart from the agent: the conversation and the processing of its result are two different steps.</p>
+        <ol class="steps">
+          <li><span><strong>Inbound call.</strong> The voice agent answers and holds the conversation according to its configuration.</span></li>
+          <li><span><strong>Conversation result.</strong> When the call ends, a result is formed, and the router works with it next.</span></li>
+          <li><span><strong>Router.</strong> Make.com processes the call result and decides what to do with it next.</span></li>
+          <li><span><strong>Record.</strong> The result lands in Airtable as a structured record, so the call does not remain only in the conversation.</span></li>
+        </ol>
+        <p style="margin-top:24px;">The conversation runs by voice, but the trace of it stays in the data. That makes it possible to come back to the call later and see how it ended.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What the case shows</h2>
+        <p>The case shows how a voice request becomes a record that can be worked with further. It also shows the limit: the agent takes the call and captures the result, while the decision on what to do next with the person stays with the team.</p>
+        <ul class="bullets">
+          <li>agent configuration for a conversation scenario rather than a universal answer;</li>
+          <li>a voice agent as the first line for taking calls;</li>
+          <li>turning a conversation into structured data;</li>
+          <li>passing the call result into the database without manual re-entry;</li>
+          <li>the router as a separate step that decides what to do with the result;</li>
+          <li>a test call as the way to check the whole chain before launch;</li>
+          <li>a record of requests that does not depend on who picked up;</li>
+          <li>a record that can be reviewed later instead of relying on memory.</li>
+        </ul>
+        <div class="note">
+          <h3>The limits of this case</h3>
+          <p>The case describes a process design. It does not report the number of calls, the share of missed requests or conversion. What is shown here is how the process is built, not a measured effect.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>How it looks</h2>
+        <p>Screenshots from the working project: the assistant settings, the conversation and the record of the result in the table.</p>
+        <div class="gallery">
+          <figure class="">
+            <img src="/cases/ai-voice-agent--vapi-00-cover.webp" alt="Assistant settings panel in Vapi: a cost of about $0.09 per minute, latency 1480 ms, the transcriber Flux General English, the model Claude Haiku 4.5 and the voice Elliot." loading="lazy" width="1200" height="900" />
+            <figcaption>The Vapi assistant: cost per minute, latency, model and voice.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/ai-voice-agent--vapi-01-call-and-result.webp" alt="Two screens side by side: on the left the transcript of a conversation with the voice assistant, which asks for the project number and logs an exception; on the right the Airtable projects table with statuses." loading="lazy" width="1200" height="900" />
+            <figcaption>The conversation on the left, the Airtable record on the right.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/ai-voice-agent--vapi-02-make-router.webp" alt="A Make.com scenario Vapi tools: Demo_Project_Pipeline: webhook, Airtable record lookup, router and the branches get_project, update_project, approve and logging." loading="lazy" width="1200" height="900" />
+            <figcaption>The agent's tools in Make: the router and the branches to Airtable.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Stack</h2>
+        <div class="tag-row" style="margin-top:0;">
+          <span class="tag">Vapi</span>
+          <span class="tag">Make.com</span>
+          <span class="tag">Airtable</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="custom-estimate">
+          <div>
+            <h2>Losing requests on calls?</h2>
+            <p>Message me on WhatsApp with how calls are taken today and where the notes after them end up. I will reply with an outline of the solution.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/380503866274?text=Case%3A%20AI%20voice%20agent%20for%20inbound%20calls" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Yuliia Brodska</span>
+      <div class="footer-links">
+        <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://juliiyas-newsletter.beehiiv.com/" target="_blank" rel="noopener">beehiiv</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

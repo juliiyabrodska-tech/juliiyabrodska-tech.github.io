@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case: property inspection risk review with AI agents | Yuliia Brodska</title>
+  <meta name="description" content="Property records case: three Google ADK agents review an inspection, find data contradictions and prepare a proposal for human approval. PDF report after approval." />
+  <meta name="author" content="Yuliia Brodska" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://juliiyabrodska-tech.github.io/en/propertyvitals-ai-agent.html" />
+  <link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/propertyvitals-ai-agent.html" />
+  <link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/propertyvitals-ai-agent.html" />
+  <link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/propertyvitals-ai-agent.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Yuliia Brodska" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Case: property inspection risk review with AI agents and human approval" />
+  <meta property="og:description" content="Three Google ADK agents read the evidence in Airtable, find gaps and contradictions, assign risk and priority and save a proposal. Actions start only after a person approves." />
+  <meta property="og:url" content="https://juliiyabrodska-tech.github.io/en/propertyvitals-ai-agent.html" />
+  <meta property="og:image" content="https://juliiyabrodska-tech.github.io/portrait.jpg" />
+  <meta property="og:image:alt" content="Yuliia Brodska" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Case: property inspection risk review with AI agents and human approval" />
+  <meta name="twitter:description" content="Three Google ADK agents read the evidence in Airtable, find gaps and contradictions, assign risk and priority and save a proposal. Actions start only after a person approves." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://juliiyabrodska-tech.github.io/en/propertyvitals-ai-agent.html#article",
+      "headline": "Case: property inspection risk review with AI agents and human approval",
+      "description": "Three Google ADK agents read the evidence in Airtable, find gaps and contradictions, assign risk and priority and save a proposal. Actions start only after human approval.",
+      "inLanguage": "en",
+      "url": "https://juliiyabrodska-tech.github.io/en/propertyvitals-ai-agent.html",
+      "mainEntityOfPage": "https://juliiyabrodska-tech.github.io/en/propertyvitals-ai-agent.html",
+      "image": "https://juliiyabrodska-tech.github.io/portrait.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/",
+        "sameAs": [
+          "https://www.linkedin.com/in/yullia-brodska",
+          "https://github.com/juliiyabrodska-tech"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Property records"
+        },
+        {
+          "@type": "Thing",
+          "name": "Property condition assessment"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google ADK"
+        },
+        {
+          "@type": "Thing",
+          "name": "Human-in-the-loop approval"
+        }
+      ],
+      "keywords": "property records, property condition assessment, Google ADK, Gemini, MCP, Airtable, Google Apps Script, Google Drive, AI agents"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://juliiyabrodska-tech.github.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cases",
+          "item": "https://juliiyabrodska-tech.github.io/en/#cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Property inspection risk review",
+          "item": "https://juliiyabrodska-tech.github.io/en/propertyvitals-ai-agent.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+<style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #111215;
+      --muted: #5A5E66;
+      --line: #E2DFD7;
+      --accent: #111215;
+      --tag-bg: #ECEAE3;
+      --container-max: 1380px;
+      --gutter: clamp(16px, 2.5vw, 40px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Case page */
+    .crumbs {
+      padding-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .crumbs a:hover {
+      color: var(--ink);
+    }
+
+    .case-hero {
+      padding-top: 20px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      max-width: 26ch;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    section.block:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+
+    .case-body p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      max-width: 74ch;
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      max-width: 74ch;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 16px;
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      background: var(--ink);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      max-width: 80ch;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+
+    .steps strong {
+      font-weight: 600;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      max-width: 80ch;
+      margin-top: 26px;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .custom-estimate {
+      margin-top: 0;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .custom-estimate h2 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .custom-estimate p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .gallery figure.is-portrait {
+      max-width: 280px;
+    }
+
+    @media (min-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .gallery figure:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .gallery figure.is-portrait,
+      .gallery figure.is-portrait:last-child:nth-child(odd) {
+        max-width: 280px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .custom-estimate {
+        padding: 22px;
+      }
+
+      .steps li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+
+    /* Language switch */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    a.lang-btn {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="/en/">Yuliia Brodska</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/en/#cases">Cases</a>
+          <a href="/en/#pricing">Pricing</a>
+          <a href="/en/#estimator">Estimate</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="lang-btn" href="/cases/propertyvitals-ai-agent.html" hreflang="uk" lang="uk">UA</a>
+          <a class="lang-btn active" href="/en/propertyvitals-ai-agent.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container crumbs">
+      <a href="/en/">Home</a> / <a href="/en/#cases">Cases</a> / Property inspection risk review
+    </div>
+
+    <section class="case-hero">
+      <div class="container">
+        <div class="kicker">CASE · PROPERTY RECORDS · GOOGLE ADK · GEMINI · AIRTABLE</div>
+        <h1>Property inspection risk review with AI agents and human approval</h1>
+        <p class="lead">Three Google ADK agents review one inspection at a time and save a structured proposal for human approval. Nothing operational happens until a person makes the decision.</p>
+        <div class="tag-row">
+          <span class="tag">Google ADK</span>
+          <span class="tag">Gemini</span>
+          <span class="tag">MCP</span>
+          <span class="tag">Airtable API</span>
+          <span class="tag">Airtable</span>
+          <span class="tag">Google Apps Script</span>
+          <span class="tag">Google Drive</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>The problem</h2>
+        <p>
+          Teams that keep records on the condition of buildings hold inspection facts, repair findings, scores and savings in separate records. To see the state of one property, those records have to be assembled by hand.
+        </p>
+        <p>
+          Manual review is slow, and contradictions between records are easy to miss. A system can be recorded as in good condition while a finding about replacing it carries high criticality. Another typical gap: there is a savings line for the roof but no matching roof finding.
+        </p>
+        <p>
+          The second problem is in the sequence. A recommendation can be applied before the evidence it is built on has been checked. The decision then looks justified, although its grounds have not been reconciled.
+        </p>
+        <p>
+          So a layer is needed that collects evidence, finds gaps and contradictions and presents the decision in a structured form, while leaving the final word to a person.
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What was built</h2>
+        <p>I designed a layer of three Google ADK agents: they review one inspection at a time and save a structured proposal for human approval. Everything sits in one loop:</p>
+        <ul class="bullets">
+          <li>the inspection data agent reads the linked evidence in Airtable through MCP;</li>
+          <li>the risk assessment agent finds missing or contradictory data and assigns risk and priority;</li>
+          <li>the recommendation agent writes the owner summary and the next steps and saves them with the status Proposed;</li>
+          <li>a person sets the status to Approved or Rejected;</li>
+          <li>Google Apps Script generates a PDF, saves it to Google Drive and attaches it to the Airtable record.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>How the process works</h2>
+        <p>The process has five steps. Each one builds on the result of the previous step.</p>
+        <ol class="steps">
+          <li><span><strong>One inspection at a time.</strong> An inspection is taken into work together with all its linked records, not in separate parts.</span></li>
+          <li><span><strong>Reading the evidence.</strong> The data agent works only with the linked records in Airtable through MCP.</span></li>
+          <li><span><strong>Risk assessment.</strong> The agent finds missing or contradictory data and assigns risk and priority.</span></li>
+          <li><span><strong>Proposal.</strong> The recommendation agent writes the owner summary and the next steps. The record gets the status Proposed.</span></li>
+          <li><span><strong>Approval.</strong> A person sets Approved or Rejected. Only after that is the PDF generated and attached to the record.</span></li>
+        </ol>
+        <p style="margin-top:24px;">A person stays in the loop where the cost of a mistake is high. The agents prepare the evidence, the assessment and the recommendation, and an employee makes the decision.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What the case shows</h2>
+        <p>On the test record Property-004 the process found a contradiction between the condition of the heating, ventilation and air-conditioning system, recorded as good, and a finding about replacing it with high criticality. A second finding: a savings line for the roof with no matching roof finding. The record received the status Needs review, high risk and the nearest priority, and the actions required approval. Approved analyses reached the status of a ready PDF with the report attached.</p>
+        <ul class="bullets">
+          <li>designing an agent layer on top of an existing data collection pipeline;</li>
+          <li>separating the roles: reading evidence, assessing risk and recommending are not mixed in one step;</li>
+          <li>human approval as a mandatory step before any action;</li>
+          <li>document flow: the PDF report is attached to the Airtable record after approval;</li>
+          <li>building on the earlier PropertyVitals pipeline in Make.com and on a multi-agent design from a client support project.</li>
+        </ul>
+        <div class="note">
+          <h3>Security and control</h3>
+          <p>The agents work only with linked evidence and do not invent missing facts or costs. Structured output schemas constrain the values of risk, priority and actions. The agent writes a proposal, not an instruction: contractor contacts and work orders are outside its authority, and the PDF is generated only after human approval.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>How it looks</h2>
+        <p>Screenshots from the working project: the agent design, one analysis run and how an approved report reaches the record.</p>
+        <div class="gallery">
+          <figure class="">
+            <img src="/cases/propertyvitals-ai-agent--pv-agent-01-cover.webp" alt="Case cover: the words PropertyVitals AI Agent and the flow Inspection Risk Review to Human Approval to PDF Report with icons for analysis, risk, report, Airtable and PDF." loading="lazy" width="1400" height="1050" />
+            <figcaption>Case cover: from inspection to an approved PDF report.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/propertyvitals-ai-agent--pv-agent-02-architecture.webp" alt="Agent diagram in Google ADK: the propertyvitals_workflow node with the subordinate inspection_data_agent, risk_assessment_agent and recommendation_agent and the McpToolset tool, next to JSON with the Property-004 inspection data." loading="lazy" width="1400" height="672" />
+            <figcaption>Agent structure in ADK: three roles and the data access tool.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/propertyvitals-ai-agent--pv-agent-03-live-analysis.webp" alt="ADK window showing the Property-004 analysis run: a request that forbids operational actions, a call to the get_inspection_bundle tool, JSON with the inspection facts, a risk rating of high and a recommendation of urgent escalation." loading="lazy" width="1400" height="674" />
+            <figcaption>One run: the agent reads the evidence, assesses risk and proposes an action.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/propertyvitals-ai-agent--pv-agent-04-risk-review.webp" alt="Agent_Analyses table in Airtable: the records Property-004, Property-003 and Property-006 with data quality, risk level, priority, recommended action, approval status and the list of contradictions." loading="lazy" width="1400" height="406" />
+            <figcaption>Risk level, priority and recommended action for each property.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/propertyvitals-ai-agent--pv-agent-05-approved-reports.webp" alt="Approval Pipeline kanban in Airtable: the columns Proposed, Approved and Rejected with analysis cards, risk level and recommended action." loading="lazy" width="1400" height="649" />
+            <figcaption>Human approval: Proposed, Approved, Rejected.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/propertyvitals-ai-agent--pv-agent-06-pdf-delivery.webp" alt="Airtable table with the columns PDF Status, Report PDF URL, Approved At and AI Report PDF: records with the status Ready, a link to the Google Drive file and the approval date." loading="lazy" width="1400" height="406" />
+            <figcaption>After approval: PDF status, file link and date.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/propertyvitals-ai-agent--pv-agent-07-attachment-preview.webp" alt="The same list with the PDF report preview open: the first page of the PropertyVitals report and the file name PropertyVitals_Property-003_AI_Assessment_2026-09-08_1508.pdf." loading="lazy" width="1400" height="654" />
+            <figcaption>The report is attached to the record and opens in the preview.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/propertyvitals-ai-agent--pv-agent-08-owner-summary.webp" alt="Airtable table with the columns Owner Summary and Next Steps: a short summary for each property and the next steps for the inspector." loading="lazy" width="1400" height="405" />
+            <figcaption>Owner summary and next steps.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Stack</h2>
+        <div class="tag-row" style="margin-top:0;">
+          <span class="tag">Google ADK</span>
+          <span class="tag">Gemini</span>
+          <span class="tag">MCP</span>
+          <span class="tag">Airtable API</span>
+          <span class="tag">Airtable</span>
+          <span class="tag">Google Apps Script</span>
+          <span class="tag">Google Drive</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="custom-estimate">
+          <div>
+            <h2>Need risk review for your properties?</h2>
+            <p>Message me on WhatsApp with the data you already collect and where decisions are made today. I will reply with an outline of the solution.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/380503866274?text=Case%3A%20property%20inspection%20risk%20review" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Yuliia Brodska</span>
+      <div class="footer-links">
+        <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://juliiyas-newsletter.beehiiv.com/" target="_blank" rel="noopener">beehiiv</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

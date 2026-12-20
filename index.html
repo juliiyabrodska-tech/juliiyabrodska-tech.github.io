@@ -213,6 +213,24 @@
       color: var(--ink);
     }
 
+    .pillar-card p.pillar-proof {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .pillar-card p.pillar-proof b {
+      font-weight: 800;
+      color: #0E9E6A;
+    }
+
+    .pricing-note {
+      margin: 18px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
     .cta-row {
       display: flex;
       flex-wrap: wrap;
@@ -459,9 +477,25 @@
     /* Experience */
     .experience-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
+
+    .experience-item .exp-co {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #0E9E6A;
+      margin-bottom: 6px;
+    }
+
+    .experience-item h3 {
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
 
     .experience-item h3 {
       margin: 0 0 6px;
@@ -607,6 +641,7 @@
               <p>
                 Нижча собівартість операцій, швидший цикл від замовлення до виконання, менше помилок і стійкий ефект, який не зникає після завершення проєкту.
               </p>
+              <p class="pillar-proof">У фармацевтичному 3PL-бізнесі поєднання Lean і AI-автоматизації дало зростання виручки на <b>126%</b> у 2023 році, знизило транспортні витрати на <b>29%</b> і <b>втричі</b> підвищило продуктивність команди.</p>
             </div>
           </div>
 
@@ -683,12 +718,19 @@
         </div>
         <div class="experience-grid">
           <div class="experience-item">
-            <h3>Фармацевтична дистрибуція та хаб 6 000 м²</h3>
-            <p>Запуск автоматизованого розподільчого центру під ліцензійні вимоги та Lean-оптимізація (команда 100+).</p>
+            <span class="exp-co">АТ «Укрпошта» · 2025</span>
+            <h3>Директорка бізнес-юніту «Укрпошта.Аптека»</h3>
+            <p>Масштабування сервісу «Укрпошта.Аптека»: розвиток замовлення ліків від пілоту до покриття 26 000+ населених пунктів.</p>
           </div>
           <div class="experience-item">
-            <h3>Масштабування сервісу «Укрпошта.Аптека»</h3>
-            <p>Розвиток замовлення ліків від пілоту до покриття 26 000+ населених пунктів.</p>
+            <span class="exp-co">LLC PHARMWAY TRAIDING · 2020–2025</span>
+            <h3>Операційна, потім виконавча директорка</h3>
+            <p>Фармацевтична дистрибуція та хаб 6 000 м²: запуск автоматизованого розподільчого центру під ліцензійні вимоги та Lean-оптимізація (команда 100+).</p>
+          </div>
+          <div class="experience-item">
+            <span class="exp-co">Johnson &amp; Johnson · 2009–2017</span>
+            <h3>Продажі та маркетинг</h3>
+            <p>Будувала бренди й комерційні напрями, вела ключових національних клієнтів.</p>
           </div>
         </div>
       </div>
@@ -698,7 +740,7 @@
       <div class="container">
         <div class="pilot-banner">
           <span class="pilot-badge">-20%</span>
-          <span class="pilot-title">Пілотна пропозиція для перших 3 non-NDA кейсів</span>
+          <span class="pilot-title">Пілотна пропозиція для перших трьох кейсів без NDA</span>
           <div class="pilot-sub">Публічний розбір результатів без комерційної таємниці</div>
         </div>
 
@@ -743,10 +785,12 @@
           </article>
         </div>
 
+        <p class="pricing-note">Ціни орієнтовні. Точну вартість називаю після аудиту процесу.</p>
+
         <div id="estimator" class="custom-estimate">
           <div>
             <h3>Отримайте індивідуальний розрахунок</h3>
-            <p>Напишіть мені у WhatsApp задачу, поточні сервіси та бажаний термін — я відповім із попередньою схемою рішення та точною вартістю.</p>
+            <p>Напишіть мені у WhatsApp задачу, поточні сервіси та бажаний термін. Я відповім попередньою схемою рішення та точною вартістю.</p>
           </div>
           <a class="btn btn-primary" href="https://wa.me/380503866274?text=Custom%20estimate%20request" target="_blank" rel="noopener">Написати у WhatsApp</a>
         </div>

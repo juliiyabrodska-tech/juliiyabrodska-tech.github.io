@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case: packaging specs from PDF to data with AI, plus a 3D configurator | Yuliia Brodska</title>
+  <meta name="description" content="n8n and OpenAI extract packaging parameters from a PDF spec, Airtable runs the project, Make.com sends approval alerts to Telegram, and a 3D configurator shows the packaging." />
+  <meta name="author" content="Yuliia Brodska" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://juliiyabrodska-tech.github.io/en/ai-packaging-spec-extraction.html" />
+  <link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/ai-packaging-spec-extraction.html" />
+  <link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/ai-packaging-spec-extraction.html" />
+  <link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/ai-packaging-spec-extraction.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Yuliia Brodska" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Case: packaging specs from PDF to data with AI, plus a 3D configurator" />
+  <meta property="og:description" content="n8n and OpenAI extract packaging parameters from a PDF spec, Airtable runs the project, Make.com sends approval alerts to Telegram, and a 3D configurator shows the packaging." />
+  <meta property="og:url" content="https://juliiyabrodska-tech.github.io/en/ai-packaging-spec-extraction.html" />
+  <meta property="og:image" content="https://juliiyabrodska-tech.github.io/portrait.jpg" />
+  <meta property="og:image:alt" content="Yuliia Brodska" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Case: packaging specs from PDF to data with AI, plus a 3D configurator" />
+  <meta name="twitter:description" content="n8n and OpenAI extract packaging parameters from a PDF spec, Airtable runs the project, Make.com sends approval alerts to Telegram, and a 3D configurator shows the packaging." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://juliiyabrodska-tech.github.io/en/ai-packaging-spec-extraction.html#article",
+      "headline": "Case: packaging specs from PDF to data with AI, plus a 3D configurator",
+      "description": "n8n and OpenAI extract packaging parameters from a PDF spec, Airtable runs the project, Make.com sends approval alerts to Telegram, and a 3D configurator shows the packaging.",
+      "inLanguage": "en",
+      "url": "https://juliiyabrodska-tech.github.io/en/ai-packaging-spec-extraction.html",
+      "mainEntityOfPage": "https://juliiyabrodska-tech.github.io/en/ai-packaging-spec-extraction.html",
+      "image": "https://juliiyabrodska-tech.github.io/portrait.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/",
+        "sameAs": [
+          "https://www.linkedin.com/in/yullia-brodska",
+          "https://github.com/juliiyabrodska-tech"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Packaging specifications"
+        },
+        {
+          "@type": "Thing",
+          "name": "PDF data extraction"
+        },
+        {
+          "@type": "Thing",
+          "name": "3D configurator"
+        },
+        {
+          "@type": "Thing",
+          "name": "Process automation"
+        }
+      ],
+      "keywords": "packaging, specifications, PDF, data extraction, n8n, OpenAI, Airtable, Make.com, Telegram, 3D configurator"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://juliiyabrodska-tech.github.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cases",
+          "item": "https://juliiyabrodska-tech.github.io/en/#cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Packaging specs from PDF to data with AI, plus a 3D configurator",
+          "item": "https://juliiyabrodska-tech.github.io/en/ai-packaging-spec-extraction.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #111215;
+      --muted: #5A5E66;
+      --line: #E2DFD7;
+      --accent: #111215;
+      --tag-bg: #ECEAE3;
+      --container-max: 1380px;
+      --gutter: clamp(16px, 2.5vw, 40px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Case page */
+    .crumbs {
+      padding-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .crumbs a:hover {
+      color: var(--ink);
+    }
+
+    .case-hero {
+      padding-top: 20px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      max-width: 26ch;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    section.block:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+
+    .case-body p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      max-width: 74ch;
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      max-width: 74ch;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 16px;
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      background: var(--ink);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      max-width: 80ch;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+
+    .steps strong {
+      font-weight: 600;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      max-width: 80ch;
+      margin-top: 26px;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .custom-estimate {
+      margin-top: 0;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .custom-estimate h2 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .custom-estimate p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .gallery figure.is-portrait {
+      max-width: 280px;
+    }
+
+    @media (min-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .gallery figure:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .gallery figure.is-portrait,
+      .gallery figure.is-portrait:last-child:nth-child(odd) {
+        max-width: 280px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .custom-estimate {
+        padding: 22px;
+      }
+
+      .steps li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+
+    /* Language switch */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    a.lang-btn {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* Video (added Dec 2026) */
+    .case-video {
+      margin: 0;
+      max-width: 960px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .case-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
+    .case-video.is-vertical {
+      max-width: 360px;
+    }
+
+    .case-video + .case-video {
+      margin-top: 28px;
+    }
+
+    .case-video.only-narrow {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .case-video.only-wide {
+        display: none;
+      }
+
+      .case-video.only-narrow {
+        display: block;
+        max-width: 360px;
+      }
+    }
+
+    .case-video figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="/en/">Yuliia Brodska</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/en/#cases">Cases</a>
+          <a href="/en/#pricing">Pricing</a>
+          <a href="/en/#estimator">Estimate</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="lang-btn" href="/cases/ai-packaging-spec-extraction.html" hreflang="uk" lang="uk">UA</a>
+          <a class="lang-btn active" href="/en/ai-packaging-spec-extraction.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container crumbs">
+      <a href="/en/">Home</a> / <a href="/en/#cases">Cases</a> / Packaging specs from PDF to data with AI, plus a 3D configurator
+    </div>
+
+    <section class="case-hero">
+      <div class="container">
+        <div class="kicker">CASE · PACKAGING · N8N · OPENAI · VAPI</div>
+        <h1>Packaging specs from PDF to data with AI, plus a 3D configurator</h1>
+        <p class="lead">A PDF specification becomes a structured record in Airtable, and the project moves through a tracked pipeline to a 3D preview of the packaging.</p>
+        <div class="tag-row">
+          <span class="tag">n8n</span>
+          <span class="tag">OpenAI</span>
+          <span class="tag">Vapi</span>
+          <span class="tag">Claude</span>
+          <span class="tag">Make.com</span>
+          <span class="tag">Airtable</span>
+          <span class="tag">Google Drive</span>
+          <span class="tag">Telegram</span>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Video</h2>
+        <figure class="case-video">
+          <video controls playsinline preload="none" poster="/media/ai-packaging-spec-extraction-poster.webp" src="/media/ai-packaging-spec-extraction.mp4"></video>
+        </figure>
+      </div>
+    </section>
+
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>The problem</h2>
+        <p>Packaging orders arrive as PDF specifications. Someone opens each file and retypes dimensions, materials and print parameters into a system by hand.</p>
+        <p>Every manual transfer means a risk of a wrong figure and a delay until someone gets to the document. A mistake in a size or a material shows up when it is already expensive to fix.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What was built</h2>
+        <p>The case has two parts. In the first, the PDF goes in, structured data comes out, and the project moves through a tracked pipeline:</p>
+        <ul class="bullets">
+          <li>an n8n pipeline: the PDF spec is taken from Google Drive, an AI agent on OpenAI GPT-5 Mini extracts the packaging parameters, and a separate step normalises the answer;</li>
+          <li>an Airtable base with tables for projects, technical specifications and AI analysis;</li>
+          <li>a log of every AI analysis run with the prompt version and confidence level;</li>
+          <li>a Make.com scenario that messages a Telegram group when a project&#x27;s approval status changes;</li>
+          <li>a 3D packaging configurator with a live preview, in Ukrainian and English.</li></ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>How the process works</h2>
+        <p>The process has six steps. People work with checked data, not with the PDF.</p>
+        <ol class="steps">
+          <li><span><strong>PDF upload.</strong> The order specification lands in Google Drive, where n8n picks it up.</span></li>
+          <li><span><strong>Extraction.</strong> An AI agent on OpenAI GPT-5 Mini reads the document and returns dimensions, materials and print parameters.</span></li>
+          <li><span><strong>Normalisation.</strong> A separate n8n step brings the AI answer to one format.</span></li>
+          <li><span><strong>Record.</strong> The project data lands in Airtable, and every AI analysis run is logged in its own table.</span></li>
+          <li><span><strong>Approval and alerts.</strong> When the approval status changes, Make.com sends a message to a Telegram group.</span></li>
+          <li><span><strong>3D preview.</strong> The configurator shows the packaging with the chosen parameters.</span></li></ol>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Part 2: a voice agent for the project pipeline</h2>
+        <p>The second part works with the same Airtable project pipeline, but over a phone call:</p>
+        <ul class="bullets">
+          <li>a Vapi voice assistant takes the call: Deepgram transcribes speech, and the Claude Haiku 4.5 model writes the answers;</li>
+          <li>a Make.com scenario «Vapi tools» receives the request through a webhook and finds the project in Airtable;</li>
+          <li>a router runs one of four tools: get the project status, update the gloss level, approve the project or log an engineering exception;</li>
+          <li>the change is written to Airtable, and the assistant gets the response and speaks it.</li></ul>
+        <p style="margin-top:24px;">The call recording and screenshots of this part are in the case <a href="/en/ai-voice-agent.html" style="text-decoration:underline;">«AI voice agent for inbound calls»</a>.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What the case shows</h2>
+        <ul class="bullets">
+          <li>data extraction from PDF without retyping;</li>
+          <li>normalised parameters, so every project has the same format;</li>
+          <li>voice access to the same pipeline: status, a parameter change or an approval in one call;</li>
+          <li>an AI analysis log that shows the confidence behind each result;</li>
+          <li>a project pipeline with statuses and alerts instead of email threads;</li>
+          <li>a 3D packaging preview that a client understands faster than a table.</li></ul>
+        <div class="note">
+          <h3>Scope of this case</h3>
+          <p>This case shows how the process is built. Order volumes, error counts and time saved are not given here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What it looks like</h2>
+        <p>Screenshots from the working project: the input spec, the n8n pipeline, the Airtable tables and the Telegram alerts. The 3D configurator is shown in the video above.</p>
+        <div class="gallery">
+          <figure class="is-portrait">
+            <img src="/cases/ai-packaging-spec-extraction--pack-01-input-spec.webp" alt="Technical packaging passport PDF with dimensions, materials and print parameters." loading="lazy" width="910" height="1287" />
+            <figcaption>Input: the packaging specification PDF.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/ai-packaging-spec-extraction--pack-02-n8n-pipeline.webp" alt="n8n workflow: manual trigger, PDF from Google Drive, AI agent, normalisation and two Airtable steps." loading="lazy" width="1467" height="607" />
+            <figcaption>The n8n pipeline: from the PDF in Google Drive to Airtable records.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/ai-packaging-spec-extraction--pack-03-extraction-engine.webp" alt="n8n AI agent node with the OpenAI GPT-5 Mini model and the output normalisation node." loading="lazy" width="777" height="557" />
+            <figcaption>Extraction and normalisation: an AI agent on OpenAI GPT-5 Mini.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/ai-packaging-spec-extraction--pack-04-airtable-sync.webp" alt="Two n8n nodes that write project data and the AI analysis to Airtable." loading="lazy" width="687" height="552" />
+            <figcaption>Writing project data and the analysis log to Airtable.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/ai-packaging-spec-extraction--pack-05-projects-portfolio.webp" alt="Airtable project table with statuses, approvals and client feedback." loading="lazy" width="1600" height="726" />
+            <figcaption>Airtable project pipeline with statuses and approvals.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/ai-packaging-spec-extraction--pack-06-technical-specs.webp" alt="Technical Specs table in Airtable with can height, gloss and camera parameters." loading="lazy" width="1022" height="326" />
+            <figcaption>Technical specifications per project.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/ai-packaging-spec-extraction--pack-07-ai-analysis.webp" alt="AI_Analysis table in Airtable with confidence, summary and insights." loading="lazy" width="1547" height="490" />
+            <figcaption>AI analysis log: prompt version, confidence, insights.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/ai-packaging-spec-extraction--pack-08-make-approval-alerts.webp" alt="Two-module Make.com scenario: watch Airtable records and send a Telegram bot message." loading="lazy" width="1317" height="727" />
+            <figcaption>Make.com scenario for approval alerts.</figcaption>
+          </figure>
+          <figure class="is-portrait">
+            <img src="/cases/ai-packaging-spec-extraction--pack-09-telegram-alerts.webp" alt="Telegram group with project approval update messages." loading="lazy" width="587" height="996" />
+            <figcaption>Approval updates in the Telegram group.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Stack</h2>
+        <div class="tag-row" style="margin-top:0;"><span class="tag">n8n</span>
+          <span class="tag">OpenAI</span>
+          <span class="tag">Vapi</span>
+          <span class="tag">Claude</span>
+          <span class="tag">Make.com</span>
+          <span class="tag">Airtable</span>
+          <span class="tag">Google Drive</span>
+          <span class="tag">Telegram</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="custom-estimate">
+          <div>
+            <h2>Retyping data from documents?</h2>
+            <p>Message me on WhatsApp with which documents you receive and where you retype their data today. I will reply with an outline of the solution.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/380503866274?text=Case%3A%20Packaging%20specs%20from%20PDF%20to%20data%20with%20AI%2C%20plus%20a%203D%20configurator" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Yuliia Brodska</span>
+      <div class="footer-links">
+        <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

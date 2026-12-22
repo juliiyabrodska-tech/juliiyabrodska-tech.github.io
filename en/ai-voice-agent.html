@@ -525,6 +525,51 @@
       background: var(--ink);
       color: var(--surface);
     }
+
+    /* Video (added Dec 2026) */
+    .case-video {
+      margin: 0;
+      max-width: 960px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .case-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
+    .case-video.is-vertical {
+      max-width: 360px;
+    }
+
+    .case-video + .case-video {
+      margin-top: 28px;
+    }
+
+    .case-video.only-narrow {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .case-video.only-wide {
+        display: none;
+      }
+
+      .case-video.only-narrow {
+        display: block;
+        max-width: 360px;
+      }
+    }
+
+    .case-video figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
   </style>
 </head>
 
@@ -556,6 +601,7 @@
         <div class="kicker">CASE · INBOUND CALLS · VAPI · MAKE.COM · AIRTABLE</div>
         <h1>AI voice agent for inbound calls</h1>
         <p class="lead">An AI agent answers inbound calls, and the result of every conversation lands in Airtable as a structured record.</p>
+        <p class="lead" style="margin-top:14px;">This agent is the second part of the case <a href="/en/ai-packaging-spec-extraction.html" style="text-decoration:underline;">«Packaging specs from PDF to data with AI, plus a 3D configurator»</a>: it works with the same Airtable project pipeline.</p>
         <div class="tag-row">
           <span class="tag">Vapi</span>
           <span class="tag">Make.com</span>
@@ -563,6 +609,28 @@
         </div>
       </div>
     </section>
+
+
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Video</h2>
+        <figure class="case-video only-wide">
+          <video controls playsinline preload="none" poster="/media/ai-voice-agent-dialog-poster.webp" src="/media/ai-voice-agent-dialog.mp4"></video>
+          <figcaption>A dialogue with the voice agent: it finds the project in the database and logs a non-standard request as an exception. The video has sound.</figcaption>
+        </figure>
+        <figure class="case-video only-narrow">
+          <video controls playsinline preload="none" poster="/media/ai-voice-agent-dialog-vertical-poster.webp" src="/media/ai-voice-agent-dialog-vertical.mp4"></video>
+          <figcaption>A dialogue with the voice agent: it finds the project in the database and logs a non-standard request as an exception. The video has sound.</figcaption>
+        </figure>
+        <figure class="case-video">
+          <video controls playsinline preload="none" poster="/media/ai-voice-agent-poster.webp" src="/media/ai-voice-agent.mp4"></video>
+          <figcaption>The full call recording. The video has sound. Click to play.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+
 
     <section class="block">
       <div class="container case-body">
@@ -643,7 +711,7 @@
             <figcaption>The Vapi assistant: cost per minute, latency, model and voice.</figcaption>
           </figure>
           <figure class="">
-            <img src="/cases/ai-voice-agent--vapi-01-call-and-result.webp" alt="Two screens side by side: on the left the transcript of a conversation with the voice assistant, which asks for the project number and logs an exception; on the right the Airtable projects table with statuses." loading="lazy" width="1200" height="900" />
+            <img src="/cases/ai-voice-agent--vapi-01-call-and-result.webp" alt="Two screens side by side: on the left the transcript of a conversation with the voice assistant, which asks for the project number and logs an exception; on the right the Airtable projects table with statuses." loading="lazy" width="1600" height="752" />
             <figcaption>The conversation on the left, the Airtable record on the right.</figcaption>
           </figure>
           <figure class="">
@@ -684,7 +752,6 @@
       <div class="footer-links">
         <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://juliiyas-newsletter.beehiiv.com/" target="_blank" rel="noopener">beehiiv</a>
       </div>
     </div>
   </footer>

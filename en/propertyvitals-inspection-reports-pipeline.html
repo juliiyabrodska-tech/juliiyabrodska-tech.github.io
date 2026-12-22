@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case: home inspection reports: from form to PDF with AI analysis | Yuliia Brodska</title>
+  <meta name="description" content="A pipeline from inspection form to finished PDF: Claude analyses the findings, Google Apps Script computes a weighted score and builds the report, Airtable stores the result." />
+  <meta name="author" content="Yuliia Brodska" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://juliiyabrodska-tech.github.io/en/propertyvitals-inspection-reports-pipeline.html" />
+  <link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/propertyvitals-inspection-reports-pipeline.html" />
+  <link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/propertyvitals-inspection-reports-pipeline.html" />
+  <link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/propertyvitals-inspection-reports-pipeline.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Yuliia Brodska" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Case: home inspection reports: from form to PDF with AI analysis" />
+  <meta property="og:description" content="A pipeline from inspection form to finished PDF: Claude analyses the findings, Google Apps Script computes a weighted score and builds the report, Airtable stores the result." />
+  <meta property="og:url" content="https://juliiyabrodska-tech.github.io/en/propertyvitals-inspection-reports-pipeline.html" />
+  <meta property="og:image" content="https://juliiyabrodska-tech.github.io/portrait.jpg" />
+  <meta property="og:image:alt" content="Yuliia Brodska" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Case: home inspection reports: from form to PDF with AI analysis" />
+  <meta name="twitter:description" content="A pipeline from inspection form to finished PDF: Claude analyses the findings, Google Apps Script computes a weighted score and builds the report, Airtable stores the result." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://juliiyabrodska-tech.github.io/en/propertyvitals-inspection-reports-pipeline.html#article",
+      "headline": "Case: home inspection reports: from form to PDF with AI analysis",
+      "description": "A pipeline from inspection form to finished PDF: Claude analyses the findings, Google Apps Script computes a weighted score and builds the report, Airtable stores the result.",
+      "inLanguage": "en",
+      "url": "https://juliiyabrodska-tech.github.io/en/propertyvitals-inspection-reports-pipeline.html",
+      "mainEntityOfPage": "https://juliiyabrodska-tech.github.io/en/propertyvitals-inspection-reports-pipeline.html",
+      "image": "https://juliiyabrodska-tech.github.io/portrait.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/",
+        "sameAs": [
+          "https://www.linkedin.com/in/yullia-brodska",
+          "https://github.com/juliiyabrodska-tech"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Home inspection"
+        },
+        {
+          "@type": "Thing",
+          "name": "Reporting"
+        },
+        {
+          "@type": "Thing",
+          "name": "AI analysis"
+        },
+        {
+          "@type": "Thing",
+          "name": "Process automation"
+        }
+      ],
+      "keywords": "home inspection, reports, PDF, Claude, Make.com, Airtable, Google Apps Script, automation"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://juliiyabrodska-tech.github.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cases",
+          "item": "https://juliiyabrodska-tech.github.io/en/#cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Home inspection reports: from form to PDF with AI analysis",
+          "item": "https://juliiyabrodska-tech.github.io/en/propertyvitals-inspection-reports-pipeline.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #111215;
+      --muted: #5A5E66;
+      --line: #E2DFD7;
+      --accent: #111215;
+      --tag-bg: #ECEAE3;
+      --container-max: 1380px;
+      --gutter: clamp(16px, 2.5vw, 40px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Case page */
+    .crumbs {
+      padding-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .crumbs a:hover {
+      color: var(--ink);
+    }
+
+    .case-hero {
+      padding-top: 20px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      max-width: 26ch;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    section.block:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+
+    .case-body p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      max-width: 74ch;
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      max-width: 74ch;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 16px;
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      background: var(--ink);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      max-width: 80ch;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+
+    .steps strong {
+      font-weight: 600;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      max-width: 80ch;
+      margin-top: 26px;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .custom-estimate {
+      margin-top: 0;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .custom-estimate h2 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .custom-estimate p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .gallery figure.is-portrait {
+      max-width: 280px;
+    }
+
+    @media (min-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .gallery figure:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .gallery figure.is-portrait,
+      .gallery figure.is-portrait:last-child:nth-child(odd) {
+        max-width: 280px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .custom-estimate {
+        padding: 22px;
+      }
+
+      .steps li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+
+    /* Language switch */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    a.lang-btn {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* Video (added Dec 2026) */
+    .case-video {
+      margin: 0;
+      max-width: 960px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .case-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
+    .case-video.is-vertical {
+      max-width: 360px;
+    }
+
+    .case-video + .case-video {
+      margin-top: 28px;
+    }
+
+    .case-video.only-narrow {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .case-video.only-wide {
+        display: none;
+      }
+
+      .case-video.only-narrow {
+        display: block;
+        max-width: 360px;
+      }
+    }
+
+    .case-video figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="/en/">Yuliia Brodska</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/en/#cases">Cases</a>
+          <a href="/en/#pricing">Pricing</a>
+          <a href="/en/#estimator">Estimate</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="lang-btn" href="/cases/propertyvitals-inspection-reports-pipeline.html" hreflang="uk" lang="uk">UA</a>
+          <a class="lang-btn active" href="/en/propertyvitals-inspection-reports-pipeline.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container crumbs">
+      <a href="/en/">Home</a> / <a href="/en/#cases">Cases</a> / Home inspection reports: from form to PDF with AI analysis
+    </div>
+
+    <section class="case-hero">
+      <div class="container">
+        <div class="kicker">CASE · HOME INSPECTION REPORTS · MAKE.COM · AIRTABLE · CLAUDE API</div>
+        <h1>Home inspection reports: from form to PDF with AI analysis</h1>
+        <p class="lead">Inspection data from a form goes through Claude analysis, gets a weighted score and becomes a finished PDF report on the property record.</p>
+        <div class="tag-row">
+          <span class="tag">Make.com</span>
+          <span class="tag">Airtable</span>
+          <span class="tag">Claude API</span>
+          <span class="tag">Google Apps Script</span>
+          <span class="tag">Google Sheets</span>
+          <span class="tag">Gmail</span>
+          <span class="tag">Google Drive</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO. When the file is ready: upload it to the media folder as propertyvitals-inspection-reports-pipeline.mp4 and delete the two marker lines below: the one that opens the block and the one that closes it. For a vertical video add the class is-vertical to the figure. -->
+    <!-- VIDEO-START
+    <section class="block">
+      <div class="container case-body">
+        <h2>Video</h2>
+        <figure class="case-video">
+          <video controls playsinline preload="none" poster="/cases/propertyvitals-inspection-reports-pipeline--pvm-01-dashboard.webp" src="/media/propertyvitals-inspection-reports-pipeline.mp4"></video>
+          <figcaption>Click to play.</figcaption>
+        </figure>
+      </div>
+    </section>
+    VIDEO-END -->
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>The problem</h2>
+        <p>Field inspection data is collected on forms, and then someone writes the report by hand: findings, severity, repair cost estimates, a score.</p>
+        <p>It is slow, and every report comes out differently. Two inspectors may rate the same issue differently, and the owner gets a document that is hard to compare with the last one.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What was built</h2>
+        <p>I built a pipeline from the inspection form to a finished PDF report, with AI analysis in the middle. The logic is split across several scenarios, so each step can be checked on its own:</p>
+        <ul class="bullets">
+          <li>Make.com scenarios for data intake, Claude analysis, scoring and savings aggregation;</li>
+          <li>an Airtable base for properties, repair findings, scores and savings;</li>
+          <li>Claude API integration: inspection data is sent as JSON and comes back as structured findings;</li>
+          <li>Google Apps Script as the scoring engine: reads weights from Google Sheets, calculates the score, builds the report from a Google Doc template and writes the result back to Airtable;</li>
+          <li>an Airtable Interface dashboard: findings by priority and severity, cost per home system.</li></ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>How the process works</h2>
+        <p>The process has six steps. From the form to the owner&#x27;s email, nobody retypes the data.</p>
+        <ol class="steps">
+          <li><span><strong>Inspection form.</strong> The data lands in Airtable.</span></li>
+          <li><span><strong>Claude analysis.</strong> AI sets severity, priority and a repair cost range for each home system.</span></li>
+          <li><span><strong>Scoring.</strong> Google Apps Script computes a weighted five-factor Home Ownership Score.</span></li>
+          <li><span><strong>Report.</strong> The script fills a Google Doc template and exports a PDF.</span></li>
+          <li><span><strong>Back to the base.</strong> The PDF is attached to the Airtable record, and savings opportunities are aggregated separately.</span></li>
+          <li><span><strong>Email.</strong> Gmail sends a scheduled maintenance email.</span></li></ol>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What the case shows</h2>
+        <ul class="bullets">
+          <li>one report format instead of each inspector&#x27;s own style;</li>
+          <li>AI analysis written back as structured fields, not free text;</li>
+          <li>scoring weights in Google Sheets that can be changed without touching code;</li>
+          <li>a finished PDF on the property record and an email to the owner with no manual steps.</li></ul>
+        <div class="note">
+          <h3>Scope of this case</h3>
+          <p>Amounts and scores in the screenshots come from test data. Inspection volumes and time saved are not given here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What it looks like</h2>
+        <p>Screenshots from the working project: the dashboard, the PDF report, the Make.com scenarios and the result tables.</p>
+        <div class="gallery">
+          <figure class="">
+            <img src="/cases/propertyvitals-inspection-reports-pipeline--pvm-01-dashboard.webp" alt="Airtable Interface dashboard with finding counts, cost estimate and charts." loading="lazy" width="1600" height="1200" />
+            <figcaption>Airtable dashboard: findings by priority and severity, cost per system.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/propertyvitals-inspection-reports-pipeline--pvm-02-pdf-report.webp" alt="Home Ownership Score PDF report with a total score and five metrics." loading="lazy" width="1600" height="1200" />
+            <figcaption>Auto-generated PDF report.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/propertyvitals-inspection-reports-pipeline--pvm-03-make-scenarios.webp" alt="List of four Make.com scenarios of the PropertyVitals project." loading="lazy" width="1600" height="1200" />
+            <figcaption>Make.com scenarios running the pipeline.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/propertyvitals-inspection-reports-pipeline--pvm-05-hos-scores.webp" alt="Airtable score table with metrics, PDF report and total score." loading="lazy" width="1600" height="1200" />
+            <figcaption>Home Ownership Scores with the attached PDF.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/propertyvitals-inspection-reports-pipeline--pvm-06-repair-findings.webp" alt="Airtable findings table with severity, priority, cost range and reasoning." loading="lazy" width="1600" height="1200" />
+            <figcaption>AI-generated repair findings with cost estimates.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Stack</h2>
+        <div class="tag-row" style="margin-top:0;"><span class="tag">Make.com</span>
+          <span class="tag">Airtable</span>
+          <span class="tag">Claude API</span>
+          <span class="tag">Google Apps Script</span>
+          <span class="tag">Google Sheets</span>
+          <span class="tag">Gmail</span>
+          <span class="tag">Google Drive</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="custom-estimate">
+          <div>
+            <h2>Reports written by hand?</h2>
+            <p>Message me on WhatsApp with which reports your team writes after checks or inspections. I will reply with an outline of the solution.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/380503866274?text=Case%3A%20Home%20inspection%20reports%3A%20from%20form%20to%20PDF%20with%20AI%20analysis" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Yuliia Brodska</span>
+      <div class="footer-links">
+        <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

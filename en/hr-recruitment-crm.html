@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case: HR recruitment CRM in Google Sheets | Yuliia Brodska</title>
+  <meta name="description" content="A recruitment CRM in Google Sheets: a candidate&#x27;s status change triggers emails, calendar events and hiring manager notices through Google Apps Script." />
+  <meta name="author" content="Yuliia Brodska" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://juliiyabrodska-tech.github.io/en/hr-recruitment-crm.html" />
+  <link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/hr-recruitment-crm.html" />
+  <link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/hr-recruitment-crm.html" />
+  <link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/hr-recruitment-crm.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Yuliia Brodska" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Case: HR recruitment CRM in Google Sheets" />
+  <meta property="og:description" content="A recruitment CRM in Google Sheets: a candidate&#x27;s status change triggers emails, calendar events and hiring manager notices through Google Apps Script." />
+  <meta property="og:url" content="https://juliiyabrodska-tech.github.io/en/hr-recruitment-crm.html" />
+  <meta property="og:image" content="https://juliiyabrodska-tech.github.io/portrait.jpg" />
+  <meta property="og:image:alt" content="Yuliia Brodska" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Case: HR recruitment CRM in Google Sheets" />
+  <meta name="twitter:description" content="A recruitment CRM in Google Sheets: a candidate&#x27;s status change triggers emails, calendar events and hiring manager notices through Google Apps Script." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://juliiyabrodska-tech.github.io/en/hr-recruitment-crm.html#article",
+      "headline": "Case: HR recruitment CRM in Google Sheets",
+      "description": "A recruitment CRM in Google Sheets: a candidate's status change triggers emails, calendar events and hiring manager notices through Google Apps Script.",
+      "inLanguage": "en",
+      "url": "https://juliiyabrodska-tech.github.io/en/hr-recruitment-crm.html",
+      "mainEntityOfPage": "https://juliiyabrodska-tech.github.io/en/hr-recruitment-crm.html",
+      "image": "https://juliiyabrodska-tech.github.io/portrait.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/",
+        "sameAs": [
+          "https://www.linkedin.com/in/yullia-brodska",
+          "https://github.com/juliiyabrodska-tech"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Yuliia Brodska",
+        "url": "https://juliiyabrodska-tech.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Recruitment"
+        },
+        {
+          "@type": "Thing",
+          "name": "HR CRM"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google Workspace"
+        },
+        {
+          "@type": "Thing",
+          "name": "Process automation"
+        }
+      ],
+      "keywords": "recruitment, HR, CRM, Google Sheets, Apps Script, Gmail, Google Calendar, Gemini"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://juliiyabrodska-tech.github.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cases",
+          "item": "https://juliiyabrodska-tech.github.io/en/#cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HR recruitment CRM in Google Sheets",
+          "item": "https://juliiyabrodska-tech.github.io/en/hr-recruitment-crm.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #111215;
+      --muted: #5A5E66;
+      --line: #E2DFD7;
+      --accent: #111215;
+      --tag-bg: #ECEAE3;
+      --container-max: 1380px;
+      --gutter: clamp(16px, 2.5vw, 40px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Case page */
+    .crumbs {
+      padding-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .crumbs a:hover {
+      color: var(--ink);
+    }
+
+    .case-hero {
+      padding-top: 20px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      max-width: 26ch;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    section.block:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+
+    .case-body p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      max-width: 74ch;
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      max-width: 74ch;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 16px;
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      background: var(--ink);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      max-width: 80ch;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+
+    .steps strong {
+      font-weight: 600;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      max-width: 80ch;
+      margin-top: 26px;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .custom-estimate {
+      margin-top: 0;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .custom-estimate h2 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .custom-estimate p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .gallery figure.is-portrait {
+      max-width: 280px;
+    }
+
+    @media (min-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .gallery figure:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .gallery figure.is-portrait,
+      .gallery figure.is-portrait:last-child:nth-child(odd) {
+        max-width: 280px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .custom-estimate {
+        padding: 22px;
+      }
+
+      .steps li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+
+    /* Language switch */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    a.lang-btn {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* Video (added Dec 2026) */
+    .case-video {
+      margin: 0;
+      max-width: 960px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .case-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
+    .case-video.is-vertical {
+      max-width: 360px;
+    }
+
+    .case-video + .case-video {
+      margin-top: 28px;
+    }
+
+    .case-video.only-narrow {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .case-video.only-wide {
+        display: none;
+      }
+
+      .case-video.only-narrow {
+        display: block;
+        max-width: 360px;
+      }
+    }
+
+    .case-video figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="/en/">Yuliia Brodska</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/en/#cases">Cases</a>
+          <a href="/en/#pricing">Pricing</a>
+          <a href="/en/#estimator">Estimate</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="lang-btn" href="/cases/hr-recruitment-crm.html" hreflang="uk" lang="uk">UA</a>
+          <a class="lang-btn active" href="/en/hr-recruitment-crm.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container crumbs">
+      <a href="/en/">Home</a> / <a href="/en/#cases">Cases</a> / HR recruitment CRM in Google Sheets
+    </div>
+
+    <section class="case-hero">
+      <div class="container">
+        <div class="kicker">CASE · RECRUITMENT · GOOGLE SHEETS · GOOGLE APPS SCRIPT · GMAIL</div>
+        <h1>HR recruitment CRM in Google Sheets</h1>
+        <p class="lead">A candidate&#x27;s status change triggers the next action: an invite, a calendar event, a task or rejection email, a hiring manager notice.</p>
+        <div class="tag-row">
+          <span class="tag">Google Sheets</span>
+          <span class="tag">Google Apps Script</span>
+          <span class="tag">Gmail</span>
+          <span class="tag">Google Calendar API</span>
+          <span class="tag">Gemini</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>The problem</h2>
+        <p>Small HR teams track candidates in a spreadsheet and then do everything around it by hand: interview invites, calendar events, rejection emails, follow-ups.</p>
+        <p>The recruiter copies data from resumes, looks for free slots in the calendar and remembers who was promised what. Candidates get lost between rows.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What was built</h2>
+        <p>I built a recruitment CRM right inside Google Sheets, where a status change triggers the next action. Stages: screening, interview, technical, HR, offer, hired or rejected.</p>
+        <ul class="bullets">
+          <li>an onEdit trigger sets interview and follow-up dates and parses email and phone from free-text notes;</li>
+          <li>an installed trigger creates Google Calendar events with conflict detection and moves an interview when the slot is taken;</li>
+          <li>HTML emails on status change: interview invite, technical task, rejection;</li>
+          <li>hiring manager notifications;</li>
+          <li>an Automation Status column as a live audit log per candidate;</li>
+          <li>optional Gemini resume screening against vacancy requirements and Google Drive file organisation.</li></ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>How the process works</h2>
+        <p>The process rests on one recruiter action: changing the status.</p>
+        <ol class="steps">
+          <li><span><strong>Status.</strong> The recruiter changes the candidate&#x27;s status in the sheet.</span></li>
+          <li><span><strong>Dates and contacts.</strong> The script sets dates and fills in contacts from the notes.</span></li>
+          <li><span><strong>Calendar.</strong> The interview event appears in Google Calendar without clashing with others.</span></li>
+          <li><span><strong>Email.</strong> The candidate gets the email that matches the stage.</span></li>
+          <li><span><strong>Log.</strong> The Automation Status column shows what was done for the candidate.</span></li></ol>
+        <p style="margin-top:24px;">Everything runs in Google Workspace, with no external platforms.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What the case shows</h2>
+        <ul class="bullets">
+          <li>automation inside a tool the team already uses;</li>
+          <li>a calendar without double bookings;</li>
+          <li>candidate emails that do not depend on the recruiter&#x27;s memory;</li>
+          <li>an action log that shows each candidate&#x27;s history.</li></ul>
+        <div class="note">
+          <h3>Scope of this case</h3>
+          <p>Candidate names in the screenshots are test data. Vacancy counts and time saved are not given here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>What it looks like</h2>
+        <p>Screenshots from the working project: the CRM sheet, the calendar, emails and notices.</p>
+        <div class="gallery">
+          <figure class="">
+            <img src="/cases/hr-recruitment-crm--hr-01-dashboard.webp" alt="Candidate sheet in Google Sheets with statuses, interview dates and the Automation Status column. Contacts in the notes are blurred." loading="lazy" width="1200" height="394" />
+            <figcaption>The CRM sheet: candidate statuses and the Automation Status column.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/hr-recruitment-crm--hr-02-calendar.webp" alt="Sheet message «Slot busy! Moved to 09:00» about a busy slot and the moved interview." loading="lazy" width="1200" height="402" />
+            <figcaption>Calendar conflict: the interview moved to a free slot.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/hr-recruitment-crm--hr-04-invite-email.webp" alt="Email to a candidate with date, time and a Join Google Meet button." loading="lazy" width="1020" height="874" />
+            <figcaption>Interview invite email with the date and a Google Meet link.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/hr-recruitment-crm--hr-05-task-email.webp" alt="Email to a candidate with a deadline and an Open Technical Task button." loading="lazy" width="992" height="840" />
+            <figcaption>Email to a candidate with the technical task and a deadline.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/hr-recruitment-crm--hr-07-manager-notice.webp" alt="Email to the hiring manager about a completed technical task." loading="lazy" width="656" height="396" />
+            <figcaption>Hiring manager notice.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Stack</h2>
+        <div class="tag-row" style="margin-top:0;"><span class="tag">Google Sheets</span>
+          <span class="tag">Google Apps Script</span>
+          <span class="tag">Gmail</span>
+          <span class="tag">Google Calendar API</span>
+          <span class="tag">Gemini</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="custom-estimate">
+          <div>
+            <h2>Hiring eats time on emails and calendars?</h2>
+            <p>Message me on WhatsApp with where you track candidates and which steps you still do by hand. I will reply with an outline of the solution.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/380503866274?text=Case%3A%20HR%20recruitment%20CRM%20in%20Google%20Sheets" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Yuliia Brodska</span>
+      <div class="footer-links">
+        <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -521,6 +521,51 @@
       background: var(--ink);
       color: var(--surface);
     }
+
+    /* Video (added Dec 2026) */
+    .case-video {
+      margin: 0;
+      max-width: 960px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .case-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
+    .case-video.is-vertical {
+      max-width: 360px;
+    }
+
+    .case-video + .case-video {
+      margin-top: 28px;
+    }
+
+    .case-video.only-narrow {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .case-video.only-wide {
+        display: none;
+      }
+
+      .case-video.only-narrow {
+        display: block;
+        max-width: 360px;
+      }
+    }
+
+    .case-video figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
   </style>
 </head>
 
@@ -563,6 +608,20 @@
         </div>
       </div>
     </section>
+
+    <!-- VIDEO. When the file is ready: upload it to the media folder as propertyvitals-ai-agent.mp4 and delete the two marker lines below: the one that opens the block and the one that closes it. For a vertical video add the class is-vertical to the figure. -->
+    <!-- VIDEO-START
+    <section class="block">
+      <div class="container case-body">
+        <h2>Video</h2>
+        <figure class="case-video">
+          <video controls playsinline preload="none" poster="/cases/propertyvitals-ai-agent--pv-agent-02-architecture.webp" src="/media/propertyvitals-ai-agent.mp4"></video>
+          <figcaption>Click to play.</figcaption>
+        </figure>
+      </div>
+    </section>
+    VIDEO-END -->
+
 
     <section class="block">
       <div class="container case-body">
@@ -635,10 +694,6 @@
         <p>Screenshots from the working project: the agent design, one analysis run and how an approved report reaches the record.</p>
         <div class="gallery">
           <figure class="">
-            <img src="/cases/propertyvitals-ai-agent--pv-agent-01-cover.webp" alt="Case cover: the words PropertyVitals AI Agent and the flow Inspection Risk Review to Human Approval to PDF Report with icons for analysis, risk, report, Airtable and PDF." loading="lazy" width="1400" height="1050" />
-            <figcaption>Case cover: from inspection to an approved PDF report.</figcaption>
-          </figure>
-          <figure class="">
             <img src="/cases/propertyvitals-ai-agent--pv-agent-02-architecture.webp" alt="Agent diagram in Google ADK: the propertyvitals_workflow node with the subordinate inspection_data_agent, risk_assessment_agent and recommendation_agent and the McpToolset tool, next to JSON with the Property-004 inspection data." loading="lazy" width="1400" height="672" />
             <figcaption>Agent structure in ADK: three roles and the data access tool.</figcaption>
           </figure>
@@ -704,7 +759,6 @@
       <div class="footer-links">
         <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://juliiyas-newsletter.beehiiv.com/" target="_blank" rel="noopener">beehiiv</a>
       </div>
     </div>
   </footer>

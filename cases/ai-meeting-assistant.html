@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кейс: протоколи зустрічей без ручних нотаток: одне «Так» у Slack | Юлія Бродська</title>
+  <meta name="description" content="Повний цикл від онлайн-зустрічі до задач у календарі та HubSpot: Fireflies.ai записує розмову, Claude готує протокол і листи, а задачі з&#x27;являються після погодження в Slack." />
+  <meta name="author" content="Юлія Бродська" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://juliiyabrodska-tech.github.io/cases/ai-meeting-assistant.html" />
+  <link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/ai-meeting-assistant.html" />
+  <link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/ai-meeting-assistant.html" />
+  <link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/ai-meeting-assistant.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Yuliia Brodska" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="Кейс: протоколи зустрічей без ручних нотаток: одне «Так» у Slack" />
+  <meta property="og:description" content="Повний цикл від онлайн-зустрічі до задач у календарі та HubSpot: Fireflies.ai записує розмову, Claude готує протокол і листи, а задачі з&#x27;являються після погодження в Slack." />
+  <meta property="og:url" content="https://juliiyabrodska-tech.github.io/cases/ai-meeting-assistant.html" />
+  <meta property="og:image" content="https://juliiyabrodska-tech.github.io/portrait.jpg" />
+  <meta property="og:image:alt" content="Юлія Бродська" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Кейс: протоколи зустрічей без ручних нотаток: одне «Так» у Slack" />
+  <meta name="twitter:description" content="Повний цикл від онлайн-зустрічі до задач у календарі та HubSpot: Fireflies.ai записує розмову, Claude готує протокол і листи, а задачі з&#x27;являються після погодження в Slack." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://juliiyabrodska-tech.github.io/cases/ai-meeting-assistant.html#article",
+      "headline": "Кейс: протоколи зустрічей без ручних нотаток: одне «Так» у Slack",
+      "description": "Повний цикл від онлайн-зустрічі до задач у календарі та HubSpot: Fireflies.ai записує розмову, Claude готує протокол і листи, а задачі з'являються після погодження в Slack.",
+      "inLanguage": "uk",
+      "url": "https://juliiyabrodska-tech.github.io/cases/ai-meeting-assistant.html",
+      "mainEntityOfPage": "https://juliiyabrodska-tech.github.io/cases/ai-meeting-assistant.html",
+      "image": "https://juliiyabrodska-tech.github.io/portrait.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Юлія Бродська",
+        "url": "https://juliiyabrodska-tech.github.io/",
+        "sameAs": [
+          "https://www.linkedin.com/in/yullia-brodska",
+          "https://github.com/juliiyabrodska-tech"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Юлія Бродська",
+        "url": "https://juliiyabrodska-tech.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Протоколи зустрічей"
+        },
+        {
+          "@type": "Thing",
+          "name": "ШІ-асистент"
+        },
+        {
+          "@type": "Thing",
+          "name": "Погодження людини"
+        },
+        {
+          "@type": "Thing",
+          "name": "Автоматизація процесів"
+        }
+      ],
+      "keywords": "протокол зустрічі, ШІ-асистент, Fireflies.ai, Claude, Slack, HubSpot, Google Calendar, автоматизація"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Головна",
+          "item": "https://juliiyabrodska-tech.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Кейси",
+          "item": "https://juliiyabrodska-tech.github.io/#cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Протоколи зустрічей без ручних нотаток: одне «Так» у Slack",
+          "item": "https://juliiyabrodska-tech.github.io/cases/ai-meeting-assistant.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #111215;
+      --muted: #5A5E66;
+      --line: #E2DFD7;
+      --accent: #111215;
+      --tag-bg: #ECEAE3;
+      --container-max: 1380px;
+      --gutter: clamp(16px, 2.5vw, 40px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Case page */
+    .crumbs {
+      padding-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .crumbs a:hover {
+      color: var(--ink);
+    }
+
+    .case-hero {
+      padding-top: 20px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      max-width: 26ch;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    section.block:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+
+    .case-body p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      max-width: 74ch;
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      max-width: 74ch;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 16px;
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      background: var(--ink);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      max-width: 80ch;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+
+    .steps strong {
+      font-weight: 600;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      max-width: 80ch;
+      margin-top: 26px;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .custom-estimate {
+      margin-top: 0;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .custom-estimate h2 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .custom-estimate p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .gallery figure.is-portrait {
+      max-width: 280px;
+    }
+
+    @media (min-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .gallery figure:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .gallery figure.is-portrait,
+      .gallery figure.is-portrait:last-child:nth-child(odd) {
+        max-width: 280px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .custom-estimate {
+        padding: 22px;
+      }
+
+      .steps li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+
+    /* Language switch */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    a.lang-btn {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* Video (added Dec 2026) */
+    .case-video {
+      margin: 0;
+      max-width: 960px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .case-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
+    .case-video.is-vertical {
+      max-width: 360px;
+    }
+
+    .case-video + .case-video {
+      margin-top: 28px;
+    }
+
+    .case-video.only-narrow {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .case-video.only-wide {
+        display: none;
+      }
+
+      .case-video.only-narrow {
+        display: block;
+        max-width: 360px;
+      }
+    }
+
+    .case-video figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="/">Yuliia Brodska</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/#cases">Кейси</a>
+          <a href="/#pricing">Тарифи</a>
+          <a href="/#estimator">Розрахунок</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="lang-btn active" href="/cases/ai-meeting-assistant.html" hreflang="uk" lang="uk" aria-current="true">UA</a>
+          <a class="lang-btn" href="/en/ai-meeting-assistant.html" hreflang="en" lang="en">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container crumbs">
+      <a href="/">Головна</a> / <a href="/#cases">Кейси</a> / Протоколи зустрічей без ручних нотаток: одне «Так» у Slack
+    </div>
+
+    <section class="case-hero">
+      <div class="container">
+        <div class="kicker">КЕЙС · ПРОТОКОЛИ ЗУСТРІЧЕЙ · GOOGLE CALENDAR · ZOOM / MEET / TEAMS · FIREFLIES.AI</div>
+        <h1>Протоколи зустрічей без ручних нотаток: одне «Так» у Slack</h1>
+        <p class="lead">Агент підключається до онлайн-зустрічі через Google Calendar, Fireflies.ai записує розмову, Claude готує протокол і три листи: для вас, клієнта й команди. Після вашого «Так» у Slack задачі потрапляють у календар і HubSpot.</p>
+        <div class="tag-row">
+          <span class="tag">Google Calendar</span>
+          <span class="tag">Zoom / Meet / Teams</span>
+          <span class="tag">Fireflies.ai</span>
+          <span class="tag">Claude</span>
+          <span class="tag">Slack</span>
+          <span class="tag">HubSpot</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Проблема</h2>
+        <p>Після кожного дзвінка з клієнтом хтось має записати домовленості, розіслати підсумки й поставити задачі. Це забирає час, а частина домовленостей губиться між нотатками, поштою і CRM.</p>
+        <p>Якщо доручити це ШІ без контролю, у календар і CRM можуть потрапити задачі, з якими ніхто не погоджувався.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Що зроблено</h2>
+        <p>Я зібрала асистента, який веде зустріч від запису до задач, а останнє слово лишає за людиною:</p>
+        <ul class="bullets">
+          <li>агент бачить зустріч у Google Calendar і підключається до дзвінка в Zoom, Google Meet або Teams;</li>
+          <li>Fireflies.ai записує й транскрибує розмову;</li>
+          <li>Claude готує протокол і три окремі листи: для вас, для клієнта й для команди;</li>
+          <li>чек-лист задач приходить у Slack, і після вашого «Так» задачі потрапляють у календар і HubSpot.</li></ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Як працює процес</h2>
+        <p>Процес складається з чотирьох кроків. Жодна задача не з&#x27;являється в календарі чи CRM без вашого погодження.</p>
+        <ol class="steps">
+          <li><span><strong>Запис.</strong> Агент підключається до запланованої зустрічі, Fireflies.ai записує й транскрибує розмову.</span></li>
+          <li><span><strong>Підсумок.</strong> Claude читає транскрипт і готує протокол, перелік задач і три листи.</span></li>
+          <li><span><strong>Погодження.</strong> Чек-лист задач приходить у Slack: ви натискаєте «Так» або вносите правки.</span></li>
+          <li><span><strong>Дія.</strong> Після «Так» задачі потрапляють у Google Calendar і HubSpot, а листи готові до відправлення.</span></li></ol>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Що демонструє кейс</h2>
+        <ul class="bullets">
+          <li>протокол і листи готові одразу після дзвінка;</li>
+          <li>домовленості не губляться між нотатками, поштою і CRM;</li>
+          <li>людина погоджує кожну задачу до того, як вона потрапить у систему.</li></ul>
+        <div class="note">
+          <h3>Межі цього кейсу</h3>
+          <p>Дані на скріншотах тестові, компанія Acme Logistics вигадана. Час, який заощаджує асистент, тут не наводиться.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Як це виглядає</h2>
+        <p>Скріншоти з демо-запуску: чернетка листа від Claude, підсумок зустрічі в Slack і подія в календарі.</p>
+        <div class="gallery">
+          <figure class="">
+            <img src="/cases/ai-meeting-assistant--meet-01-claude-draft.webp" alt="Чернетка листа після дзвінка з клієнтом: підсумок, мої дії і дії клієнта." loading="lazy" width="942" height="432" />
+            <figcaption>Чернетка листа від Claude.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/ai-meeting-assistant--meet-02-action-items.webp" alt="Тред у Slack з підсумком зустрічі: домовленості, доступи, бюджет і задачі з відповідальними." loading="lazy" width="1112" height="1001" />
+            <figcaption>Підсумок зустрічі в Slack.</figcaption>
+          </figure>
+          <figure class="is-portrait">
+            <img src="/cases/ai-meeting-assistant--meet-03-calendar.webp" alt="Подія в Google Calendar з порядком денним, створена з транскрипту дзвінка." loading="lazy" width="595" height="661" />
+            <figcaption>Подія в календарі.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Стек</h2>
+        <div class="tag-row" style="margin-top:0;"><span class="tag">Google Calendar</span>
+          <span class="tag">Zoom / Meet / Teams</span>
+          <span class="tag">Fireflies.ai</span>
+          <span class="tag">Claude</span>
+          <span class="tag">Slack</span>
+          <span class="tag">HubSpot</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="custom-estimate">
+          <div>
+            <h2>Пишете протоколи зустрічей вручну?</h2>
+            <p>Напишіть у WhatsApp, де у вас проходять зустрічі і куди потрапляють домовленості. У відповідь надішлю попередню схему рішення.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/380503866274?text=%D0%9A%D0%B5%D0%B9%D1%81%3A%20%D0%9F%D1%80%D0%BE%D1%82%D0%BE%D0%BA%D0%BE%D0%BB%D0%B8%20%D0%B7%D1%83%D1%81%D1%82%D1%80%D1%96%D1%87%D0%B5%D0%B9%20%D0%B1%D0%B5%D0%B7%20%D1%80%D1%83%D1%87%D0%BD%D0%B8%D1%85%20%D0%BD%D0%BE%D1%82%D0%B0%D1%82%D0%BE%D0%BA%3A%20%D0%BE%D0%B4%D0%BD%D0%B5%20%C2%AB%D0%A2%D0%B0%D0%BA%C2%BB%20%D1%83%20Slack" target="_blank" rel="noopener">Написати у WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Yuliia Brodska</span>
+      <div class="footer-links">
+        <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

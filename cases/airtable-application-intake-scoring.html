@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кейс: приймання і оцінка заявок в Airtable | Юлія Бродська</title>
+  <meta name="description" content="Портал в Airtable перевіряє кожну заявку одразу після надходження: шукає дублі, оцінює за шістьма зваженими критеріями і ставить у чергу менеджера." />
+  <meta name="author" content="Юлія Бродська" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://juliiyabrodska-tech.github.io/cases/airtable-application-intake-scoring.html" />
+  <link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/airtable-application-intake-scoring.html" />
+  <link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/airtable-application-intake-scoring.html" />
+  <link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/airtable-application-intake-scoring.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Yuliia Brodska" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="Кейс: приймання і оцінка заявок в Airtable" />
+  <meta property="og:description" content="Портал в Airtable перевіряє кожну заявку одразу після надходження: шукає дублі, оцінює за шістьма зваженими критеріями і ставить у чергу менеджера." />
+  <meta property="og:url" content="https://juliiyabrodska-tech.github.io/cases/airtable-application-intake-scoring.html" />
+  <meta property="og:image" content="https://juliiyabrodska-tech.github.io/portrait.jpg" />
+  <meta property="og:image:alt" content="Юлія Бродська" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Кейс: приймання і оцінка заявок в Airtable" />
+  <meta name="twitter:description" content="Портал в Airtable перевіряє кожну заявку одразу після надходження: шукає дублі, оцінює за шістьма зваженими критеріями і ставить у чергу менеджера." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://juliiyabrodska-tech.github.io/cases/airtable-application-intake-scoring.html#article",
+      "headline": "Кейс: приймання і оцінка заявок в Airtable",
+      "description": "Портал в Airtable перевіряє кожну заявку одразу після надходження: шукає дублі, оцінює за шістьма зваженими критеріями і ставить у чергу менеджера.",
+      "inLanguage": "uk",
+      "url": "https://juliiyabrodska-tech.github.io/cases/airtable-application-intake-scoring.html",
+      "mainEntityOfPage": "https://juliiyabrodska-tech.github.io/cases/airtable-application-intake-scoring.html",
+      "image": "https://juliiyabrodska-tech.github.io/portrait.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Юлія Бродська",
+        "url": "https://juliiyabrodska-tech.github.io/",
+        "sameAs": [
+          "https://www.linkedin.com/in/yullia-brodska",
+          "https://github.com/juliiyabrodska-tech"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Юлія Бродська",
+        "url": "https://juliiyabrodska-tech.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Приймання заявок"
+        },
+        {
+          "@type": "Thing",
+          "name": "Скоринг"
+        },
+        {
+          "@type": "Thing",
+          "name": "Черга менеджера"
+        },
+        {
+          "@type": "Thing",
+          "name": "Автоматизація процесів"
+        }
+      ],
+      "keywords": "заявки, скоринг, кваліфікація, Airtable, Gmail, автоматизація"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Головна",
+          "item": "https://juliiyabrodska-tech.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Кейси",
+          "item": "https://juliiyabrodska-tech.github.io/#cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Приймання і оцінка заявок в Airtable",
+          "item": "https://juliiyabrodska-tech.github.io/cases/airtable-application-intake-scoring.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #111215;
+      --muted: #5A5E66;
+      --line: #E2DFD7;
+      --accent: #111215;
+      --tag-bg: #ECEAE3;
+      --container-max: 1380px;
+      --gutter: clamp(16px, 2.5vw, 40px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Case page */
+    .crumbs {
+      padding-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .crumbs a:hover {
+      color: var(--ink);
+    }
+
+    .case-hero {
+      padding-top: 20px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      max-width: 26ch;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    section.block:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+
+    .case-body p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      max-width: 74ch;
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      max-width: 74ch;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 16px;
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      background: var(--ink);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      max-width: 80ch;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+
+    .steps strong {
+      font-weight: 600;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      max-width: 80ch;
+      margin-top: 26px;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .custom-estimate {
+      margin-top: 0;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .custom-estimate h2 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .custom-estimate p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .gallery figure.is-portrait {
+      max-width: 280px;
+    }
+
+    @media (min-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .gallery figure:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .gallery figure.is-portrait,
+      .gallery figure.is-portrait:last-child:nth-child(odd) {
+        max-width: 280px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .custom-estimate {
+        padding: 22px;
+      }
+
+      .steps li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+
+    /* Language switch */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    a.lang-btn {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* Video (added Dec 2026) */
+    .case-video {
+      margin: 0;
+      max-width: 960px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .case-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
+    .case-video.is-vertical {
+      max-width: 360px;
+    }
+
+    .case-video + .case-video {
+      margin-top: 28px;
+    }
+
+    .case-video.only-narrow {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .case-video.only-wide {
+        display: none;
+      }
+
+      .case-video.only-narrow {
+        display: block;
+        max-width: 360px;
+      }
+    }
+
+    .case-video figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="/">Yuliia Brodska</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/#cases">Кейси</a>
+          <a href="/#pricing">Тарифи</a>
+          <a href="/#estimator">Розрахунок</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="lang-btn active" href="/cases/airtable-application-intake-scoring.html" hreflang="uk" lang="uk" aria-current="true">UA</a>
+          <a class="lang-btn" href="/en/airtable-application-intake-scoring.html" hreflang="en" lang="en">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container crumbs">
+      <a href="/">Головна</a> / <a href="/#cases">Кейси</a> / Приймання і оцінка заявок в Airtable
+    </div>
+
+    <section class="case-hero">
+      <div class="container">
+        <div class="kicker">КЕЙС · ПРИЙМАННЯ ЗАЯВОК · AIRTABLE · GMAIL</div>
+        <h1>Приймання і оцінка заявок в Airtable</h1>
+        <p class="lead">Кожна заявка отримує оцінку за шістьма зваженими критеріями одразу після надходження, а менеджер бачить чергу з готовим рішенням.</p>
+        <div class="tag-row">
+          <span class="tag">Airtable</span>
+          <span class="tag">Gmail</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВІДЕО. Коли файл буде готовий: завантаж його в папку media з назвою airtable-application-intake-scoring.mp4 і видали два рядки-позначки нижче: той, що відкриває блок, і той, що його закриває. Для вертикального відео додай до figure клас is-vertical. -->
+    <!-- ВІДЕО-ПОЧАТОК
+    <section class="block">
+      <div class="container case-body">
+        <h2>Відео</h2>
+        <figure class="case-video">
+          <video controls playsinline preload="none" poster="/cases/airtable-application-intake-scoring--intake-02-queue.webp" src="/media/airtable-application-intake-scoring.mp4"></video>
+          <figcaption>Натисніть, щоб відтворити.</figcaption>
+        </figure>
+      </div>
+    </section>
+    ВІДЕО-КІНЕЦЬ -->
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Проблема</h2>
+        <p>Менеджер з оренди отримує заявки поштою і в месенджерах, порівнює їх вручну і пропускає неповні чи повторні.</p>
+        <p>Хто першим прочитав заявку, той і вирішує, наскільки вона хороша. Єдиного мірила немає, а дорожчий об&#x27;єкт оцінюють тими самими очима, що й дешевий.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Що зроблено</h2>
+        <p>Я зібрала в Airtable портал, який кваліфікує кожну заявку в момент надходження:</p>
+        <ul class="bullets">
+          <li>оголошення з власним посиланням на заявку;</li>
+          <li>публічна форма, у якій об&#x27;єкт уже вказаний;</li>
+          <li>перевірка повноти і пошук повторних заявок;</li>
+          <li>оцінка за шістьма зваженими критеріями, разом 100 балів;</li>
+          <li>черга менеджера: кваліфіковані, потрібна інформація, нижче порогу, не підходять;</li>
+          <li>лист менеджеру тільки тоді, коли заявка кваліфікована.</li></ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Як працює процес</h2>
+        <p>Процес складається з п&#x27;яти кроків. Рішення про заявку готове до того, як менеджер її відкриє.</p>
+        <ol class="steps">
+          <li><span><strong>Оголошення.</strong> Кожен об&#x27;єкт має власне посилання на заявку.</span></li>
+          <li><span><strong>Форма.</strong> Кандидат заповнює форму, де об&#x27;єкт уже вказаний.</span></li>
+          <li><span><strong>Перевірка.</strong> Формули перевіряють повноту і шукають дублі.</span></li>
+          <li><span><strong>Оцінка.</strong> Заявка отримує бал і порівнюється з прохідним балом саме цього об&#x27;єкта.</span></li>
+          <li><span><strong>Черга і лист.</strong> Заявка потрапляє у свою групу черги, а менеджер отримує лист тільки про кваліфіковану.</span></li></ol>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Рішення в архітектурі</h2>
+        
+        <ul class="bullets">
+          <li>прохідний бал належить об&#x27;єкту, тому дорожча квартира може вимагати сильнішого кандидата зміною однієї клітинки;</li>
+          <li>жорсткі фільтри стоять поза оцінкою, тому високий бал їх не перекриває;</li>
+          <li>оцінка працює на формулах, а не на автоматизаціях, тому вердикт не чекає запуску за розкладом;</li>
+          <li>перевірка налаштувань показує об&#x27;єкт, на який ніхто не може пройти, замість того щоб тихо не працювати.</li></ul>
+        <p style="margin-top:24px;">Приклад з нерухомості, а той самий підхід працює для будь-якого процесу приймання і кваліфікації заявок.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Що демонструє кейс</h2>
+        <ul class="bullets">
+          <li>єдине мірило для всіх заявок замість думки того, хто прочитав першим;</li>
+          <li>різні вимоги для різних об&#x27;єктів без окремої логіки під кожен;</li>
+          <li>захист від повторних і неповних заявок;</li>
+          <li>листи тільки про те, що потребує дії.</li></ul>
+        <div class="note">
+          <h3>Межі цього кейсу</h3>
+          <p>Імена й дані на скріншотах тестові. Кількість заявок і зекономлений час тут не наводяться.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Як це виглядає</h2>
+        <p>Скріншоти з робочого проєкту: черга менеджера, оцінка, перевірка налаштувань і лист.</p>
+        <div class="gallery">
+          <figure class="">
+            <img src="/cases/airtable-application-intake-scoring--intake-02-queue.webp" alt="Черга заявок в Airtable, згрупована на кваліфіковані, потрібна інформація, нижче порогу і не підходять." loading="lazy" width="1600" height="725" />
+            <figcaption>Черга менеджера, згрупована за рішенням.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/airtable-application-intake-scoring--intake-03-scoring.webp" alt="Таблиця заявок з балами за критеріями, загальною оцінкою і групою черги." loading="lazy" width="1600" height="725" />
+            <figcaption>Оцінка заявок на формулах.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/airtable-application-intake-scoring--intake-04-setup-check.webp" alt="Таблиця об&#x27;єктів з прохідним балом і повідомленням перевірки налаштувань." loading="lazy" width="1600" height="728" />
+            <figcaption>Перевірка налаштувань: об&#x27;єкт, на який ніхто не пройде.</figcaption>
+          </figure>
+          <figure class="">
+            <img src="/cases/airtable-application-intake-scoring--intake-05-email.webp" alt="Лист менеджеру з об&#x27;єктом, кандидатом, балом і датою заселення." loading="lazy" width="1126" height="850" />
+            <figcaption>Лист менеджеру про кваліфіковану заявку.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Стек</h2>
+        <div class="tag-row" style="margin-top:0;"><span class="tag">Airtable</span>
+          <span class="tag">Gmail</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="custom-estimate">
+          <div>
+            <h2>Заявки порівнюєте вручну?</h2>
+            <p>Напишіть у WhatsApp, звідки приходять заявки і за якими ознаками ви їх відбираєте. У відповідь надішлю попередню схему рішення.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/380503866274?text=%D0%9A%D0%B5%D0%B9%D1%81%3A%20%D0%9F%D1%80%D0%B8%D0%B9%D0%BC%D0%B0%D0%BD%D0%BD%D1%8F%20%D1%96%20%D0%BE%D1%86%D1%96%D0%BD%D0%BA%D0%B0%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BE%D0%BA%20%D0%B2%20Airtable" target="_blank" rel="noopener">Написати у WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Yuliia Brodska</span>
+      <div class="footer-links">
+        <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

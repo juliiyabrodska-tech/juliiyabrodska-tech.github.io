@@ -509,6 +509,51 @@
       background: var(--ink);
       color: var(--surface);
     }
+
+    /* Video (added Dec 2026) */
+    .case-video {
+      margin: 0;
+      max-width: 960px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .case-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
+    .case-video.is-vertical {
+      max-width: 360px;
+    }
+
+    .case-video + .case-video {
+      margin-top: 28px;
+    }
+
+    .case-video.only-narrow {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .case-video.only-wide {
+        display: none;
+      }
+
+      .case-video.only-narrow {
+        display: block;
+        max-width: 360px;
+      }
+    }
+
+    .case-video figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -549,6 +594,20 @@
         </div>
       </div>
     </section>
+
+    <!-- ВІДЕО. Коли файл буде готовий: завантаж його в папку media з назвою logistics-operations-dashboard.mp4 і видали два рядки-позначки нижче: той, що відкриває блок, і той, що його закриває. Для вертикального відео додай до figure клас is-vertical. -->
+    <!-- ВІДЕО-ПОЧАТОК
+    <section class="block">
+      <div class="container case-body">
+        <h2>Відео</h2>
+        <figure class="case-video">
+          <video controls playsinline preload="none" poster="" src="/media/logistics-operations-dashboard.mp4"></video>
+          <figcaption>Натисніть, щоб відтворити.</figcaption>
+        </figure>
+      </div>
+    </section>
+    ВІДЕО-КІНЕЦЬ -->
+
 
     <section class="block">
       <div class="container case-body">
@@ -632,11 +691,7 @@
         <p>Скріншоти з робочого проєкту: таблиці, воркфлоу, дашборд і алерти, з яких складається процес.</p>
         <div class="gallery">
           <figure class="">
-            <img src="/cases/logistics-operations-dashboard--3pl-00-cover.webp" alt="Обкладинка кейсу: темно-зелений слайд із ланцюгом Airtable → n8n → ШІ-агент → Telegram і заголовком «The waste nobody was counting»." loading="lazy" width="1200" height="900" />
-            <figcaption>Обкладинка кейсу: інструменти й головне питання — де втрачається час.</figcaption>
-          </figure>
-          <figure class="">
-            <img src="/cases/logistics-operations-dashboard--3pl-01-schema.webp" alt="Автоматизація в Airtable «X2b: Rollback — Waste Record»: запуск за заповненим полем Rollback Reason, пошук етапів замовлення, сортування і створення запису про відходи." loading="lazy" width="1200" height="900" />
+            <img src="/cases/logistics-operations-dashboard--3pl-01-schema.webp" alt="Автоматизація X2b в Airtable (Rollback, Waste Record): запуск за заповненим полем Rollback Reason, пошук етапів замовлення, сортування і створення запису про відходи." loading="lazy" width="1200" height="900" />
             <figcaption>Автоматизація в Airtable: запис про відходи створюється сам, коли замовлення відкотили.</figcaption>
           </figure>
           <figure class="">
@@ -660,7 +715,7 @@
             <figcaption>Аналіз каналів: де вчасність падає, а витрати ростуть.</figcaption>
           </figure>
           <figure class="">
-            <img src="/cases/logistics-operations-dashboard--3pl-09-pareto-chart.webp" alt="Діаграма Pareto Chart в Airtable: розподіл причин затримок із частками 49,6%, 28,1% і 22,3% та легендою причин — очікування комплектації, неповні дані, невдала перша спроба доставки." loading="lazy" width="1200" height="900" />
+            <img src="/cases/logistics-operations-dashboard--3pl-09-pareto-chart.webp" alt="Діаграма Pareto Chart в Airtable: розподіл причин затримок із частками 49,6%, 28,1% і 22,3% та легендою причин: очікування комплектації, неповні дані, невдала перша спроба доставки." loading="lazy" width="1200" height="900" />
             <figcaption>Pareto-аналіз: три причини дають основну частину затримок.</figcaption>
           </figure>
           <figure class="">
@@ -702,7 +757,6 @@
       <div class="footer-links">
         <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://juliiyas-newsletter.beehiiv.com/" target="_blank" rel="noopener">beehiiv</a>
       </div>
     </div>
   </footer>

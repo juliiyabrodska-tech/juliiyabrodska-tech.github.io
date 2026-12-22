@@ -521,6 +521,51 @@
       background: var(--ink);
       color: var(--surface);
     }
+
+    /* Video (added Dec 2026) */
+    .case-video {
+      margin: 0;
+      max-width: 960px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .case-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
+    .case-video.is-vertical {
+      max-width: 360px;
+    }
+
+    .case-video + .case-video {
+      margin-top: 28px;
+    }
+
+    .case-video.only-narrow {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .case-video.only-wide {
+        display: none;
+      }
+
+      .case-video.only-narrow {
+        display: block;
+        max-width: 360px;
+      }
+    }
+
+    .case-video figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -551,11 +596,34 @@
         <div class="kicker">КЕЙС · ВХІДНІ ДЗВІНКИ · VAPI · MAKE.COM · AIRTABLE</div>
         <h1>Голосовий ШІ-агент для вхідних дзвінків</h1>
         <p class="lead">ШІ-агент відповідає на вхідні дзвінки, а результат кожної розмови потрапляє в Airtable структурованим записом.</p>
+        <p class="lead" style="margin-top:14px;">Цей агент є другою частиною кейсу <a href="/cases/ai-packaging-spec-extraction.html" style="text-decoration:underline;">«Специфікації пакування з PDF у дані за допомогою ШІ і 3D-конфігуратор»</a>: він працює з тим самим конвеєром проєктів в Airtable.</p>
         <div class="tag-row"><span class="tag">Vapi</span>
           <span class="tag">Make.com</span>
           <span class="tag">Airtable</span></div>
       </div>
     </section>
+
+
+
+    <section class="block">
+      <div class="container case-body">
+        <h2>Відео</h2>
+        <figure class="case-video only-wide">
+          <video controls playsinline preload="none" poster="/media/ai-voice-agent-dialog-poster.webp" src="/media/ai-voice-agent-dialog.mp4"></video>
+          <figcaption>Діалог з голосовим агентом: він знаходить проєкт у базі й записує нестандартне побажання як виняток. Відео зі звуком.</figcaption>
+        </figure>
+        <figure class="case-video only-narrow">
+          <video controls playsinline preload="none" poster="/media/ai-voice-agent-dialog-vertical-poster.webp" src="/media/ai-voice-agent-dialog-vertical.mp4"></video>
+          <figcaption>Діалог з голосовим агентом: він знаходить проєкт у базі й записує нестандартне побажання як виняток. Відео зі звуком.</figcaption>
+        </figure>
+        <figure class="case-video">
+          <video controls playsinline preload="none" poster="/media/ai-voice-agent-poster.webp" src="/media/ai-voice-agent.mp4"></video>
+          <figcaption>Повний запис дзвінка. Відео зі звуком. Натисніть, щоб відтворити.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+
 
     <section class="block">
       <div class="container case-body">
@@ -633,7 +701,7 @@
             <figcaption>Асистент у Vapi: вартість хвилини, затримка, модель і голос.</figcaption>
           </figure>
           <figure class="">
-            <img src="/cases/ai-voice-agent--vapi-01-call-and-result.webp" alt="Два екрани поруч: ліворуч транскрипт розмови з голосовим асистентом, який питає номер проєкту й фіксує виняток, праворуч таблиця проєктів у Airtable зі статусами." loading="lazy" width="1200" height="900" />
+            <img src="/cases/ai-voice-agent--vapi-01-call-and-result.webp" alt="Два екрани поруч: ліворуч транскрипт розмови з голосовим асистентом, який питає номер проєкту й фіксує виняток, праворуч таблиця проєктів у Airtable зі статусами." loading="lazy" width="1600" height="752" />
             <figcaption>Розмова ліворуч, запис у Airtable праворуч.</figcaption>
           </figure>
           <figure class="">
@@ -672,7 +740,6 @@
       <div class="footer-links">
         <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://juliiyas-newsletter.beehiiv.com/" target="_blank" rel="noopener">beehiiv</a>
       </div>
     </div>
   </footer>

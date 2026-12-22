@@ -521,6 +521,51 @@
       background: var(--ink);
       color: var(--surface);
     }
+
+    /* Video (added Dec 2026) */
+    .case-video {
+      margin: 0;
+      max-width: 960px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .case-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
+    .case-video.is-vertical {
+      max-width: 360px;
+    }
+
+    .case-video + .case-video {
+      margin-top: 28px;
+    }
+
+    .case-video.only-narrow {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .case-video.only-wide {
+        display: none;
+      }
+
+      .case-video.only-narrow {
+        display: block;
+        max-width: 360px;
+      }
+    }
+
+    .case-video figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -560,6 +605,20 @@
           <span class="tag">Google Drive</span></div>
       </div>
     </section>
+
+    <!-- ВІДЕО. Коли файл буде готовий: завантаж його в папку media з назвою propertyvitals-ai-agent.mp4 і видали два рядки-позначки нижче: той, що відкриває блок, і той, що його закриває. Для вертикального відео додай до figure клас is-vertical. -->
+    <!-- ВІДЕО-ПОЧАТОК
+    <section class="block">
+      <div class="container case-body">
+        <h2>Відео</h2>
+        <figure class="case-video">
+          <video controls playsinline preload="none" poster="/cases/propertyvitals-ai-agent--pv-agent-02-architecture.webp" src="/media/propertyvitals-ai-agent.mp4"></video>
+          <figcaption>Натисніть, щоб відтворити.</figcaption>
+        </figure>
+      </div>
+    </section>
+    ВІДЕО-КІНЕЦЬ -->
+
 
     <section class="block">
       <div class="container case-body">
@@ -629,10 +688,6 @@
         <p>Скріншоти з робочого проєкту: схема агентів, один прогін аналізу і те, як погоджений звіт доходить до запису.</p>
         <div class="gallery">
           <figure class="">
-            <img src="/cases/propertyvitals-ai-agent--pv-agent-01-cover.webp" alt="Обкладинка кейсу: напис «PropertyVitals AI Agent» і схема «Inspection Risk Review → Human Approval → PDF Report» з іконками аналізу, ризику, звіту, Airtable і PDF." loading="lazy" width="1400" height="1050" />
-            <figcaption>Обкладинка кейсу: від огляду до погодженого PDF-звіту.</figcaption>
-          </figure>
-          <figure class="">
             <img src="/cases/propertyvitals-ai-agent--pv-agent-02-architecture.webp" alt="Схема агентів у Google ADK: вузол propertyvitals_workflow із підлеглими inspection_data_agent, risk_assessment_agent і recommendation_agent та інструментом McpToolset, поруч JSON із даними огляду Property-004." loading="lazy" width="1400" height="672" />
             <figcaption>Структура агентів у ADK: три ролі й інструмент доступу до даних.</figcaption>
           </figure>
@@ -696,7 +751,6 @@
       <div class="footer-links">
         <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://juliiyas-newsletter.beehiiv.com/" target="_blank" rel="noopener">beehiiv</a>
       </div>
     </div>
   </footer>

@@ -2,62 +2,258 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://juliiyabrodska-tech.github.io/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/"/>
   </url>
   <url>
     <loc>https://juliiyabrodska-tech.github.io/en/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/"/>
   </url>
   <url>
-    <loc>https://juliiyabrodska-tech.github.io/cases/logistics-operations-dashboard.html</loc>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/logistics-operations-dashboard.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/logistics-operations-dashboard.html"/>
+    <loc>https://juliiyabrodska-tech.github.io/cases/ai-packaging-spec-extraction.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/ai-packaging-spec-extraction.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/ai-packaging-spec-extraction.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/ai-packaging-spec-extraction.html"/>
   </url>
   <url>
-    <loc>https://juliiyabrodska-tech.github.io/en/logistics-operations-dashboard.html</loc>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/logistics-operations-dashboard.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/logistics-operations-dashboard.html"/>
+    <loc>https://juliiyabrodska-tech.github.io/en/ai-packaging-spec-extraction.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/ai-packaging-spec-extraction.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/ai-packaging-spec-extraction.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/ai-packaging-spec-extraction.html"/>
   </url>
   <url>
     <loc>https://juliiyabrodska-tech.github.io/cases/propertyvitals-ai-agent.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/propertyvitals-ai-agent.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/propertyvitals-ai-agent.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/propertyvitals-ai-agent.html"/>
   </url>
   <url>
     <loc>https://juliiyabrodska-tech.github.io/en/propertyvitals-ai-agent.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/propertyvitals-ai-agent.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/propertyvitals-ai-agent.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/propertyvitals-ai-agent.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/cases/multi-agent-customer-follow-up.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/multi-agent-customer-follow-up.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/multi-agent-customer-follow-up.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/multi-agent-customer-follow-up.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/en/multi-agent-customer-follow-up.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/multi-agent-customer-follow-up.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/multi-agent-customer-follow-up.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/multi-agent-customer-follow-up.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/cases/logistics-operations-dashboard.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/logistics-operations-dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/logistics-operations-dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/logistics-operations-dashboard.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/en/logistics-operations-dashboard.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/logistics-operations-dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/logistics-operations-dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/logistics-operations-dashboard.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/cases/propertyvitals-inspection-reports-pipeline.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/propertyvitals-inspection-reports-pipeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/propertyvitals-inspection-reports-pipeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/propertyvitals-inspection-reports-pipeline.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/en/propertyvitals-inspection-reports-pipeline.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/propertyvitals-inspection-reports-pipeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/propertyvitals-inspection-reports-pipeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/propertyvitals-inspection-reports-pipeline.html"/>
   </url>
   <url>
     <loc>https://juliiyabrodska-tech.github.io/cases/hubspot-ai-lead-scoring.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/hubspot-ai-lead-scoring.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/hubspot-ai-lead-scoring.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/hubspot-ai-lead-scoring.html"/>
   </url>
   <url>
     <loc>https://juliiyabrodska-tech.github.io/en/hubspot-ai-lead-scoring.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/hubspot-ai-lead-scoring.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/hubspot-ai-lead-scoring.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/hubspot-ai-lead-scoring.html"/>
   </url>
   <url>
     <loc>https://juliiyabrodska-tech.github.io/cases/ai-voice-agent.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/ai-voice-agent.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/ai-voice-agent.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/ai-voice-agent.html"/>
   </url>
   <url>
     <loc>https://juliiyabrodska-tech.github.io/en/ai-voice-agent.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/ai-voice-agent.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/ai-voice-agent.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/ai-voice-agent.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/cases/content-pipeline-linkedin.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/content-pipeline-linkedin.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/content-pipeline-linkedin.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/content-pipeline-linkedin.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/en/content-pipeline-linkedin.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/content-pipeline-linkedin.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/content-pipeline-linkedin.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/content-pipeline-linkedin.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/cases/ai-meeting-assistant.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/ai-meeting-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/ai-meeting-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/ai-meeting-assistant.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/en/ai-meeting-assistant.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/ai-meeting-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/ai-meeting-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/ai-meeting-assistant.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/cases/airtable-application-intake-scoring.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/airtable-application-intake-scoring.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/airtable-application-intake-scoring.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/airtable-application-intake-scoring.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/en/airtable-application-intake-scoring.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/airtable-application-intake-scoring.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/airtable-application-intake-scoring.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/airtable-application-intake-scoring.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/cases/ai-financial-audit.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/ai-financial-audit.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/ai-financial-audit.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/ai-financial-audit.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/en/ai-financial-audit.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/ai-financial-audit.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/ai-financial-audit.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/ai-financial-audit.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/cases/booking-form-automation.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/booking-form-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/booking-form-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/booking-form-automation.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/en/booking-form-automation.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/booking-form-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/booking-form-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/booking-form-automation.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/cases/airtable-telegram-alerts.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/airtable-telegram-alerts.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/airtable-telegram-alerts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/airtable-telegram-alerts.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/en/airtable-telegram-alerts.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/airtable-telegram-alerts.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/airtable-telegram-alerts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/airtable-telegram-alerts.html"/>
   </url>
   <url>
     <loc>https://juliiyabrodska-tech.github.io/cases/patient-booking-automation.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/patient-booking-automation.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/patient-booking-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/patient-booking-automation.html"/>
   </url>
   <url>
     <loc>https://juliiyabrodska-tech.github.io/en/patient-booking-automation.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/patient-booking-automation.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/patient-booking-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/patient-booking-automation.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/cases/hr-recruitment-crm.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/hr-recruitment-crm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/hr-recruitment-crm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/hr-recruitment-crm.html"/>
+  </url>
+  <url>
+    <loc>https://juliiyabrodska-tech.github.io/en/hr-recruitment-crm.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/cases/hr-recruitment-crm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/hr-recruitment-crm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/cases/hr-recruitment-crm.html"/>
   </url>
 </urlset>

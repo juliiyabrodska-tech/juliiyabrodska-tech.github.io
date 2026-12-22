@@ -1,0 +1,53 @@
+# Yuliia Brodska: Lean and AI process automation
+
+> Yuliia Brodska is a Kyiv-based consultant who combines Lean methodology with AI agents and integrations to automate business processes. She has 25 years of operational leadership, including at Johnson & Johnson, LLC PHARMWAY TRAIDING and Ukrposhta JSC (more than 5 years in C-level roles). The site is in Ukrainian (root) and English (/en/).
+
+## Key pages
+
+- [Home, Ukrainian](https://juliiyabrodska-tech.github.io/): ways to work together, 15 cases, tools, experience, process, pricing
+- [Home, English](https://juliiyabrodska-tech.github.io/en/): the same content in English
+
+## Ways to work together
+
+- Lean process audit: find where the company loses time and money (waiting, errors, duplicated work); you get the documented current state, its bottlenecks and a plan of changes.
+- Lean and automation: remove unnecessary steps first, then automate what is left with AI agents, integrations between services and alerts.
+- Automation for a specific task: an AI agent, a chatbot, answers searched in your own documents (RAG), or services integrated through an API.
+
+## Starting prices (EUR, exact price after the process audit)
+
+- STARTER from €350: audit of 1 process bottleneck, flow map and list of waste, baseline automation scenario.
+- CORE from €1,200: Lean re-engineering of the core workflow, n8n / AI pipeline and integrations, documentation and handover.
+- RETAINER from €450 per month: regular monitoring and optimization, new scenarios as the business grows, priority technical support.
+- 20% discount in exchange for a review and permission to show the project with the client's company name in the portfolio.
+
+## Cases (from most complex to simplest)
+
+- [Packaging specs from PDF to data with AI, plus a 3D configurator](https://juliiyabrodska-tech.github.io/en/ai-packaging-spec-extraction.html): A PDF specification becomes a structured record in Airtable, and the project moves through a tracked pipeline to a 3D preview of the packaging. Stack: n8n · OpenAI · Airtable · Make · Telegram. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/ai-packaging-spec-extraction.html
+- [Property inspection risk review with AI agents and human approval](https://juliiyabrodska-tech.github.io/en/propertyvitals-ai-agent.html): Three Google ADK agents review inspections one at a time and save a structured proposal for human approval. Stack: Google ADK · Gemini · Airtable · Google Drive. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/propertyvitals-ai-agent.html
+- [Multi-agent system: which customers need a follow-up](https://juliiyabrodska-tech.github.io/en/multi-agent-customer-follow-up.html): Three agents with separate roles: one fetches the data, one assesses the risk, one proposes the action and the account owner. Stack: Google ADK · Gemini · MCP Toolset. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/multi-agent-customer-follow-up.html
+- [Logistics operations dashboard and AI exception handling](https://juliiyabrodska-tech.github.io/en/logistics-operations-dashboard.html): An end-to-end process that makes logistics operations visible, structured and ready for action: from order intake to control over how each exception is resolved. Stack: Airtable · n8n · Claude · Telegram. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/logistics-operations-dashboard.html
+- [Home inspection reports: from form to PDF with AI analysis](https://juliiyabrodska-tech.github.io/en/propertyvitals-inspection-reports-pipeline.html): Inspection data from a form goes through Claude analysis, gets a weighted score and becomes a finished PDF report on the property record. Stack: Make · Claude API · Airtable · Gmail. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/propertyvitals-inspection-reports-pipeline.html
+- [Inbound lead scoring with AI and CRM routing](https://juliiyabrodska-tech.github.io/en/hubspot-ai-lead-scoring.html): Every new lead is scored for buying intent before it reaches the CRM and then moves along that score. Stack: n8n · Claude API · HubSpot · Slack. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/hubspot-ai-lead-scoring.html
+- [AI voice agent for inbound calls](https://juliiyabrodska-tech.github.io/en/ai-voice-agent.html): An AI agent answers inbound calls, and the result of every conversation lands in Airtable as a structured record. Stack: Vapi · Make · Airtable. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/ai-voice-agent.html
+- [Content pipeline: Google Alerts to LinkedIn](https://juliiyabrodska-tech.github.io/en/content-pipeline-linkedin.html): Post topics are captured in Airtable automatically, and only approved posts go out on LinkedIn. Stack: Google Alerts · Airtable · Zapier · LinkedIn. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/content-pipeline-linkedin.html
+- [Meeting notes without manual note-taking: one “Yes” in Slack](https://juliiyabrodska-tech.github.io/en/ai-meeting-assistant.html): The agent joins the online meeting through Google Calendar, Fireflies.ai records the conversation, and Claude prepares the notes and three emails: for you, the client and the team. After your “Yes” in Slack, the tasks go to the calendar and HubSpot. Stack: Google Calendar · Zoom / Meet / Teams · Fireflies.ai · Claude · Slack · HubSpot. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/ai-meeting-assistant.html
+- [Airtable application intake and scoring](https://juliiyabrodska-tech.github.io/en/airtable-application-intake-scoring.html): Every application is scored against six weighted criteria the moment it arrives, and the manager sees a queue with the decision ready. Stack: Airtable · Gmail. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/airtable-application-intake-scoring.html
+- [AI cash flow audit: finding anomalies in statements](https://juliiyabrodska-tech.github.io/en/ai-financial-audit.html): The pipeline reads cash flow statements and finds what a person misses on the third page: duplicate payments, outflows with no category, records broken in export. Business rules make the call, and the AI model only explains. The output is a PDF report with each anomaly and its reason. Stack: Python (Pandas) · BART-Large · Google Colab · Google Sheets. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/ai-financial-audit.html
+- [Booking form automation](https://juliiyabrodska-tech.github.io/en/booking-form-automation.html): One form submission triggers the whole chain: a confirmation email to the client, a Telegram notice to the manager and a record in the sheet. Stack: Fillout · Make · Google Sheets · Telegram. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/booking-form-automation.html
+- [Airtable to Telegram real-time alerts](https://juliiyabrodska-tech.github.io/en/airtable-telegram-alerts.html): Every relevant record or status change in Airtable becomes a short message to the team in Telegram. Stack: Airtable · Make · Telegram. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/airtable-telegram-alerts.html
+- [Patient appointment booking automation](https://juliiyabrodska-tech.github.io/en/patient-booking-automation.html): One booking request creates the calendar event, the CRM record and both messages: the patient confirmation and the manager notification. Stack: n8n · Google Calendar · Airtable. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/patient-booking-automation.html
+- [HR recruitment CRM in Google Sheets](https://juliiyabrodska-tech.github.io/en/hr-recruitment-crm.html): A candidate's status change triggers the next action: an invite, a calendar event, a task or rejection email, a hiring manager notice. Stack: Google Sheets · Apps Script · Gmail · Calendar. Ukrainian version: https://juliiyabrodska-tech.github.io/cases/hr-recruitment-crm.html
+
+## Tools
+
+n8n, Make, Zapier, Airtable, Claude, OpenAI, Gemini, Google ADK, Vapi, HubSpot, Google Sheets, Gmail, Google Calendar, Google Drive, Apps Script, Telegram, Slack, Fillout, LinkedIn, Google Alerts, Fireflies.ai, Python.
+
+## Certificates
+
+Airtable Builder; Agentic Systems Design (Airtable); Google AI Professional; Lean Green Belt; Lean Yellow Belt.
+
+## Contact
+
+- WhatsApp: https://wa.me/380503866274
+- LinkedIn: https://www.linkedin.com/in/yullia-brodska
+- GitHub: https://github.com/juliiyabrodska-tech

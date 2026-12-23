@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy policy | Yuliia Brodska</title>
+  <meta name="description" content="What data Yuliia Brodska's website collects, how cookies and analytics work, and how to change your choice." />
+  <meta name="author" content="Yuliia Brodska" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://juliiyabrodska-tech.github.io/en/privacy.html" />
+  <link rel="alternate" hreflang="uk" href="https://juliiyabrodska-tech.github.io/privacy.html" />
+  <link rel="alternate" hreflang="en" href="https://juliiyabrodska-tech.github.io/en/privacy.html" />
+  <link rel="alternate" hreflang="x-default" href="https://juliiyabrodska-tech.github.io/privacy.html" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #111215;
+      --muted: #5A5E66;
+      --line: #E2DFD7;
+      --accent: #111215;
+      --tag-bg: #ECEAE3;
+      --container-max: 1380px;
+      --gutter: clamp(16px, 2.5vw, 40px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Case page */
+    .crumbs {
+      padding-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .crumbs a:hover {
+      color: var(--ink);
+    }
+
+    .case-hero {
+      padding-top: 20px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      max-width: 26ch;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    section.block:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+
+    .case-body p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      max-width: 74ch;
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      max-width: 74ch;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 16px;
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      background: var(--ink);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      max-width: 80ch;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+
+    .steps strong {
+      font-weight: 600;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      max-width: 80ch;
+      margin-top: 26px;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .custom-estimate {
+      margin-top: 0;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .custom-estimate h2 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .custom-estimate p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .gallery figure.is-portrait {
+      max-width: 280px;
+    }
+
+    @media (min-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .gallery figure:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .gallery figure.is-portrait,
+      .gallery figure.is-portrait:last-child:nth-child(odd) {
+        max-width: 280px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .custom-estimate {
+        padding: 22px;
+      }
+
+      .steps li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+
+    /* Language switch */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    a.lang-btn {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* Video (added Dec 2026) */
+    .case-video {
+      margin: 0;
+      max-width: 960px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .case-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
+    .case-video.is-vertical {
+      max-width: 360px;
+    }
+
+    .case-video + .case-video {
+      margin-top: 28px;
+    }
+
+    .case-video.only-narrow {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .case-video.only-wide {
+        display: none;
+      }
+
+      .case-video.only-narrow {
+        display: block;
+        max-width: 360px;
+      }
+    }
+
+    .case-video figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+  </style>
+  <style>
+    .policy h2{margin-top:0}
+    .policy table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 6px;background:var(--surface);border:1px solid var(--line)}
+    .policy th,.policy td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+    .policy th{font-weight:600;background:var(--tag-bg)}
+    .policy a.u{text-decoration:underline;text-underline-offset:2px}
+    .policy .btn{display:inline-block;margin-top:6px;font:600 15px/1 Inter,system-ui,sans-serif;padding:12px 18px;border-radius:10px;border:1.5px solid #0B2545;background:#0B2545;color:#F7F5F0;cursor:pointer}
+    .policy .updated{color:var(--muted);font-size:14px;margin-top:10px}
+    @media (max-width:640px){.policy table{font-size:14px}.policy th,.policy td{padding:8px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="/en/">Yuliia Brodska</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/en/#cases">Cases</a>
+          <a href="/en/#pricing">Pricing</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="lang-btn" href="/privacy.html" hreflang="uk" lang="uk">UA</a>
+          <a class="lang-btn active" href="/en/privacy.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container crumbs">
+      <a href="/en/">Home</a> / Privacy policy
+    </div>
+
+    <section class="case-hero">
+      <div class="container">
+        <div class="kicker">DOCUMENT</div>
+        <h1>Privacy policy</h1>
+        <p class="lead">This page explains what data this website collects, why, and how you can control it.</p>
+        <p class="updated">Updated on 23 December 2026</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container case-body policy">
+        <h2>Who is responsible for your data</h2>
+        <p>The website juliiyabrodska-tech.github.io is run by Yuliia Brodska, a Lean and AI process automation consultant based in Kyiv, Ukraine. She decides what data the website collects and how it is used.</p>
+        <p>For any question about your data, message me on WhatsApp: <a class="u" href="https://wa.me/380503866274" rel="noopener">+380 50 386 62 74</a>.</p>
+      </div>
+    </section>
+    <section class="block">
+      <div class="container case-body policy">
+        <h2>What data the website collects</h2>
+        <ul class="bullets">
+          <li><b>Hosting data.</b> The website is hosted on GitHub Pages (GitHub, Inc.). When you open a page, GitHub logs your IP address for security purposes. GitHub keeps these logs under its own privacy statement.</li>
+          <li><b>Fonts.</b> Pages load fonts from Google Fonts, so your browser shares its IP address and basic browser details with Google.</li>
+          <li><b>Analytics, only with your consent.</b> If you click “Accept” in the banner, the website loads Google Analytics 4 (Google). It shows which pages you viewed, where you came from, your approximate city and country, and your device and browser type. Without your consent, Google Analytics does not load.</li>
+          <li><b>Your messages.</b> If you message me on WhatsApp, I receive your phone number, profile name and the text of your message. WhatsApp (Meta) also processes them under its own terms.</li>
+        </ul>
+        <p>The website has no forms, does not sell data and does not use it for advertising.</p>
+      </div>
+    </section>
+    <section class="block">
+      <div class="container case-body policy">
+        <h2>Cookies</h2>
+        <p>The website itself sets no cookies. Your banner choice is stored in your browser (localStorage) so that the banner does not appear on every page.</p>
+        <p>If you accept analytics, Google Analytics sets these cookies:</p>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th scope="col">Name</th><th scope="col">Set by</th><th scope="col">Purpose</th><th scope="col">Duration</th></tr></thead>
+          <tbody><tr><td>_ga</td><td>Google Analytics</td><td>Distinguishes one visitor from another</td><td>2 years</td></tr><tr><td>_ga_&lt;container-id&gt;</td><td>Google Analytics</td><td>Keeps the session state</td><td>2 years</td></tr></tbody>
+        </table></div>
+        <p>Analytics data in Google Analytics is kept for 14 months and then deleted automatically.</p>
+      </div>
+    </section>
+    <section class="block">
+      <div class="container case-body policy">
+        <h2>Why and on what legal basis</h2>
+        <ul class="bullets">
+          <li><b>Analytics:</b> to see which cases and pages are useful to visitors and improve the website. Basis: your consent, which you can withdraw at any time.</li>
+          <li><b>Hosting and fonts:</b> so the website opens, stays secure and displays correctly. Basis: legitimate interest in running the website.</li>
+          <li><b>Replying to you:</b> to discuss your task and prepare a proposal. Basis: your request and steps before a possible contract.</li>
+        </ul>
+        <p>Data is processed under the Law of Ukraine “On Personal Data Protection” and, for visitors from the European Union, under the EU General Data Protection Regulation (GDPR).</p>
+      </div>
+    </section>
+    <section class="block">
+      <div class="container case-body policy">
+        <h2>Who else receives data</h2>
+        <p>Data may be processed only by the services the website runs on: GitHub (hosting), Google (fonts and, with your consent, analytics) and WhatsApp (Meta) if you message me. These companies may store data on servers in the United States and other countries. I do not share your data with anyone else.</p>
+      </div>
+    </section>
+    <section class="block">
+      <div class="container case-body policy">
+        <h2>How long data is kept</h2>
+        <ul class="bullets">
+          <li>Analytics data: 14 months.</li>
+          <li>Your cookie choice: until you clear your browser data or change your choice.</li>
+          <li>WhatsApp messages: as long as they are needed for our work together, or until you ask me to delete them.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="block">
+      <div class="container case-body policy">
+        <h2>Your rights</h2>
+        <p>At any time you can:</p>
+        <ul class="bullets">
+          <li>ask what data of yours I process;</li>
+          <li>ask me to correct or delete it;</li>
+          <li>withdraw your consent to analytics;</li>
+          <li>object to or restrict processing;</li>
+          <li>complain to the Ukrainian Parliament Commissioner for Human Rights or, if you are in the EU, to the data protection authority of your country.</li>
+        </ul>
+        <p>To use these rights, message me on <a class="u" href="https://wa.me/380503866274" rel="noopener">WhatsApp</a>.</p>
+      </div>
+    </section>
+    <section class="block">
+      <div class="container case-body policy">
+        <h2>How to change your cookie choice</h2>
+        <p>Click the button below and the banner will appear again. If you choose “Decline”, the Google Analytics cookies will be deleted.</p>
+        <p><button type="button" class="btn" data-cookie-settings>Change cookie settings</button></p>
+      </div>
+    </section>
+    <section class="block">
+      <div class="container case-body policy">
+        <h2>Changes to this policy</h2>
+        <p>If the website adds new services or the way it handles data changes, I will update this page and the date at the top.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Yuliia Brodska</span>
+      <div class="footer-links">
+        <a href="/en/privacy.html">Privacy</a>
+        <a href="#" data-cookie-settings>Cookie settings</a>
+        <a href="https://github.com/juliiyabrodska-tech" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yullia-brodska" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/consent.js" defer></script>
+</body>
+</html>

@@ -569,7 +569,18 @@
       line-height: 1.45;
       color: var(--muted);
     }
-  </style>
+  
+    /* Menu: same items and burger as the home page */
+    .menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 1180px) { .nav-right { gap: 18px; } .nav-links { gap: 18px; } }
+    @media (max-width: 960px) {
+      .nav-right { gap: 12px; }
+      .menu-btn { display: flex; }
+      .nav-links.open { display: flex; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: flex-start; gap: 0; padding: 6px 20px 14px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 16px; color: var(--ink); }
+      .nav-links.open a { display: block; width: 100%; padding: 11px 0; }
+    }
+</style>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -580,15 +591,19 @@
     <div class="container nav-inner">
       <a class="brand" href="/en/">Yuliia Brodska</a>
       <div class="nav-right">
-        <nav class="nav-links" aria-label="Primary">
+        <nav id="site-nav" class="nav-links" aria-label="Menu">
+          <a href="/en/#services">Ways to work together</a>
           <a href="/en/#cases">Cases</a>
+          <a href="/en/#tools">Tools</a>
+          <a href="/en/#experience">Experience</a>
+          <a href="/en/#process">How I work</a>
           <a href="/en/#pricing">Pricing</a>
-          <a href="/en/#estimator">Estimate</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language">
           <a class="lang-btn" href="/cases/hr-recruitment-crm.html" hreflang="uk" lang="uk">UA</a>
           <a class="lang-btn active" href="/en/hr-recruitment-crm.html" hreflang="en" lang="en" aria-current="true">EN</a>
         </div>
+        <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </div>
     </div>
   </header>
@@ -728,6 +743,11 @@
       </div>
     </div>
   </footer>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('site-nav');if(!b||!n)return;
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
+n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();
+</script>
 <script src="/consent.js" defer></script>
 </body>
 </html>
